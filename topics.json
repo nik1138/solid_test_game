@@ -3,180 +3,360 @@
     "slug": "srp",
     "label": "Single Responsibility Principle (SRP)",
     "group": "Principles",
-    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle"
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "labels": {
+      "en": "Single Responsibility Principle (SRP)",
+      "fr": "Principe de responsabilité unique (SRP)",
+      "ru": "Принцип единственной ответственности (SRP)",
+      "zh": "单一职责原则 (SRP)"
+    }
   },
   {
     "slug": "ocp",
     "label": "Open/Closed Principle (OCP)",
     "group": "Principles",
-    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle"
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "labels": {
+      "en": "Open/Closed Principle (OCP)",
+      "fr": "Principe ouvert/fermé (OCP)",
+      "ru": "Принцип открытости/закрытости (OCP)",
+      "zh": "开闭原则 (OCP)"
+    }
   },
   {
     "slug": "lsp",
     "label": "Liskov Substitution Principle (LSP)",
     "group": "Principles",
-    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle"
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "labels": {
+      "en": "Liskov Substitution Principle (LSP)",
+      "fr": "Principe de substitution de Liskov (LSP)",
+      "ru": "Принцип подстановки Лисков (LSP)",
+      "zh": "里氏替换原则 (LSP)"
+    }
   },
   {
     "slug": "isp",
     "label": "Interface Segregation Principle (ISP)",
     "group": "Principles",
-    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle"
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "labels": {
+      "en": "Interface Segregation Principle (ISP)",
+      "fr": "Principe de ségrégation des interfaces (ISP)",
+      "ru": "Принцип разделения интерфейса (ISP)",
+      "zh": "接口隔离原则 (ISP)"
+    }
   },
   {
     "slug": "dip",
     "label": "Dependency Inversion Principle (DIP)",
     "group": "Principles",
-    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle"
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "labels": {
+      "en": "Dependency Inversion Principle (DIP)",
+      "fr": "Principe d'inversion des dépendances (DIP)",
+      "ru": "Принцип инверсии зависимостей (DIP)",
+      "zh": "依赖倒置原则 (DIP)"
+    }
   },
   {
     "slug": "cohesion",
     "label": "Cohesion",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)"
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "labels": {
+      "en": "Cohesion",
+      "fr": "Cohésion",
+      "ru": "Связность",
+      "zh": "内聚"
+    }
   },
   {
     "slug": "coupling",
     "label": "Coupling",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)"
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "labels": {
+      "en": "Coupling",
+      "fr": "Couplage",
+      "ru": "Связанность",
+      "zh": "耦合"
+    }
   },
   {
     "slug": "abstraction",
     "label": "Abstraction",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "labels": {
+      "en": "Abstraction",
+      "fr": "Abstraction",
+      "ru": "Абстракция",
+      "zh": "抽象"
+    }
   },
   {
     "slug": "encapsulation",
     "label": "Encapsulation",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)"
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "labels": {
+      "en": "Encapsulation",
+      "fr": "Encapsulation",
+      "ru": "Инкапсуляция",
+      "zh": "封装"
+    }
   },
   {
     "slug": "inheritance",
     "label": "Inheritance",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)"
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "labels": {
+      "en": "Inheritance",
+      "fr": "Héritage",
+      "ru": "Наследование",
+      "zh": "继承"
+    }
   },
   {
     "slug": "composition",
     "label": "Composition",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Object_composition"
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "labels": {
+      "en": "Composition",
+      "fr": "Composition",
+      "ru": "Композиция",
+      "zh": "组合"
+    }
   },
   {
     "slug": "polymorphism",
     "label": "Polymorphism",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)"
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "labels": {
+      "en": "Polymorphism",
+      "fr": "Polymorphisme",
+      "ru": "Полиморфизм",
+      "zh": "多态"
+    }
   },
   {
     "slug": "interfaces",
     "label": "Interfaces",
     "group": "Foundations",
-    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)"
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "labels": {
+      "en": "Interfaces",
+      "fr": "Interfaces",
+      "ru": "Интерфейсы",
+      "zh": "接口"
+    }
   },
   {
     "slug": "dependency-injection",
     "label": "Dependency Injection",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection"
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "labels": {
+      "en": "Dependency Injection",
+      "fr": "Injection de dépendances",
+      "ru": "Внедрение зависимостей",
+      "zh": "依赖注入"
+    }
   },
   {
     "slug": "factory-method",
     "label": "Factory Method",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "labels": {
+      "en": "Factory Method",
+      "fr": "Méthode fabrique",
+      "ru": "Фабричный метод",
+      "zh": "工厂方法"
+    }
   },
   {
     "slug": "strategy",
     "label": "Strategy",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "labels": {
+      "en": "Strategy",
+      "fr": "Stratégie",
+      "ru": "Стратегия",
+      "zh": "策略"
+    }
   },
   {
     "slug": "observer",
     "label": "Observer",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "labels": {
+      "en": "Observer",
+      "fr": "Observateur",
+      "ru": "Наблюдатель",
+      "zh": "观察者"
+    }
   },
   {
     "slug": "adapter",
     "label": "Adapter",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "labels": {
+      "en": "Adapter",
+      "fr": "Adaptateur",
+      "ru": "Адаптер",
+      "zh": "适配器"
+    }
   },
   {
     "slug": "decorator",
     "label": "Decorator",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "labels": {
+      "en": "Decorator",
+      "fr": "Décorateur",
+      "ru": "Декоратор",
+      "zh": "装饰器"
+    }
   },
   {
     "slug": "template-method",
     "label": "Template Method",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "labels": {
+      "en": "Template Method",
+      "fr": "Méthode template",
+      "ru": "Шаблонный метод",
+      "zh": "模板方法"
+    }
   },
   {
     "slug": "facade",
     "label": "Facade",
     "group": "Patterns",
-    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "labels": {
+      "en": "Facade",
+      "fr": "Façade",
+      "ru": "Фасад",
+      "zh": "外观模式"
+    }
   },
   {
     "slug": "refactoring",
     "label": "Refactoring",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring"
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "labels": {
+      "en": "Refactoring",
+      "fr": "Refactorisation",
+      "ru": "Рефакторинг",
+      "zh": "重构"
+    }
   },
   {
     "slug": "code-smells",
     "label": "Code Smells",
     "group": "Practice",
-    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html"
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "labels": {
+      "en": "Code Smells",
+      "fr": "Code Smells",
+      "ru": "Запахи кода",
+      "zh": "代码坏味道"
+    }
   },
   {
     "slug": "unit-testing",
     "label": "Unit Testing",
     "group": "Practice",
-    "docUrl": "https://martinfowler.com/bliki/UnitTest.html"
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "labels": {
+      "en": "Unit Testing",
+      "fr": "Tests unitaires",
+      "ru": "Модульное тестирование",
+      "zh": "单元测试"
+    }
   },
   {
     "slug": "solid-in-typescript",
     "label": "SOLID in TypeScript",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/SOLID"
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "labels": {
+      "en": "SOLID in TypeScript",
+      "fr": "SOLID dans TypeScript",
+      "ru": "SOLID в TypeScript",
+      "zh": "TypeScript 中的 SOLID"
+    }
   },
   {
     "slug": "solid-in-react",
     "label": "SOLID in React",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/SOLID"
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "labels": {
+      "en": "SOLID in React",
+      "fr": "SOLID dans React",
+      "ru": "SOLID в React",
+      "zh": "React 中的 SOLID"
+    }
   },
   {
     "slug": "clean-architecture",
     "label": "Clean Architecture",
     "group": "Practice",
-    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html"
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "labels": {
+      "en": "Clean Architecture",
+      "fr": "Clean Architecture",
+      "ru": "Чистая архитектура",
+      "zh": "整洁架构"
+    }
   },
   {
     "slug": "ddd",
     "label": "Domain-Driven Design",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design"
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "labels": {
+      "en": "Domain-Driven Design",
+      "fr": "Domain-Driven Design",
+      "ru": "Предметно-ориентированное проектирование",
+      "zh": "领域驱动设计"
+    }
   },
   {
     "slug": "tests-and-solid",
     "label": "Tests and SOLID",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development"
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development",
+    "labels": {
+      "en": "Tests and SOLID",
+      "fr": "Tests et SOLID",
+      "ru": "Тесты и SOLID",
+      "zh": "测试与 SOLID"
+    }
   },
   {
     "slug": "anti-patterns",
     "label": "Anti-Patterns",
     "group": "Practice",
-    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern"
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "labels": {
+      "en": "Anti-Patterns",
+      "fr": "Anti-modèles",
+      "ru": "Антипаттерны",
+      "zh": "反模式"
+    }
   }
 ]
