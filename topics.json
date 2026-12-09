@@ -1,17 +1,182 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "srp",
+    "label": "Single Responsibility Principle (SRP)",
+    "group": "Principles",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "ocp",
+    "label": "Open/Closed Principle (OCP)",
+    "group": "Principles",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "lsp",
+    "label": "Liskov Substitution Principle (LSP)",
+    "group": "Principles",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle"
+  },
+  {
+    "slug": "isp",
+    "label": "Interface Segregation Principle (ISP)",
+    "group": "Principles",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle"
+  },
+  {
+    "slug": "dip",
+    "label": "Dependency Inversion Principle (DIP)",
+    "group": "Principles",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle"
+  },
+  {
+    "slug": "cohesion",
+    "label": "Cohesion",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)"
+  },
+  {
+    "slug": "coupling",
+    "label": "Coupling",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)"
+  },
+  {
+    "slug": "abstraction",
+    "label": "Abstraction",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+  },
+  {
+    "slug": "encapsulation",
+    "label": "Encapsulation",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)"
+  },
+  {
+    "slug": "inheritance",
+    "label": "Inheritance",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)"
+  },
+  {
+    "slug": "composition",
+    "label": "Composition",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition"
+  },
+  {
+    "slug": "polymorphism",
+    "label": "Polymorphism",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)"
+  },
+  {
+    "slug": "interfaces",
+    "label": "Interfaces",
+    "group": "Foundations",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)"
+  },
+  {
+    "slug": "dependency-injection",
+    "label": "Dependency Injection",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection"
+  },
+  {
+    "slug": "factory-method",
+    "label": "Factory Method",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern"
+  },
+  {
+    "slug": "strategy",
+    "label": "Strategy",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern"
+  },
+  {
+    "slug": "observer",
+    "label": "Observer",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern"
+  },
+  {
+    "slug": "adapter",
+    "label": "Adapter",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern"
+  },
+  {
+    "slug": "decorator",
+    "label": "Decorator",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern"
+  },
+  {
+    "slug": "template-method",
+    "label": "Template Method",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern"
+  },
+  {
+    "slug": "facade",
+    "label": "Facade",
+    "group": "Patterns",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern"
+  },
+  {
+    "slug": "refactoring",
+    "label": "Refactoring",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring"
+  },
+  {
+    "slug": "code-smells",
+    "label": "Code Smells",
+    "group": "Practice",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html"
+  },
+  {
+    "slug": "unit-testing",
+    "label": "Unit Testing",
+    "group": "Practice",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html"
+  },
+  {
+    "slug": "solid-in-typescript",
+    "label": "SOLID in TypeScript",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID"
+  },
+  {
+    "slug": "solid-in-react",
+    "label": "SOLID in React",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID"
+  },
+  {
+    "slug": "clean-architecture",
+    "label": "Clean Architecture",
+    "group": "Practice",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html"
+  },
+  {
+    "slug": "ddd",
+    "label": "Domain-Driven Design",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design"
+  },
+  {
+    "slug": "tests-and-solid",
+    "label": "Tests and SOLID",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development"
+  },
+  {
+    "slug": "anti-patterns",
+    "label": "Anti-Patterns",
+    "group": "Practice",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern"
   }
 ]
