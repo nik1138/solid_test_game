@@ -581,7 +581,7 @@ export const questions = [
   {
     "id": 34,
     "type": "theoretical",
-    "question": "Pourquoi injecter une Clock dans un service améliore-t-elle les tests unitaires ?",
+    "question": "Pourquoi l'injection d'une Clock dans un service améliore-t-elle les tests unitaires ?",
     "options": [
       "Elle rend les méthodes plus longues",
       "Elle permet aux tests de fournir un temps déterministe",
@@ -4177,7 +4177,7 @@ export const questions = [
   {
     "id": 234,
     "type": "theoretical",
-    "question": "Une interface Printer inclut print, scan et fax. Un client d'imprimante simple n'imprime que. Quelle est la correction ISP correcte ?",
+    "question": "Une interface Printer inclut print, scan et fax. Un client d'imprimante simple se contente d'imprimer. Quelle est la correction ISP correcte ?",
     "options": [
       "Exiger que tous les clients implémentent fax",
       "Ajouter des implémentations nulles de scan et fax",
@@ -4707,7 +4707,7 @@ export const questions = [
       "L'ordre dans lequel les méthodes du cache doivent s'exécuter"
     ],
     "correctIndex": 1,
-    "explanation": "L'interface n'énonce que capacités et types. Toute classe peut l'implémenter avec des stratégies de stockage ou d'éviction différentes.",
+    "explanation": "L'interface n'énonce que des capacités et des types. Toute classe peut l'implémenter avec des stratégies de stockage ou d'éviction différentes.",
     "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
     "topics": [
       "interfaces",
