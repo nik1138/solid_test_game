@@ -339,7 +339,7 @@ export const questions = [
       "继承"
     ],
     "correctIndex": 3,
-    "explanation": "Dog is an Animal，因此继承可以建模这种特化。只有当 Dog 遵守 Animal 的行为契约时，这才成立。",
+    "explanation": "Dog 是 Animal，因此继承可以建模这种特化。只有当 Dog 遵守 Animal 的行为契约时，这才成立。",
     "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
     "topics": [
       "inheritance",
@@ -3875,7 +3875,7 @@ export const questions = [
     "options": [
       "一对一的继承关系",
       "严格的分层依赖",
-      "一个主题通知许多依赖的状态变化",
+      "一个主题向许多依赖它的观察者通知状态变化",
       "仅编译期的类型别名"
     ],
     "correctIndex": 2,
@@ -4236,7 +4236,7 @@ export const questions = [
       "工厂方法关乎创建哪个对象；策略关乎运行哪个算法",
       "工厂方法只关乎算法；策略只关乎构造函数",
       "两种模式都要求继承且不能使用接口",
-      "它们是同名异指的相同模式"
+      "它们是名称不同但相同的模式"
     ],
     "correctIndex": 0,
     "explanation": "工厂方法通过把产品选择委派给子类来处理对象创建。策略通过把算法委派给可互换对象来处理行为选择。",
