@@ -1,4 +1,6 @@
-// Solid questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -884,7 +886,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "class User {\n  saveToDatabase(user) {}\n  sendWelcomeEmail(user) {}\n}\n\nКакой принцип нарушен и какой рефакторинг это исправляет?",
+    "question": "```\nclass User {\n  saveToDatabase(user) {}\n  sendWelcomeEmail(user) {}\n}\n```\n\nКакой принцип нарушен и какой рефакторинг это исправляет?",
     "options": [
       "OCP; разбить два метода на отдельные подклассы",
       "LSP; сделать sendWelcomeEmail защищённым",
@@ -902,7 +904,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "class DiscountCalculator {\n  discount(order) {\n    if (order.type === \"VIP\") return 0.2;\n    if (order.type === \"NEW\") return 0.1;\n    return 0;\n  }\n}\n\nКакой принцип нарушается, когда каждый новый тип требует правки этого метода?",
+    "question": "```\nclass DiscountCalculator {\n  discount(order) {\n    if (order.type === \"VIP\") return 0.2;\n    if (order.type === \"NEW\") return 0.1;\n    return 0;\n  }\n}\n```\n\nКакой принцип нарушается, когда каждый новый тип требует правки этого метода?",
     "options": [
       "ISP; разбить тип заказа на интерфейсы",
       "LSP; переопределить discount в подклассах",
@@ -920,7 +922,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "class Rectangle {\n  setWidth(w) { this.width = w; }\n}\nclass Square extends Rectangle {\n  setWidth(w) { throw new Error(\"unsupported\"); }\n}\n\nКакой принцип нарушен?",
+    "question": "```\nclass Rectangle {\n  setWidth(w) { this.width = w; }\n}\nclass Square extends Rectangle {\n  setWidth(w) { throw new Error(\"unsupported\"); }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "LSP; Square нельзя подставить вместо Rectangle",
       "SRP; геометрия и ошибки смешаны",
@@ -938,7 +940,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "interface Worker {\n  work(): void;\n  eat(): void;\n}\nclass Robot implements Worker {\n  work() {}\n  eat() { throw new Error(\"no\"); }\n}\n\nКакой принцип нарушен?",
+    "question": "```\ninterface Worker {\n  work(): void;\n  eat(): void;\n}\nclass Robot implements Worker {\n  work() {}\n  eat() { throw new Error(\"no\"); }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "SRP; work и eat — оба действия",
       "ISP; Robot вынужден зависеть от eat",
@@ -956,7 +958,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "class OrderService {\n  constructor() {\n    this.repo = new SqlOrderRepository();\n  }\n}\n\nКакой принцип нарушен и какой рефакторинг помогает?",
+    "question": "```\nclass OrderService {\n  constructor() {\n    this.repo = new SqlOrderRepository();\n  }\n}\n```\n\nКакой принцип нарушен и какой рефакторинг помогает?",
     "options": [
       "OCP; добавить switch для репозиториев",
       "LSP; наследовать SqlOrderRepository",
@@ -974,7 +976,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "class PaymentProcessor {\n  charge(amount) {}\n  formatCurrency(amount) {}\n  logAudit(message) {}\n  sendReceipt(email) {}\n}\n\nКакое фундаментальное понятие слабее всего в этом классе?",
+    "question": "```\nclass PaymentProcessor {\n  charge(amount) {}\n  formatCurrency(amount) {}\n  logAudit(message) {}\n  sendReceipt(email) {}\n}\n```\n\nКакое фундаментальное понятие слабее всего в этом классе?",
     "options": [
       "Инкапсуляция",
       "Наследование",
@@ -992,7 +994,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "class EmailService {\n  constructor() {\n    this.client = new SmtpClient();\n    this.logger = new FileLogger();\n  }\n  send(message) {}\n}\n\nКакая проблема проектирования показана?",
+    "question": "```\nclass EmailService {\n  constructor() {\n    this.client = new SmtpClient();\n    this.logger = new FileLogger();\n  }\n  send(message) {}\n}\n```\n\nКакая проблема проектирования показана?",
     "options": [
       "Жёсткая связанность с конкретной инфраструктурой",
       "Высокая связность через сфокусированные ответственности",
@@ -1010,7 +1012,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "interface PaymentProcessor {\n  pay(amount: number): void;\n}\nclass Checkout {\n  constructor(processor: PaymentProcessor) {}\n}\n\nЧто в основном демонстрирует этот интерфейс?",
+    "question": "```\ninterface PaymentProcessor {\n  pay(amount: number): void;\n}\nclass Checkout {\n  constructor(processor: PaymentProcessor) {}\n}\n```\n\nЧто в основном демонстрирует этот интерфейс?",
     "options": [
       "Инкапсуляцию приватных полей",
       "Абстракцию платёжного поведения",
@@ -1028,7 +1030,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "class BankAccount {\n  balance = 0;\n  withdraw(amount) { this.balance -= amount; }\n}\n\nВ чём главная проблема инкапсуляции?",
+    "question": "```\nclass BankAccount {\n  balance = 0;\n  withdraw(amount) { this.balance -= amount; }\n}\n```\n\nВ чём главная проблема инкапсуляции?",
     "options": [
       "Метод withdraw слишком абстрактен",
       "Класс должен наследоваться от Account",
@@ -1045,7 +1047,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "class Animal {\n  speak() {}\n}\nclass Dog extends Animal {\n  speak() { return \"woof\"; }\n}\n\nЧто демонстрирует этот код?",
+    "question": "```\nclass Animal {\n  speak() {}\n}\nclass Dog extends Animal {\n  speak() { return \"woof\"; }\n}\n```\n\nЧто демонстрирует этот код?",
     "options": [
       "Композицию вместо наследования",
       "Нарушение ISP",
@@ -1063,7 +1065,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "class Engine {\n  start() {}\n}\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  start() { this.engine.start(); }\n}\n\nЧто демонстрирует Car?",
+    "question": "```\nclass Engine {\n  start() {}\n}\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  start() { this.engine.start(); }\n}\n```\n\nЧто демонстрирует Car?",
     "options": [
       "Композицию через делегирование объекту Engine",
       "Нарушение LSP",
@@ -1081,7 +1083,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "interface Shape { area(): number; }\nclass Circle implements Shape { area() { return 1; } }\nclass Square implements Shape { area() { return 2; } }\nfunction total(shapes) { return shapes.reduce((sum, s) => sum + s.area(), 0); }\n\nЧто продемонстрировано?",
+    "question": "```\ninterface Shape { area(): number; }\nclass Circle implements Shape { area() { return 1; } }\nclass Square implements Shape { area() { return 2; } }\nfunction total(shapes) { return shapes.reduce((sum, s) => sum + s.area(), 0); }\n```\n\nЧто продемонстрировано?",
     "options": [
       "Инкапсуляция через приватные поля",
       "Полиморфизм через общий контракт Shape",
@@ -1099,7 +1101,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "interface Readable { read(): string; }\ninterface Writable { write(text: string): void; }\nclass ReadOnlyStore implements Readable {\n  read() { return \"data\"; }\n}\n\nКакой принцип отражает разделение Readable и Writable?",
+    "question": "```\ninterface Readable { read(): string; }\ninterface Writable { write(text: string): void; }\nclass ReadOnlyStore implements Readable {\n  read() { return \"data\"; }\n}\n```\n\nКакой принцип отражает разделение Readable и Writable?",
     "options": [
       "ISP",
       "LSP",
@@ -1117,7 +1119,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "class InvoiceService {\n  constructor(taxCalculator) { this.tax = taxCalculator; }\n}\n\nКакой приём здесь используется?",
+    "question": "```\nclass InvoiceService {\n  constructor(taxCalculator) { this.tax = taxCalculator; }\n}\n```\n\nКакой приём здесь используется?",
     "options": [
       "Шаблонный метод",
       "Внедрение зависимостей",
@@ -1135,7 +1137,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "abstract class Dialog {\n  createButton() { return new Button(); }\n  render() { this.createButton(); }\n}\nclass MacDialog extends Dialog {\n  createButton() { return new MacButton(); }\n}\n\nКакой паттерн проиллюстрирован?",
+    "question": "```\nabstract class Dialog {\n  createButton() { return new Button(); }\n  render() { this.createButton(); }\n}\nclass MacDialog extends Dialog {\n  createButton() { return new MacButton(); }\n}\n```\n\nКакой паттерн проиллюстрирован?",
     "options": [
       "Фабричный метод",
       "Наблюдатель",
@@ -1153,7 +1155,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "interface ShippingCost { calculate(order): number; }\nclass StandardShipping implements ShippingCost { calculate(order) { return 5; } }\nclass Checkout {\n  constructor(cost) { this.cost = cost; }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\ninterface ShippingCost { calculate(order): number; }\nclass StandardShipping implements ShippingCost { calculate(order) { return 5; } }\nclass Checkout {\n  constructor(cost) { this.cost = cost; }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Адаптер",
       "Стратегия",
@@ -1171,7 +1173,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "class EventBus {\n  constructor() { this.listeners = []; }\n  subscribe(fn) { this.listeners.push(fn); }\n  publish(event) { this.listeners.forEach(fn => fn(event)); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass EventBus {\n  constructor() { this.listeners = []; }\n  subscribe(fn) { this.listeners.push(fn); }\n  publish(event) { this.listeners.forEach(fn => fn(event)); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Фасад",
       "Адаптер",
@@ -1189,7 +1191,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "interface Logger { log(message): void; }\nclass LegacyWriter { writeLine(text) {} }\nclass LoggerAdapter implements Logger {\n  constructor(legacy) { this.legacy = legacy; }\n  log(message) { this.legacy.writeLine(message); }\n}\n\nКакой паттерн показан?",
+    "question": "```\ninterface Logger { log(message): void; }\nclass LegacyWriter { writeLine(text) {} }\nclass LoggerAdapter implements Logger {\n  constructor(legacy) { this.legacy = legacy; }\n  log(message) { this.legacy.writeLine(message); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Декоратор",
       "Стратегия",
@@ -1207,7 +1209,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "class Notifier { send(message) { console.log(message); } }\nclass SlackNotifier {\n  constructor(inner) { this.inner = inner; }\n  send(message) { this.inner.send(\"SLACK \" + message); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass Notifier { send(message) { console.log(message); } }\nclass SlackNotifier {\n  constructor(inner) { this.inner = inner; }\n  send(message) { this.inner.send(\"SLACK \" + message); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Декоратор",
       "Адаптер",
@@ -1225,7 +1227,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "abstract class Report {\n  build() {\n    this.load();\n    this.format();\n    this.save();\n  }\n}\nclass PdfReport extends Report { load() {} format() {} save() {} }\n\nКакой паттерн показан?",
+    "question": "```\nabstract class Report {\n  build() {\n    this.load();\n    this.format();\n    this.save();\n  }\n}\nclass PdfReport extends Report { load() {} format() {} save() {} }\n```\n\nКакой паттерн показан?",
     "options": [
       "Наблюдатель",
       "Шаблонный метод",
@@ -1243,7 +1245,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "class CheckoutFacade {\n  constructor(inventory, payment) { this.inventory = inventory; this.payment = payment; }\n  placeOrder(order) { this.inventory.reserve(order); this.payment.charge(order); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass CheckoutFacade {\n  constructor(inventory, payment) { this.inventory = inventory; this.payment = payment; }\n  placeOrder(order) { this.inventory.reserve(order); this.payment.charge(order); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Декоратор",
       "Адаптер",
@@ -1261,7 +1263,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "const handlers = {\n  pdf: pdfHandler,\n  csv: csvHandler\n};\nfunction exportReport(kind) { return handlers[kind].render(); }\n\nКакой рефакторинг лучше всего убирает старый оператор switch наподобие этого?",
+    "question": "```\nconst handlers = {\n  pdf: pdfHandler,\n  csv: csvHandler\n};\nfunction exportReport(kind) { return handlers[kind].render(); }\n```\n\nКакой рефакторинг лучше всего убирает старый оператор switch наподобие этого?",
     "options": [
       "Перенести switch в UI",
       "Дублировать обработчики для каждого вызывающего",
@@ -1279,7 +1281,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "class UtilityUser {\n  validateEmail() {}\n  calculateTax() {}\n  renderChart() {}\n  sendSms() {}\n}\n\nКакой запах кода проявляется сильнее всего?",
+    "question": "```\nclass UtilityUser {\n  validateEmail() {}\n  calculateTax() {}\n  renderChart() {}\n  sendSms() {}\n}\n```\n\nКакой запах кода проявляется сильнее всего?",
     "options": [
       "Объект-бог с низкой связностью",
       "Чрезмерное использование мелких интерфейсов",
@@ -1297,7 +1299,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "class InvoiceService {\n  constructor(clock) { this.clock = clock; }\n  isOverdue(invoice) { return this.clock.now() > invoice.due; }\n}\n\nПочему это удобно для модульного тестирования?",
+    "question": "```\nclass InvoiceService {\n  constructor(clock) { this.clock = clock; }\n  isOverdue(invoice) { return this.clock.now() > invoice.due; }\n}\n```\n\nПочему это удобно для модульного тестирования?",
     "options": [
       "Это делает метод длиннее",
       "Это позволяет тестам поставлять детерминированное время",
@@ -1315,7 +1317,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "interface PaymentGateway {\n  authorize(amount: number): Promise<string>;\n  capture(id: string): Promise<void>;\n}\ndeclare const gateway: PaymentGateway;\n\nЧто это показывает о SOLID в TypeScript?",
+    "question": "```\ninterface PaymentGateway {\n  authorize(amount: number): Promise<string>;\n  capture(id: string): Promise<void>;\n}\ndeclare const gateway: PaymentGateway;\n```\n\nЧто это показывает о SOLID в TypeScript?",
     "options": [
       "Классы должны наследоваться от PaymentGateway",
       "Интерфейсы TypeScript не могут описывать асинхронные методы",
@@ -1333,7 +1335,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "function UserCard({ user }) {\n  const formatted = fetchCurrency(user.balance);\n  return renderTable(formatted);\n}\n\nКакая проблема SOLID появляется в этом React-компоненте?",
+    "question": "```\nfunction UserCard({ user }) {\n  const formatted = fetchCurrency(user.balance);\n  return renderTable(formatted);\n}\n```\n\nКакая проблема SOLID появляется в этом React-компоненте?",
     "options": [
       "Нарушение ISP из-за слишком многих пропсов",
       "Нарушение LSP из-за плохого подкласса",
@@ -1351,7 +1353,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "interface OrderRepository {\n  find(id: string): Promise<Order>;\n}\nclass PlaceOrder {\n  constructor(repo: OrderRepository) { this.repo = repo; }\n}\n\nКакая идея чистой архитектуры показана?",
+    "question": "```\ninterface OrderRepository {\n  find(id: string): Promise<Order>;\n}\nclass PlaceOrder {\n  constructor(repo: OrderRepository) { this.repo = repo; }\n}\n```\n\nКакая идея чистой архитектуры показана?",
     "options": [
       "Вариант использования зависит от абстракции, а не от базы данных",
       "UI владеет доменной моделью",
@@ -1369,7 +1371,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "class Order {\n  #total = 0;\n  addItem(item) { this.#total += item.price; }\n  markPaid() { this.paid = true; }\n}\n\nКакая практика DDD здесь показана?",
+    "question": "```\nclass Order {\n  #total = 0;\n  addItem(item) { this.#total += item.price; }\n  markPaid() { this.paid = true; }\n}\n```\n\nКакая практика DDD здесь показана?",
     "options": [
       "Анемичная доменная модель с публичными сеттерами",
       "Доменное поведение помещено на сущность",
@@ -1387,7 +1389,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "class FakeOrderRepository implements OrderRepository {\n  find(id) { return Promise.resolve(fixtures[id]); }\n}\n\nПочему это поддерживает тесты и SOLID?",
+    "question": "```\nclass FakeOrderRepository implements OrderRepository {\n  find(id) { return Promise.resolve(fixtures[id]); }\n}\n```\n\nПочему это поддерживает тесты и SOLID?",
     "options": [
       "Это убирает необходимость в утверждениях",
       "Это зависит от конкретной базы данных",
@@ -1405,7 +1407,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "class ReportService {\n  generate() {\n    const logger = new DatabaseLogger();\n    logger.write(\"report\");\n  }\n}\n\nКакой антипаттерн присутствует?",
+    "question": "```\nclass ReportService {\n  generate() {\n    const logger = new DatabaseLogger();\n    logger.write(\"report\");\n  }\n}\n```\n\nКакой антипаттерн присутствует?",
     "options": [
       "Feature envy в логгере",
       "Жёстко закодированная зависимость, созданная внутри метода",
@@ -1423,7 +1425,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "class Report {\n  loadData() {}\n  calculateTotals() {}\n  renderPdf() {}\n  uploadToS3() {}\n}\n\nКакой принцип нарушен?",
+    "question": "```\nclass Report {\n  loadData() {}\n  calculateTotals() {}\n  renderPdf() {}\n  uploadToS3() {}\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "SRP",
       "LSP",
@@ -1441,7 +1443,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "class Parser {\n  parse(input, kind) {\n    if (kind === \"json\") return JSON.parse(input);\n    if (kind === \"yaml\") return parseYaml(input);\n  }\n}\n\nДобавление XML требует правки этого класса. Какой принцип нарушен?",
+    "question": "```\nclass Parser {\n  parse(input, kind) {\n    if (kind === \"json\") return JSON.parse(input);\n    if (kind === \"yaml\") return parseYaml(input);\n  }\n}\n```\n\nДобавление XML требует правки этого класса. Какой принцип нарушен?",
     "options": [
       "ISP",
       "OCP",
@@ -1459,7 +1461,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "class Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n\nКакой принцип нарушен?",
+    "question": "```\nclass Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "DIP",
       "ISP",
@@ -1477,7 +1479,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "interface Printer { print(): void; fax(): void; scan(): void; }\nclass BasicPrinter implements Printer {\n  print() {}\n  fax() { throw new Error(\"no fax\"); }\n  scan() { throw new Error(\"no scan\"); }\n}\n\nКакой принцип нарушен?",
+    "question": "```\ninterface Printer { print(): void; fax(): void; scan(): void; }\nclass BasicPrinter implements Printer {\n  print() {}\n  fax() { throw new Error(\"no fax\"); }\n  scan() { throw new Error(\"no scan\"); }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "OCP",
       "DIP",
@@ -1495,7 +1497,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "class NotificationService {\n  send(message) {\n    const sender = new EmailSender();\n    sender.deliver(message);\n  }\n}\n\nКакой принцип нарушен?",
+    "question": "```\nclass NotificationService {\n  send(message) {\n    const sender = new EmailSender();\n    sender.deliver(message);\n  }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "DIP",
       "LSP",
@@ -1513,7 +1515,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "class PaymentProcessor {\n  pay(amount) {}\n  formatDate(date) {}\n  writeLog(text) {}\n  sendEmail(address) {}\n}\n\nКакое фундаментальное понятие слабее всего?",
+    "question": "```\nclass PaymentProcessor {\n  pay(amount) {}\n  formatDate(date) {}\n  writeLog(text) {}\n  sendEmail(address) {}\n}\n```\n\nКакое фундаментальное понятие слабее всего?",
     "options": [
       "Абстракция",
       "Связность (cohesion)",
@@ -1531,7 +1533,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "class OrderTotal {\n  value(order) {\n    return PaymentGateway.round(order.subtotal * order.taxRate);\n  }\n}\n\nКакая проблема связанности появляется?",
+    "question": "```\nclass OrderTotal {\n  value(order) {\n    return PaymentGateway.round(order.subtotal * order.taxRate);\n  }\n}\n```\n\nКакая проблема связанности появляется?",
     "options": [
       "Слишком много интерфейсов",
       "Чрезмерная глубина наследования",
@@ -1549,7 +1551,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "interface Notifier {\n  send(message: string): void;\n}\nclass Checkout {\n  constructor(notifier: Notifier) {}\n}\n\nКакова главная выгода Notifier здесь?",
+    "question": "```\ninterface Notifier {\n  send(message: string): void;\n}\nclass Checkout {\n  constructor(notifier: Notifier) {}\n}\n```\n\nКакова главная выгода Notifier здесь?",
     "options": [
       "Он заставляет Checkout наследоваться от Notifier",
       "Он скрывает все поля Checkout",
@@ -1567,7 +1569,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "class Counter {\n  count = 0;\n  increment() { this.count++; }\n}\n\nКакой рефакторинг инкапсуляции наиболее уместен?",
+    "question": "```\nclass Counter {\n  count = 0;\n  increment() { this.count++; }\n}\n```\n\nКакой рефакторинг инкапсуляции наиболее уместен?",
     "options": [
       "Сделать count приватным и предоставить геттер только для чтения",
       "Сделать increment статическим",
@@ -1585,7 +1587,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "class Person {\n  describe() { return \"person\"; }\n}\nclass Student extends Person {\n  describe() { return \"student \" + super.describe(); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\nclass Person {\n  describe() { return \"person\"; }\n}\nclass Student extends Person {\n  describe() { return \"student \" + super.describe(); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Композицию с делегированием",
       "Наследование с переопределением и повторным использованием",
@@ -1603,7 +1605,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "class Car {\n  constructor(engine) { this.engine = engine; }\n  drive() { this.engine.start(); }\n}\nconst car = new Car(new ElectricEngine());\n\nКакие две идеи показаны?",
+    "question": "```\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  drive() { this.engine.start(); }\n}\nconst car = new Car(new ElectricEngine());\n```\n\nКакие две идеи показаны?",
     "options": [
       "Наследование и Адаптер",
       "ISP и Шаблонный метод",
@@ -1621,7 +1623,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "interface Discount {\n  apply(total: number): number;\n}\nclass VipDiscount implements Discount { apply(total) { return total * 0.8; } }\nclass Checkout {\n  constructor(discount) { this.discount = discount; }\n}\n\nЧто продемонстрировано?",
+    "question": "```\ninterface Discount {\n  apply(total: number): number;\n}\nclass VipDiscount implements Discount { apply(total) { return total * 0.8; } }\nclass Checkout {\n  constructor(discount) { this.discount = discount; }\n}\n```\n\nЧто продемонстрировано?",
     "options": [
       "Преобразование адаптером",
       "Наследование шаблонного метода",
@@ -1639,7 +1641,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "interface ReadRepository { get(id: string): Promise<Item>; }\ninterface ListRepository { list(): Promise<Item[]>; }\nclass ItemService {\n  constructor(repo: ReadRepository & ListRepository) {}\n}\n\nКакой принцип руководил разбиением интерфейсов?",
+    "question": "```\ninterface ReadRepository { get(id: string): Promise<Item>; }\ninterface ListRepository { list(): Promise<Item[]>; }\nclass ItemService {\n  constructor(repo: ReadRepository & ListRepository) {}\n}\n```\n\nКакой принцип руководил разбиением интерфейсов?",
     "options": [
       "ISP",
       "LSP",
@@ -1657,7 +1659,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "class ReportController {\n  constructor(renderer) { this.renderer = renderer; }\n}\nconst controller = new ReportController(new HtmlRenderer());\n\nКакой приём показан?",
+    "question": "```\nclass ReportController {\n  constructor(renderer) { this.renderer = renderer; }\n}\nconst controller = new ReportController(new HtmlRenderer());\n```\n\nКакой приём показан?",
     "options": [
       "Фабричный метод",
       "Внедрение через конструктор",
@@ -1675,7 +1677,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "class Dialog {\n  createButton() { return new Button(); }\n}\nclass LinuxDialog extends Dialog {\n  createButton() { return new LinuxButton(); }\n}\n\nКакой паттерн показан?",
+    "question": "```\nclass Dialog {\n  createButton() { return new Button(); }\n}\nclass LinuxDialog extends Dialog {\n  createButton() { return new LinuxButton(); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Наблюдатель",
       "Декоратор",
@@ -1693,7 +1695,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "class Sorter {\n  constructor(strategy) { this.strategy = strategy; }\n  sort(items) { return this.strategy.sort(items); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass Sorter {\n  constructor(strategy) { this.strategy = strategy; }\n  sort(items) { return this.strategy.sort(items); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Адаптер",
       "Наблюдатель",
@@ -1711,7 +1713,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "class Topic {\n  constructor() { this.subscribers = []; }\n  subscribe(fn) { this.subscribers.push(fn); }\n  publish(value) { this.subscribers.forEach(fn => fn(value)); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass Topic {\n  constructor() { this.subscribers = []; }\n  subscribe(fn) { this.subscribers.push(fn); }\n  publish(value) { this.subscribers.forEach(fn => fn(value)); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Наблюдатель",
       "Адаптер",
@@ -1729,7 +1731,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "interface Thermometer { readCelsius(): number; }\nclass FahrenheitSensor {\n  readFahrenheit() { return 72; }\n}\nclass CelsiusAdapter implements Thermometer {\n  readCelsius() { return (new FahrenheitSensor().readFahrenheit() - 32) * 5 / 9; }\n}\n\nКакой паттерн показан?",
+    "question": "```\ninterface Thermometer { readCelsius(): number; }\nclass FahrenheitSensor {\n  readFahrenheit() { return 72; }\n}\nclass CelsiusAdapter implements Thermometer {\n  readCelsius() { return (new FahrenheitSensor().readFahrenheit() - 32) * 5 / 9; }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Декоратор",
       "Адаптер",
@@ -1747,7 +1749,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "class Service { run() { return \"base\"; } }\nclass LoggingService {\n  constructor(inner) { this.inner = inner; }\n  run() { console.log(\"run\"); return this.inner.run(); }\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nclass Service { run() { return \"base\"; } }\nclass LoggingService {\n  constructor(inner) { this.inner = inner; }\n  run() { console.log(\"run\"); return this.inner.run(); }\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Наблюдатель",
       "Фабричный метод",
@@ -1765,7 +1767,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "abstract class Game {\n  run() { this.setup(); this.play(); this.teardown(); }\n}\nclass Chess extends Game {\n  setup() {}\n  play() {}\n  teardown() {}\n}\n\nКакой паттерн продемонстрирован?",
+    "question": "```\nabstract class Game {\n  run() { this.setup(); this.play(); this.teardown(); }\n}\nclass Chess extends Game {\n  setup() {}\n  play() {}\n  teardown() {}\n}\n```\n\nКакой паттерн продемонстрирован?",
     "options": [
       "Стратегия",
       "Адаптер",
@@ -2017,15 +2019,15 @@ export const questions = [
   {
     "id": 114,
     "type": "theoretical",
-    "question": "Что такое внедрение зависимостей?",
+    "question": "Какие формы может принимать внедрение зависимостей, когда сотрудники (коллабораторы) передаются объекту?",
     "options": [
-      "Передача сотрудников (коллабораторов) в объект извне",
-      "Генерация классов во время сборки",
-      "Хранение всех зависимостей в глобальных переменных",
-      "Превращение интерфейсов в классы"
+      "Внедрение через конструктор, сеттер и метод",
+      "Только внедрение через конструктор",
+      "Только присваивание глобальным переменным",
+      "Наследование от базового класса"
     ],
     "correctIndex": 0,
-    "explanation": "Внедрение зависимостей поставляет объекту его сотрудников (коллабораторов) через конструкторы, сеттеры или параметры. Объект больше не конструирует собственные зависимости, что улучшает тестируемость и гибкость.",
+    "explanation": "Зависимости можно внедрять через конструктор, через сеттер-методы после создания объекта или в параметрах отдельных методов. Чаще всего предпочтительно внедрение через конструктор, поскольку оно гарантирует наличие всех необходимых зависимостей.",
     "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
     "topics": [
       "dependency-injection",
@@ -2683,7 +2685,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "class Invoice {\n  calculateTotal(items) {}\n  saveToDb() {}\n  printPdf() {}\n}\n\nКакой принцип нарушен и какой рефакторинг это исправит?",
+    "question": "```\nclass Invoice {\n  calculateTotal(items) {}\n  saveToDb() {}\n  printPdf() {}\n}\n```\n\nКакой принцип нарушен и какой рефакторинг это исправит?",
     "options": [
       "LSP; переопределить каждый метод в подклассе",
       "SRP; вынести сохранение и генерацию PDF в отдельные сервисы",
@@ -2701,7 +2703,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "class Notifier {\n  send(user, channel) {\n    if (channel === \"email\") return this.email(user);\n    if (channel === \"sms\") return this.sms(user);\n  }\n}\n\nКакой принцип нарушается при добавлении push-канала?",
+    "question": "```\nclass Notifier {\n  send(user, channel) {\n    if (channel === \"email\") return this.email(user);\n    if (channel === \"sms\") return this.sms(user);\n  }\n}\n```\n\nКакой принцип нарушается при добавлении push-канала?",
     "options": [
       "ISP; разделить модель пользователя",
       "LSP; сделать Notifier абстрактным",
@@ -2719,7 +2721,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "class ReadOnlyFile {\n  read() { return \"data\"; }\n  write(text) { throw new Error(\"read only\"); }\n}\nclass Config extends ReadOnlyFile {\n  read() { return super.read(); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\nclass ReadOnlyFile {\n  read() { return \"data\"; }\n  write(text) { throw new Error(\"read only\"); }\n}\nclass Config extends ReadOnlyFile {\n  read() { return super.read(); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Нарушение LSP; базовый класс обещает write, но Config не может его поддержать",
       "ISP; Config должен реализовать меньший интерфейс",
@@ -2737,7 +2739,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "interface Store {\n  read(key): string;\n  write(key, value): void;\n}\nclass Report implements Store {\n  read(k) { return k; }\n  write() { throw new Error(\"no\"); }\n}\n\nКакой принцип нарушен?",
+    "question": "```\ninterface Store {\n  read(key): string;\n  write(key, value): void;\n}\nclass Report implements Store {\n  read(k) { return k; }\n  write() { throw new Error(\"no\"); }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "SRP; у Report слишком много полей",
       "DIP; Report зависит от интерфейса",
@@ -2755,7 +2757,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "class Checkout {\n  constructor() {\n    this.gateway = new StripeGateway();\n  }\n}\n\nКакой рефакторинг лучше всего реализует DIP?",
+    "question": "```\nclass Checkout {\n  constructor() {\n    this.gateway = new StripeGateway();\n  }\n}\n```\n\nКакой рефакторинг лучше всего реализует DIP?",
     "options": [
       "Наследовать StripeGateway в Checkout",
       "Добавить switch по именам шлюзов",
@@ -2773,7 +2775,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "class Utils {\n  formatDate(d) {}\n  hashPassword(p) {}\n  calculateTax(n) {}\n  connectToDb() {}\n}\n\nКакая характеристика здесь выражена слабее всего?",
+    "question": "```\nclass Utils {\n  formatDate(d) {}\n  hashPassword(p) {}\n  calculateTax(n) {}\n  connectToDb() {}\n}\n```\n\nКакая характеристика здесь выражена слабее всего?",
     "options": [
       "Инкапсуляция",
       "Связность (cohesion)",
@@ -2791,7 +2793,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "class OrderService {\n  place(order) {\n    const db = new SqlDatabase();\n    db.open();\n    return db.save(order);\n  }\n}\n\nКакое изменение снизит связанность?",
+    "question": "```\nclass OrderService {\n  place(order) {\n    const db = new SqlDatabase();\n    db.open();\n    return db.save(order);\n  }\n}\n```\n\nКакое изменение снизит связанность?",
     "options": [
       "Внедрить готовый репозиторий вместо создания SqlDatabase внутри place",
       "Добавить ещё вызовы db.open",
@@ -2809,7 +2811,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "interface PaymentGateway {\n  charge(amount: number): Receipt;\n}\nclass Checkout {\n  pay(g: PaymentGateway) { return g.charge(10); }\n}\n\nЧто демонстрирует этот код?",
+    "question": "```\ninterface PaymentGateway {\n  charge(amount: number): Receipt;\n}\nclass Checkout {\n  pay(g: PaymentGateway) { return g.charge(10); }\n}\n```\n\nЧто демонстрирует этот код?",
     "options": [
       "Инкапсуляцию приватных полей",
       "Наследование от базового шлюза",
@@ -2827,7 +2829,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "class BankAccount {\n  balance = 0;\n  withdraw(n) { this.balance -= n; }\n}\n\nКакой рефакторинг улучшит инкапсуляцию?",
+    "question": "```\nclass BankAccount {\n  balance = 0;\n  withdraw(n) { this.balance -= n; }\n}\n```\n\nКакой рефакторинг улучшит инкапсуляцию?",
     "options": [
       "Сделать balance публичным и доступным только для чтения",
       "Сделать balance приватным и проверять снятия",
@@ -2845,7 +2847,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "class Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n\nКакое утверждение верно?",
+    "question": "```\nclass Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n```\n\nКакое утверждение верно?",
     "options": [
       "Наследование гарантирует здесь корректную подстановку",
       "ISP требует разделить Bird на классы",
@@ -2863,7 +2865,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "class Car {\n  constructor(engine) { this.engine = engine; }\n  start() { return this.engine.start(); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  start() { return this.engine.start(); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Композицию с делегированием",
       "Глубокое повторное использование через наследование",
@@ -2881,7 +2883,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "interface Shape { area(): number; }\nclass Circle implements Shape { area() { return 3; } }\nclass Square implements Shape { area() { return 4; } }\nconst total = shapes.reduce((s, x) => s + x.area(), 0);\n\nЧто демонстрирует этот код?",
+    "question": "```\ninterface Shape { area(): number; }\nclass Circle implements Shape { area() { return 3; } }\nclass Square implements Shape { area() { return 4; } }\nconst total = shapes.reduce((s, x) => s + x.area(), 0);\n```\n\nЧто демонстрирует этот код?",
     "options": [
       "Нарушение ISP в Circle",
       "Цикл уведомлений Observer",
@@ -2899,7 +2901,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "interface Repository<T> {\n  find(id: string): T;\n  save(item: T): void;\n}\n\nЧто выражает этот интерфейс?",
+    "question": "```\ninterface Repository<T> {\n  find(id: string): T;\n  save(item: T): void;\n}\n```\n\nЧто выражает этот интерфейс?",
     "options": [
       "Конкретную реализацию в памяти",
       "Структурный контракт типизированного хранилища",
@@ -2917,7 +2919,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "class Report {\n  constructor(formatter) {\n    this.formatter = formatter;\n  }\n}\nconst report = new Report(new CsvFormatter());\n\nКакой паттерн показан?",
+    "question": "```\nclass Report {\n  constructor(formatter) {\n    this.formatter = formatter;\n  }\n}\nconst report = new Report(new CsvFormatter());\n```\n\nКакой паттерн показан?",
     "options": [
       "Factory Method",
       "Регистрация наблюдателя (Observer)",
@@ -2935,7 +2937,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "abstract class Dialog {\n  abstract createButton(): Button;\n  render() { return this.createButton().draw(); }\n}\nclass WebDialog extends Dialog {\n  createButton() { return new WebButton(); }\n}\n\nКакой паттерн показан?",
+    "question": "```\nabstract class Dialog {\n  abstract createButton(): Button;\n  render() { return this.createButton().draw(); }\n}\nclass WebDialog extends Dialog {\n  createButton() { return new WebButton(); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Factory Method: подкласс решает, какой продукт создать",
       "Adapter: интерфейс транслируется",
@@ -2953,7 +2955,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "class Cart {\n  constructor(strategy) { this.strategy = strategy; }\n  total() { return this.strategy.compute(this.items); }\n}\ncart.strategy = new HolidayDiscount();\n\nКакой паттерн показан?",
+    "question": "```\nclass Cart {\n  constructor(strategy) { this.strategy = strategy; }\n  total() { return this.strategy.compute(this.items); }\n}\ncart.strategy = new HolidayDiscount();\n```\n\nКакой паттерн показан?",
     "options": [
       "Decorator",
       "Facade",
@@ -2971,7 +2973,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "class Store {\n  listeners = [];\n  subscribe(fn) { this.listeners.push(fn); }\n  change(v) { this.listeners.forEach(fn => fn(v)); }\n}\n\nКакой паттерн показан?",
+    "question": "```\nclass Store {\n  listeners = [];\n  subscribe(fn) { this.listeners.push(fn); }\n  change(v) { this.listeners.forEach(fn => fn(v)); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Adapter, оборачивающий устаревший API",
       "Observer со списком уведомляемых зависимых объектов",
@@ -2989,7 +2991,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "interface Target { request(): string; }\nclass Legacy {\n  specificRequest() { return \"old\"; }\n}\nclass Bridge implements Target {\n  constructor(l) { this.l = l; }\n  request() { return this.l.specificRequest(); }\n}\n\nКакой паттерн показан?",
+    "question": "```\ninterface Target { request(): string; }\nclass Legacy {\n  specificRequest() { return \"old\"; }\n}\nclass Bridge implements Target {\n  constructor(l) { this.l = l; }\n  request() { return this.l.specificRequest(); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Decorator, добавляющий логирование",
       "Strategy, выбирающий алгоритм",
@@ -3007,7 +3009,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "class Service {\n  run() { return \"base\"; }\n}\nclass LoggingService extends Service {\n  constructor(inner) { super(); this.inner = inner; }\n  run() { log(this.inner.run()); return this.inner.run(); }\n}\n\nКакой паттерн показан?",
+    "question": "```\nclass Service {\n  run() { return \"base\"; }\n}\nclass LoggingService extends Service {\n  constructor(inner) { super(); this.inner = inner; }\n  run() { log(this.inner.run()); return this.inner.run(); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Decorator, оборачивающий компонент с добавлением поведения",
       "Adapter, преобразующий интерфейс",
@@ -3025,7 +3027,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "abstract class Report {\n  build() { this.load(); return this.format(); }\n  abstract load(): void;\n  abstract format(): string;\n}\nclass PdfReport extends Report {\n  load() {}\n  format() { return \"pdf\"; }\n}\n\nКакой паттерн показан?",
+    "question": "```\nabstract class Report {\n  build() { this.load(); return this.format(); }\n  abstract load(): void;\n  abstract format(): string;\n}\nclass PdfReport extends Report {\n  load() {}\n  format() { return \"pdf\"; }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Strategy с взаимозаменяемыми алгоритмами",
       "Observer с колбэками",
@@ -3043,7 +3045,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "class CheckoutFacade {\n  buy(cart) {\n    const inv = new Inventory();\n    const pay = new Payment();\n    return pay.charge(inv.reserve(cart));\n  }\n}\n\nКакой паттерн показан?",
+    "question": "```\nclass CheckoutFacade {\n  buy(cart) {\n    const inv = new Inventory();\n    const pay = new Payment();\n    return pay.charge(inv.reserve(cart));\n  }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Decorator, оборачивающий один компонент",
       "Facade, упрощающий многошаговую подсистему",
@@ -3061,7 +3063,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "class Price {\n  total(items) {\n    let sum = 0;\n    for (const i of items) sum += i.price;\n    return sum;\n  }\n}\n\nЕсли выделен вспомогательный метод, а поведение осталось прежним, как это называется?",
+    "question": "```\nclass Price {\n  total(items) {\n    let sum = 0;\n    for (const i of items) sum += i.price;\n    return sum;\n  }\n}\n```\n\nЕсли выделен вспомогательный метод, а поведение осталось прежним, как это называется?",
     "options": [
       "Новая функция",
       "Антипаттерн",
@@ -3079,7 +3081,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "class Order {\n  a() { return this.x * this.y; }\n  b() { return this.x + this.y; }\n  c() { return this.z; }\n}\n\nКакой запах кода виден яснее всего?",
+    "question": "```\nclass Order {\n  a() { return this.x * this.y; }\n  b() { return this.x + this.y; }\n  c() { return this.z; }\n}\n```\n\nКакой запах кода виден яснее всего?",
     "options": [
       "Бессмысленные имена",
       "Объект-бог",
@@ -3097,7 +3099,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "class Tax {\n  constructor(rate) { this.rate = rate; }\n  apply(n) { return n * this.rate; }\n}\ntest(\"tax\", () => expect(new Tax(0.2).apply(50)).toBe(10));\n\nПочему этот класс легко тестировать модульно?",
+    "question": "```\nclass Tax {\n  constructor(rate) { this.rate = rate; }\n  apply(n) { return n * this.rate; }\n}\ntest(\"tax\", () => expect(new Tax(0.2).apply(50)).toBe(10));\n```\n\nПочему этот класс легко тестировать модульно?",
     "options": [
       "Ему нужна настоящая база данных",
       "Он использует глобальное состояние",
@@ -3115,7 +3117,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "interface Logger { log(m: string): void; }\nclass Service {\n  constructor(private logger: Logger) {}\n  run() { this.logger.log(\"ok\"); }\n}\n\nКакая практика SOLID здесь видна?",
+    "question": "```\ninterface Logger { log(m: string): void; }\nclass Service {\n  constructor(private logger: Logger) {}\n  run() { this.logger.log(\"ok\"); }\n}\n```\n\nКакая практика SOLID здесь видна?",
     "options": [
       "ISP через толстый интерфейс",
       "DIP через партнёра, типизированного интерфейсом",
@@ -3133,7 +3135,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "class UserCard extends Component {\n  render() {\n    return <Card><Avatar src={this.props.avatar} /><Name value={this.props.name} /></Card>;\n  }\n}\n\nКакой принцип это иллюстрирует?",
+    "question": "```\nclass UserCard extends Component {\n  render() {\n    return <Card><Avatar src={this.props.avatar} /><Name value={this.props.name} /></Card>;\n  }\n}\n```\n\nКакой принцип это иллюстрирует?",
     "options": [
       "Наследование от базового компонента",
       "Компонент-бог",
@@ -3151,7 +3153,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "class CreateUser {\n  constructor(private repo: UserRepository) {}\n  execute(name) { return this.repo.save({ name }); }\n}\n\nПочему этот сценарий использования соответствует чистой архитектуре?",
+    "question": "```\nclass CreateUser {\n  constructor(private repo: UserRepository) {}\n  execute(name) { return this.repo.save({ name }); }\n}\n```\n\nПочему этот сценарий использования соответствует чистой архитектуре?",
     "options": [
       "Он напрямую импортирует веб-фреймворк",
       "Он зависит от абстракции, а не от реализации базы данных",
@@ -3169,7 +3171,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "class Order {\n  private items: Item[] = [];\n  add(item) {\n    if (item.price <= 0) throw new Error(\"invalid\");\n    this.items.push(item);\n  }\n}\n\nЧто это показывает?",
+    "question": "```\nclass Order {\n  private items: Item[] = [];\n  add(item) {\n    if (item.price <= 0) throw new Error(\"invalid\");\n    this.items.push(item);\n  }\n}\n```\n\nЧто это показывает?",
     "options": [
       "Объект передачи данных (DTO) без поведения",
       "Адаптер, транслирующий API",
@@ -3187,7 +3189,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "class Notifier {\n  constructor(private sender: Sender) {}\n  notify(m) { this.sender.send(m); }\n}\ntest(\"notifies\", () => new Notifier({ send: spy }).notify(\"hi\"));\n\nКакое дизайнерское решение делает этот тест возможным?",
+    "question": "```\nclass Notifier {\n  constructor(private sender: Sender) {}\n  notify(m) { this.sender.send(m); }\n}\ntest(\"notifies\", () => new Notifier({ send: spy }).notify(\"hi\"));\n```\n\nКакое дизайнерское решение делает этот тест возможным?",
     "options": [
       "Глобальный синглтон отправителя",
       "Внедрение через конструктор небольшого интерфейса",
@@ -3205,7 +3207,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "class App {\n  user, cart, db, mail, tax, log, ui, cache, config;\n  run() { /* everything */ }\n}\n\nКакой антипаттерн подходит лучше всего?",
+    "question": "```\nclass App {\n  user, cart, db, mail, tax, log, ui, cache, config;\n  run() { /* everything */ }\n}\n```\n\nКакой антипаттерн подходит лучше всего?",
     "options": [
       "Observer",
       "Strategy",
@@ -3223,7 +3225,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "class InvoiceService {\n  constructor() {\n    this.db = new Db();\n    this.mail = new Mailer();\n  }\n  finalize(i) { this.db.save(i); this.mail.send(i); }\n}\n\nКакие два улучшения здесь применимы?",
+    "question": "```\nclass InvoiceService {\n  constructor() {\n    this.db = new Db();\n    this.mail = new Mailer();\n  }\n  finalize(i) { this.db.save(i); this.mail.send(i); }\n}\n```\n\nКакие два улучшения здесь применимы?",
     "options": [
       "Разделение по SRP плюс внедрение партнёров через конструктор",
       "Переопределение по LSP плюс ещё интерфейсы",
@@ -3241,7 +3243,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "class Shipper {\n  cost(o) {\n    if (o.mode === \"air\") return 10;\n    if (o.mode === \"sea\") return 2;\n  }\n}\n\nКакой рефакторинг добавит новые режимы без правок Shipper?",
+    "question": "```\nclass Shipper {\n  cost(o) {\n    if (o.mode === \"air\") return 10;\n    if (o.mode === \"sea\") return 2;\n  }\n}\n```\n\nКакой рефакторинг добавит новые режимы без правок Shipper?",
     "options": [
       "Добавить ещё одну ветку if",
       "Наследовать Shipper для каждого заказа",
@@ -3259,7 +3261,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "class Base {\n  run() { return 1; }\n}\nclass Child extends Base {\n  run() { throw new Error(\"nope\"); }\n}\nfunction use(b: Base) { return b.run(); }\n\nКакой рефакторинг самый чистый?",
+    "question": "```\nclass Base {\n  run() { return 1; }\n}\nclass Child extends Base {\n  run() { throw new Error(\"nope\"); }\n}\nfunction use(b: Base) { return b.run(); }\n```\n\nКакой рефакторинг самый чистый?",
     "options": [
       "Оставить выброс исключения как сигнал неподдерживаемого поведения",
       "Использовать композицию с необязательной возможностью вместо переопределения с исключением",
@@ -3277,7 +3279,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "interface Worker {\n  work(): void;\n  eat(): void;\n}\nclass Robot implements Worker {\n  work() {}\n  eat() { throw new Error(\"no\"); }\n}\n\nКакой рефакторинг лучше?",
+    "question": "```\ninterface Worker {\n  work(): void;\n  eat(): void;\n}\nclass Robot implements Worker {\n  work() {}\n  eat() { throw new Error(\"no\"); }\n}\n```\n\nКакой рефакторинг лучше?",
     "options": [
       "Добавить третий метод в Worker",
       "Сделать eat необязательным в Robot",
@@ -3295,7 +3297,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "class Service {\n  run() { return new MySqlRepo().all(); }\n}\n\nКакие два паттерна помогают инвертировать эту зависимость?",
+    "question": "```\nclass Service {\n  run() { return new MySqlRepo().all(); }\n}\n```\n\nКакие два паттерна помогают инвертировать эту зависимость?",
     "options": [
       "Factory Method и передаваемая абстракция репозитория",
       "Decorator и Observer",
@@ -3313,7 +3315,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "interface Stream { write(s: string): void; }\nclass Buffered implements Stream {\n  constructor(private inner: Stream) {}\n  write(s) { this.inner.write(s.toUpperCase()); }\n}\n\nКакие две концепции здесь объединены?",
+    "question": "```\ninterface Stream { write(s: string): void; }\nclass Buffered implements Stream {\n  constructor(private inner: Stream) {}\n  write(s) { this.inner.write(s.toUpperCase()); }\n}\n```\n\nКакие две концепции здесь объединены?",
     "options": [
       "Наследование и LSP",
       "ISP и Adapter",
@@ -3331,7 +3333,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "interface Renderer { draw(): string; }\nclass Legacy { paint() { return \"svg\"; } }\nclass LegacyRenderer implements Renderer {\n  draw() { return new Legacy().paint(); }\n}\nfunction show(r: Renderer) { return r.draw(); }\n\nЧто демонстрируется?",
+    "question": "```\ninterface Renderer { draw(): string; }\nclass Legacy { paint() { return \"svg\"; } }\nclass LegacyRenderer implements Renderer {\n  draw() { return new Legacy().paint(); }\n}\nfunction show(r: Renderer) { return r.draw(); }\n```\n\nЧто демонстрируется?",
     "options": [
       "Нарушение LSP в show",
       "Адаптер, позволяющий полиморфно использовать устаревший класс",
@@ -3349,7 +3351,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "interface Listener { changed(v: number): void; }\nclass Source {\n  private ls: Listener[] = [];\n  add(l: Listener) { this.ls.push(l); }\n  emit(v: number) { this.ls.forEach(l => l.changed(v)); }\n}\n\nЧто даёт этот интерфейс?",
+    "question": "```\ninterface Listener { changed(v: number): void; }\nclass Source {\n  private ls: Listener[] = [];\n  add(l: Listener) { this.ls.push(l); }\n  emit(v: number) { this.ls.forEach(l => l.changed(v)); }\n}\n```\n\nЧто даёт этот интерфейс?",
     "options": [
       "Конкретную реализацию слушателя",
       "Фабрику событий",
@@ -3367,7 +3369,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "abstract class Parser {\n  parse(text) {\n    const clean = this.clean(text);\n    return this.convert(clean);\n  }\n  abstract clean(t): string;\n  abstract convert(t): string;\n}\n\nКакой паттерн показан?",
+    "question": "```\nabstract class Parser {\n  parse(text) {\n    const clean = this.clean(text);\n    return this.convert(clean);\n  }\n  abstract clean(t): string;\n  abstract convert(t): string;\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Template Method с шагами, поставляемыми подклассом",
       "Strategy с заменяемым контекстом",
@@ -3385,7 +3387,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "interface Sort { run(a: number[]): number[]; }\nclass Sorter {\n  constructor(private s: Sort) {}\n  sort(a) { return this.s.run(a); }\n}\nconst s = new Sorter(makeSort(\"quick\"));\n\nКакие две концепции здесь встречаются?",
+    "question": "```\ninterface Sort { run(a: number[]): number[]; }\nclass Sorter {\n  constructor(private s: Sort) {}\n  sort(a) { return this.s.run(a); }\n}\nconst s = new Sorter(makeSort(\"quick\"));\n```\n\nКакие две концепции здесь встречаются?",
     "options": [
       "Observer плюс субъект",
       "Decorator плюс наследование",
@@ -3403,7 +3405,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "class Cache {\n  #store = new Map();\n  get(k, inner) {\n    if (!this.#store.has(k)) this.#store.set(k, inner.get(k));\n    return this.#store.get(k);\n  }\n}\n\nКакие две концепции здесь встречаются?",
+    "question": "```\nclass Cache {\n  #store = new Map();\n  get(k, inner) {\n    if (!this.#store.has(k)) this.#store.set(k, inner.get(k));\n    return this.#store.get(k);\n  }\n}\n```\n\nКакие две концепции здесь встречаются?",
     "options": [
       "Наследование и LSP",
       "Инкапсуляция состояния кэша и Decorator, оборачивающий источник данных",
@@ -3421,7 +3423,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "class Profile {\n  updateName(n) {}\n  renderAvatar() {}\n  syncToCrm() {}\n  sendPush() {}\n}\n\nКакой рефакторинг улучшит связность?",
+    "question": "```\nclass Profile {\n  updateName(n) {}\n  renderAvatar() {}\n  syncToCrm() {}\n  sendPush() {}\n}\n```\n\nКакой рефакторинг улучшит связность?",
     "options": [
       "Добавить ещё методов в Profile",
       "Сделать каждый метод статическим",
@@ -3439,7 +3441,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "class Button {\n  onClick: (() => void)[] = [];\n  on(fn) { this.onClick.push(fn); }\n  click() { this.onClick.forEach(fn => fn()); }\n}\n\nПочему это снижает связанность?",
+    "question": "```\nclass Button {\n  onClick: (() => void)[] = [];\n  on(fn) { this.onClick.push(fn); }\n  click() { this.onClick.forEach(fn => fn()); }\n}\n```\n\nПочему это снижает связанность?",
     "options": [
       "Button знает только контракт колбэка, а не конкретные обработчики",
       "Button импортирует каждый класс слушателя",
@@ -3457,7 +3459,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "class Api {\n  get(path) { return this.client.request(\"GET\", path); }\n  post(path, body) { return this.client.request(\"POST\", path, body); }\n}\n\nЧем выступает Api?",
+    "question": "```\nclass Api {\n  get(path) { return this.client.request(\"GET\", path); }\n  post(path, body) { return this.client.request(\"POST\", path, body); }\n}\n```\n\nЧем выступает Api?",
     "options": [
       "Декоратором, добавляющим кэширование",
       "Списком наблюдателей",
@@ -3475,7 +3477,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "class Calc {\n  getDiscount(c) {\n    if (c.count > 10) return 0.1;\n    if (c.vip) return 0.2;\n    return 0;\n  }\n  sendEmail(c) {}\n}\n\nКакой запах кода и какой рефакторинг подходят?",
+    "question": "```\nclass Calc {\n  getDiscount(c) {\n    if (c.count > 10) return 0.1;\n    if (c.vip) return 0.2;\n    return 0;\n  }\n  sendEmail(c) {}\n}\n```\n\nКакой запах кода и какой рефакторинг подходят?",
     "options": [
       "Длинный метод; вставить условные выражения (inline)",
       "Дивергентное изменение; разделить ответственности скидок и писем",
@@ -3493,7 +3495,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "class Settings {\n  parseConfig() {}\n  connectDb() {}\n  renderMenu() {}\n  sendAnalytics() {}\n}\n\nКакой антипаттерн ближе всего?",
+    "question": "```\nclass Settings {\n  parseConfig() {}\n  connectDb() {}\n  renderMenu() {}\n  sendAnalytics() {}\n}\n```\n\nКакой антипаттерн ближе всего?",
     "options": [
       "Observer",
       "Factory Method",
@@ -3511,7 +3513,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "class Auth {\n  login(u) {\n    const api = new RemoteApi();\n    return api.verify(u);\n  }\n}\n\nПочему этот класс трудно тестировать модульно?",
+    "question": "```\nclass Auth {\n  login(u) {\n    const api = new RemoteApi();\n    return api.verify(u);\n  }\n}\n```\n\nПочему этот класс трудно тестировать модульно?",
     "options": [
       "Он создаёт RemoteApi внутри, не оставляя шва для подделки",
       "У него нет возвращаемого значения",
@@ -3529,7 +3531,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "interface Payment {\n  capturing(): boolean;\n  amount(): number;\n}\nclass Order {\n  pay(p: Payment) { if (!p.capturing()) throw new Error(\"unpaid\"); }\n}\n\nЧто это моделирует?",
+    "question": "```\ninterface Payment {\n  capturing(): boolean;\n  amount(): number;\n}\nclass Order {\n  pay(p: Payment) { if (!p.capturing()) throw new Error(\"unpaid\"); }\n}\n```\n\nЧто это моделирует?",
     "options": [
       "Миграцию схемы базы данных",
       "Уведомление наблюдателя",
@@ -3547,7 +3549,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "class SendWelcome {\n  constructor(private mailer: Mailer) {}\n  execute(email) { this.mailer.send(email); }\n}\n\nКакую ответственность слоя это иллюстрирует?",
+    "question": "```\nclass SendWelcome {\n  constructor(private mailer: Mailer) {}\n  execute(email) { this.mailer.send(email); }\n}\n```\n\nКакую ответственность слоя это иллюстрирует?",
     "options": [
       "Интерфейс, отрисовывающий ответ",
       "Сценарий, зависящий от абстракции, а не от библиотеки писем",
@@ -3565,7 +3567,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "class List extends Component {\n  render() {\n    return <ul>{this.props.items.map((x, i) =>\n      <li key={i}>{this.props.renderItem(x)}</li>)}</ul>;\n  }\n}\n\nКакую идею SOLID демонстрирует renderItem?",
+    "question": "```\nclass List extends Component {\n  render() {\n    return <ul>{this.props.items.map((x, i) =>\n      <li key={i}>{this.props.renderItem(x)}</li>)}</ul>;\n  }\n}\n```\n\nКакую идею SOLID демонстрирует renderItem?",
     "options": [
       "LSP через наследование подклассов",
       "ISP через толстый тип props",
@@ -3727,7 +3729,7 @@ export const questions = [
   {
     "id": 209,
     "type": "theoretical",
-    "question": "Какова главная цель инкапсуляции?",
+    "question": "В чём состоит основное назначение инкапсуляции?",
     "options": [
       "Максимизировать число публичных полей",
       "Обеспечить возможность наследования класса",
@@ -3979,15 +3981,15 @@ export const questions = [
   {
     "id": 223,
     "type": "theoretical",
-    "question": "Что такое запах кода?",
+    "question": "Что из перечисленного является классическим примером запаха кода?",
     "options": [
-      "Ошибка компилятора, блокирующая сборку",
-      "Поверхностный симптом, который может указывать на более глубокую проблему дизайна",
-      "Обязательное соглашение об именовании",
-      "Тип модульного теста"
+      "Длинный метод, делающий много несвязанных вещей",
+      "Проходящий модульный тест",
+      "Документированный публичный API",
+      "Неизменяемый объект-значение"
     ],
-    "correctIndex": 1,
-    "explanation": "Запах кода — это повторяющаяся структура, намекающая на проблему, например длинный метод или дробная хирургия. Он сигнализирует место, заслуживающее рефакторинга, а не несомненный баг.",
+    "correctIndex": 0,
+    "explanation": "Длинный метод — классический запах кода: поверхностный симптом, который может указывать на скрытые ответственности и более глубокую проблему дизайна. Запахи вроде длинных методов или дробной хирургии сигнализируют место, которое стоит изучить и отрефакторить, а не несомненный баг.",
     "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
     "topics": [
       "code-smells",
@@ -4483,7 +4485,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "class Report {\n  build(data) { /* format rows */ }\n  email(address) { /* send SMTP */ }\n  archive() { /* write to storage */ }\n}\n\nКакой принцип нарушен и какой рефакторинг это исправит?",
+    "question": "```\nclass Report {\n  build(data) { /* format rows */ }\n  email(address) { /* send SMTP */ }\n  archive() { /* write to storage */ }\n}\n```\n\nКакой принцип нарушен и какой рефакторинг это исправит?",
     "options": [
       "LSP; сделать методы абстрактными",
       "SRP; вынести рассылку писем и архивирование в отдельные сервисы",
@@ -4501,7 +4503,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "class Shipping {\n  cost(order) {\n    if (order.type === \"air\") return 10;\n    if (order.type === \"sea\") return 4;\n  }\n}\n\nЧто сломается при появлении третьего типа доставки?",
+    "question": "```\nclass Shipping {\n  cost(order) {\n    if (order.type === \"air\") return 10;\n    if (order.type === \"sea\") return 4;\n  }\n}\n```\n\nЧто сломается при появлении третьего типа доставки?",
     "options": [
       "ISP, потому что Shipping слишком большой",
       "LSP, потому что подклассы не могут переопределять cost",
@@ -4519,7 +4521,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "class Collection {\n  add(x) { this.items.push(x); }\n}\nclass FixedCollection extends Collection {\n  add(x) { throw new Error(\"frozen\"); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\nclass Collection {\n  add(x) { this.items.push(x); }\n}\nclass FixedCollection extends Collection {\n  add(x) { throw new Error(\"frozen\"); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Нарушение LSP; клиенты Collection не могут безопасно использовать FixedCollection",
       "ISP; FixedCollection нужен меньший интерфейс",
@@ -4537,7 +4539,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "interface Worker {\n  work(): void;\n  eat(): void;\n  sleep(): void;\n}\nclass Robot implements Worker { work() {} eat() {} sleep() {} }\n\nКакой принцип нарушен?",
+    "question": "```\ninterface Worker {\n  work(): void;\n  eat(): void;\n  sleep(): void;\n}\nclass Robot implements Worker { work() {} eat() {} sleep() {} }\n```\n\nКакой принцип нарушен?",
     "options": [
       "SRP; у Robot слишком много состояния",
       "DIP; Robot зависит от интерфейса",
@@ -4555,7 +4557,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "class Orders {\n  constructor() {\n    this.db = new PostgresDb();\n  }\n}\n\nКакой рефакторинг лучше всего реализует DIP?",
+    "question": "```\nclass Orders {\n  constructor() {\n    this.db = new PostgresDb();\n  }\n}\n```\n\nКакой рефакторинг лучше всего реализует DIP?",
     "options": [
       "Наследовать PostgresDb внутри Orders",
       "Внедрить интерфейс OrderRepository через конструктор",
@@ -4573,7 +4575,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "class Helper {\n  parseCsv(text) {}\n  rotateImage(img) {}\n  hashPassword(pwd) {}\n  connectToDb() {}\n}\n\nКакая проблема дизайна видна яснее всего?",
+    "question": "```\nclass Helper {\n  parseCsv(text) {}\n  rotateImage(img) {}\n  hashPassword(pwd) {}\n  connectToDb() {}\n}\n```\n\nКакая проблема дизайна видна яснее всего?",
     "options": [
       "Низкий полиморфизм",
       "Высокая связанность (coupling)",
@@ -4591,7 +4593,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "class Cart {\n  total() { return this.db.query(\"SELECT price FROM items\") * 1.2; }\n}\n\nКакой рефакторинг лучше всего снизит связанность?",
+    "question": "```\nclass Cart {\n  total() { return this.db.query(\"SELECT price FROM items\") * 1.2; }\n}\n```\n\nКакой рефакторинг лучше всего снизит связанность?",
     "options": [
       "Спрятать ценообразование за интерфейсом PriceProvider и внедрить его",
       "Добавить в total ещё SQL-запросов",
@@ -4609,7 +4611,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "interface Notifier {\n  send(message: string): void;\n}\nclass EmailNotifier implements Notifier { send(m) {} }\n\nЧто даёт этот интерфейс?",
+    "question": "```\ninterface Notifier {\n  send(message: string): void;\n}\nclass EmailNotifier implements Notifier { send(m) {} }\n```\n\nЧто даёт этот интерфейс?",
     "options": [
       "Конкретную реализацию SMTP",
       "Гарантию доставки сообщений",
@@ -4627,7 +4629,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "class Wallet {\n  balance = 0;\n  withdraw(n) { this.balance -= n; }\n}\nlet w = new Wallet();\nw.balance = -100;\n\nКакой принцип нарушен?",
+    "question": "```\nclass Wallet {\n  balance = 0;\n  withdraw(n) { this.balance -= n; }\n}\nlet w = new Wallet();\nw.balance = -100;\n```\n\nКакой принцип нарушен?",
     "options": [
       "LSP, потому что Wallet нельзя подставить",
       "Инкапсуляция; публичное состояние позволяет вызывающим нарушить инвариант",
@@ -4645,7 +4647,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "class Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n\nКакую проблему это иллюстрирует?",
+    "question": "```\nclass Bird {\n  fly() { return \"flying\"; }\n}\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\"); }\n}\n```\n\nКакую проблему это иллюстрирует?",
     "options": [
       "ISP; Penguin нужен меньший интерфейс",
       "OCP; Bird нельзя расширить",
@@ -4663,7 +4665,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "class Engine { start() {} }\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  start() { this.engine.start(); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\nclass Engine { start() {} }\nclass Car {\n  constructor(engine) { this.engine = engine; }\n  start() { this.engine.start(); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Композицию; Car делегирует поведение запуска внедрённому Engine",
       "Объект-бог со слишком многими ответственностями",
@@ -4681,7 +4683,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "interface Shape { area(): number; }\nclass Circle implements Shape { area() { return 3.14; } }\nclass Square implements Shape { area() { return 4; } }\nconst s: Shape = new Circle();\ns.area();\n\nЧто демонстрируется?",
+    "question": "```\ninterface Shape { area(): number; }\nclass Circle implements Shape { area() { return 3.14; } }\nclass Square implements Shape { area() { return 4; } }\nconst s: Shape = new Circle();\ns.area();\n```\n\nЧто демонстрируется?",
     "options": [
       "Наследование полей между Shape и Circle",
       "Только инкапсуляцию приватного состояния",
@@ -4699,7 +4701,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "interface Cache {\n  get(k: string): string;\n  set(k: string, v: string): void;\n  clear(): void;\n}\n\nЧто определяет этот интерфейс?",
+    "question": "```\ninterface Cache {\n  get(k: string): string;\n  set(k: string, v: string): void;\n  clear(): void;\n}\n```\n\nЧто определяет этот интерфейс?",
     "options": [
       "Точную внутреннюю структуру данных кэша",
       "Контракт операций кэша без деталей реализации",
@@ -4717,7 +4719,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "class Service {\n  constructor(clock) { this.clock = clock; }\n  isExpired(t) { return this.clock.now() > t; }\n}\nconst s = new Service(new Clock());\n\nДля чего нужен внедрённый clock?",
+    "question": "```\nclass Service {\n  constructor(clock) { this.clock = clock; }\n  isExpired(t) { return this.clock.now() > t; }\n}\nconst s = new Service(new Clock());\n```\n\nДля чего нужен внедрённый clock?",
     "options": [
       "Чтобы Service наследовал поведение времени",
       "Чтобы заставить Service использовать только настоящие системные часы",
@@ -4735,7 +4737,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "abstract class Dialog {\n  abstract createButton(): Button;\n  render() { this.createButton().draw(); }\n}\nclass WebDialog extends Dialog {\n  createButton() { return new WebButton(); }\n}\n\nКакой паттерн здесь показан?",
+    "question": "```\nabstract class Dialog {\n  abstract createButton(): Button;\n  render() { this.createButton().draw(); }\n}\nclass WebDialog extends Dialog {\n  createButton() { return new WebButton(); }\n}\n```\n\nКакой паттерн здесь показан?",
     "options": [
       "Factory Method; подкласс выбирает создаваемый продукт",
       "Strategy; алгоритм внедряется во время выполнения",
@@ -4753,7 +4755,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "interface Sort { run(items) {} }\nclass QuickSort implements Sort { run(items) {} }\nclass MergeSort implements Sort { run(items) {} }\nclass Table {\n  constructor(sort) { this.sort = sort; }\n}\n\nКакой это паттерн?",
+    "question": "```\ninterface Sort { run(items) {} }\nclass QuickSort implements Sort { run(items) {} }\nclass MergeSort implements Sort { run(items) {} }\nclass Table {\n  constructor(sort) { this.sort = sort; }\n}\n```\n\nКакой это паттерн?",
     "options": [
       "Observer, потому что Table следит за изменениями",
       "Decorator, потому что сортировка оборачивает элементы",
@@ -4771,7 +4773,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "class Subject {\n  listeners = [];\n  subscribe(fn) { this.listeners.push(fn); }\n  emit(v) { this.listeners.forEach(fn => fn(v)); }\n}\n\nКакой паттерн показан?",
+    "question": "```\nclass Subject {\n  listeners = [];\n  subscribe(fn) { this.listeners.push(fn); }\n  emit(v) { this.listeners.forEach(fn => fn(v)); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Strategy, потому что функции взаимозаменяемы",
       "Observer; субъект уведомляет подписанных слушателей",
@@ -4789,7 +4791,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "interface Reader { read(): string; }\nclass LegacyApi { fetchXml() { return \"<xml/>\"; } }\nclass LegacyAdapter implements Reader {\n  read() { return this.api.fetchXml(); }\n}\n\nКакой паттерн используется?",
+    "question": "```\ninterface Reader { read(): string; }\nclass LegacyApi { fetchXml() { return \"<xml/>\"; } }\nclass LegacyAdapter implements Reader {\n  read() { return this.api.fetchXml(); }\n}\n```\n\nКакой паттерн используется?",
     "options": [
       "Adapter; он транслирует fetchXml в интерфейс read",
       "Decorator; он добавляет поведение в read",
@@ -4807,7 +4809,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "interface Stream { write(s): void; }\nclass FileStream implements Stream { write(s) {} }\nclass LoggingStream implements Stream {\n  constructor(inner) { this.inner = inner; }\n  write(s) { console.log(s); this.inner.write(s); }\n}\n\nКакой паттерн показан?",
+    "question": "```\ninterface Stream { write(s): void; }\nclass FileStream implements Stream { write(s) {} }\nclass LoggingStream implements Stream {\n  constructor(inner) { this.inner = inner; }\n  write(s) { console.log(s); this.inner.write(s); }\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Adapter, потому что логирование меняет интерфейс",
       "Factory Method, потому что поток создаётся",
@@ -4825,7 +4827,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "abstract class Report {\n  build() { this.header(); this.body(); this.footer(); }\n  header() {}\n  footer() {}\n  abstract body(): void;\n}\n\nКакой паттерн показан?",
+    "question": "```\nabstract class Report {\n  build() { this.header(); this.body(); this.footer(); }\n  header() {}\n  footer() {}\n  abstract body(): void;\n}\n```\n\nКакой паттерн показан?",
     "options": [
       "Strategy; body внедряется во время выполнения",
       "Observer; шаги подписываются на build",
@@ -4843,7 +4845,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "class Translator {\n  constructor(db, cache, logger) {}\n  translate(text) {\n    const hit = this.cache.get(text);\n    const result = hit || this.db.lookup(text);\n    this.logger.log(text);\n    return result;\n  }\n}\n\nКакую роль играет Translator?",
+    "question": "```\nclass Translator {\n  constructor(db, cache, logger) {}\n  translate(text) {\n    const hit = this.cache.get(text);\n    const result = hit || this.db.lookup(text);\n    this.logger.log(text);\n    return result;\n  }\n}\n```\n\nКакую роль играет Translator?",
     "options": [
       "Observer, уведомляющий кэш и логгер",
       "Facade, упрощающий многошаговую задачу подсистемы",
@@ -4861,7 +4863,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "class Price {\n  value(item) {\n    let total = item.base;\n    if (item.tax) total += item.base * item.tax;\n    if (item.fee) total += item.fee;\n    return total;\n  }\n}\n\nКакое изменение будет рефакторингом, сохраняющим поведение?",
+    "question": "```\nclass Price {\n  value(item) {\n    let total = item.base;\n    if (item.tax) total += item.base * item.tax;\n    if (item.fee) total += item.fee;\n    return total;\n  }\n}\n```\n\nКакое изменение будет рефакторингом, сохраняющим поведение?",
     "options": [
       "Выделить хелперы calculateTax и addFee без изменения поведения",
       "Удалить ветку налога, чтобы сократить метод",
@@ -4879,7 +4881,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "class Processor {\n  run(o) {\n    a.update(o.x);\n    b.update(o.y);\n    c.update(o.z);\n    d.update(o.w);\n  }\n}\n\nКакой запах кода вероятнее всего, если такой паттерн изменений повторяется во многих классах?",
+    "question": "```\nclass Processor {\n  run(o) {\n    a.update(o.x);\n    b.update(o.y);\n    c.update(o.z);\n    d.update(o.w);\n  }\n}\n```\n\nКакой запах кода вероятнее всего, если такой паттерн изменений повторяется во многих классах?",
     "options": [
       "Мёртвый код",
       "Отказ от наследства",
@@ -4897,7 +4899,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "class Invoice {\n  total(items, tax) { return items.reduce((a, i) => a + i, 0) * (1 + tax); }\n}\n\nЧто делает этот метод легко тестируемым модульно?",
+    "question": "```\nclass Invoice {\n  total(items, tax) { return items.reduce((a, i) => a + i, 0) * (1 + tax); }\n}\n```\n\nЧто делает этот метод легко тестируемым модульно?",
     "options": [
       "Он пишет в настоящую базу данных",
       "Он зависит от системных часов",
@@ -4915,7 +4917,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "type Result =\n  { ok: true; value: number } |\n  { ok: false; error: string };\nfunction show(r: Result) {\n  if (r.ok) return r.value;\n  return r.error;\n}\n\nЧто это демонстрирует?",
+    "question": "```\ntype Result =\n  { ok: true; value: number } |\n  { ok: false; error: string };\nfunction show(r: Result) {\n  if (r.ok) return r.value;\n  return r.error;\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Использование any, чтобы избежать проверок компилятора",
       "Различимое объединение, сужающее недопустимые состояния",
@@ -4933,7 +4935,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "class UserCard extends React.Component {\n  state = { data: null };\n  componentDidMount() { fetchUser(this.props.id).then(d => this.setState({ data: d })); }\n  render() { return this.props.renderCard(this.state.data); }\n}\n\nКакой рефакторинг лучше всего соответствует SRP?",
+    "question": "```\nclass UserCard extends React.Component {\n  state = { data: null };\n  componentDidMount() { fetchUser(this.props.id).then(d => this.setState({ data: d })); }\n  render() { return this.props.renderCard(this.state.data); }\n}\n```\n\nКакой рефакторинг лучше всего соответствует SRP?",
     "options": [
       "Перенести получение данных в колбэк renderCard",
       "Добавить в UserCard ещё поля состояния",
@@ -4951,7 +4953,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "class PlaceOrder {\n  constructor(db) { this.db = db; }\n  run(cmd) { this.db.query(\"INSERT INTO orders ...\"); }\n}\n\nКакое изменение лучше всего соответствует чистой архитектуре?",
+    "question": "```\nclass PlaceOrder {\n  constructor(db) { this.db = db; }\n  run(cmd) { this.db.query(\"INSERT INTO orders ...\"); }\n}\n```\n\nКакое изменение лучше всего соответствует чистой архитектуре?",
     "options": [
       "Зависеть от интерфейса OrderRepository, реализованного в инфраструктурном слое",
       "Напрямую импортировать ORM в сценарий использования",
@@ -4969,7 +4971,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "class Money {\n  constructor(amount, currency) { this.amount = amount; this.currency = currency; }\n  add(other) { return new Money(this.amount + other.amount, this.currency); }\n}\n\nКакую концепцию DDD это иллюстрирует?",
+    "question": "```\nclass Money {\n  constructor(amount, currency) { this.amount = amount; this.currency = currency; }\n  add(other) { return new Money(this.amount + other.amount, this.currency); }\n}\n```\n\nКакую концепцию DDD это иллюстрирует?",
     "options": [
       "Корень агрегата с идентичностью",
       "Доменную службу, вызывающую репозиторий",
@@ -4987,7 +4989,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "class Invoice {\n  constructor() { this.gateway = new StripeGateway(); }\n  charge(amount) { return this.gateway.charge(amount); }\n}\n\nПочему это трудно тестировать модульно и что это исправит?",
+    "question": "```\nclass Invoice {\n  constructor() { this.gateway = new StripeGateway(); }\n  charge(amount) { return this.gateway.charge(amount); }\n}\n```\n\nПочему это трудно тестировать модульно и что это исправит?",
     "options": [
       "Методов слишком мало; добавить ещё утверждений",
       "Нарушение DIP; внедрить интерфейс PaymentGateway, чтобы можно было использовать подделку",
@@ -5005,7 +5007,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "class Application {\n  parseCsv() {}\n  sendEmail() {}\n  renderChart() {}\n  runSql() {}\n  handleHttp() {}\n}\n\nКакой это антипаттерн?",
+    "question": "```\nclass Application {\n  parseCsv() {}\n  sendEmail() {}\n  renderChart() {}\n  runSql() {}\n  handleHttp() {}\n}\n```\n\nКакой это антипаттерн?",
     "options": [
       "Strategy",
       "Observer",
@@ -5023,7 +5025,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "class User {\n  constructor(name) { this.name = name; }\n  save() { db.save(this); }\n  toCsv() { return this.name + \",\"; }\n}\n\nКакой принцип нарушен?",
+    "question": "```\nclass User {\n  constructor(name) { this.name = name; }\n  save() { db.save(this); }\n  toCsv() { return this.name + \",\"; }\n}\n```\n\nКакой принцип нарушен?",
     "options": [
       "SRP; сохранение и форматирование не относятся к заботам доменной сущности",
       "LSP; User нельзя наследовать",
@@ -5041,7 +5043,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "class Notifier {\n  send(user, channel) {\n    if (channel === \"sms\") return this.sms(user);\n    return this.email(user);\n  }\n}\n\nКаков рефакторинг, дружелюбный к OCP?",
+    "question": "```\nclass Notifier {\n  send(user, channel) {\n    if (channel === \"sms\") return this.sms(user);\n    return this.email(user);\n  }\n}\n```\n\nКаков рефакторинг, дружелюбный к OCP?",
     "options": [
       "Добавить ещё if для push-уведомлений",
       "Сделать sms и email приватными",
@@ -5059,7 +5061,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "class Counter {\n  inc() { this.value = this.value + 1; }\n}\nclass DownCounter extends Counter {\n  inc() { this.value = this.value - 1; }\n}\n\nВ чём проблема с LSP?",
+    "question": "```\nclass Counter {\n  inc() { this.value = this.value + 1; }\n}\nclass DownCounter extends Counter {\n  inc() { this.value = this.value - 1; }\n}\n```\n\nВ чём проблема с LSP?",
     "options": [
       "У подкласса слишком мало методов",
       "Переопределение обращает обещанное поведение inc",
@@ -5077,7 +5079,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "class SimplePrinter {\n  print() {}\n  scan() { throw new Error(\"no scanner\"); }\n  fax() { throw new Error(\"no fax\"); }\n}\n\nЕсли интерфейс Device требует все три метода, какой принцип нарушен?",
+    "question": "```\nclass SimplePrinter {\n  print() {}\n  scan() { throw new Error(\"no scanner\"); }\n  fax() { throw new Error(\"no fax\"); }\n}\n```\n\nЕсли интерфейс Device требует все три метода, какой принцип нарушен?",
     "options": [
       "DIP; интерфейс внедрён",
       "OCP; новые устройства требуют правок",
@@ -5095,7 +5097,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "class UseCase {\n  constructor() { this.repo = new SqlUserRepo(); }\n}\n\nКакой класс должен владеть абстракцией UserRepo?",
+    "question": "```\nclass UseCase {\n  constructor() { this.repo = new SqlUserRepo(); }\n}\n```\n\nКакой класс должен владеть абстракцией UserRepo?",
     "options": [
       "Сценарий использования или доменный слой, а SQL-реализация поставляется извне",
       "Пакет драйвера SQL",
@@ -5113,7 +5115,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "class Checkout {\n  pay(method, amount) {\n    if (method === \"card\") return card(amount);\n    if (method === \"cash\") return cash(amount);\n  }\n}\n\nЧто демонстрирует этот код?",
+    "question": "```\nclass Checkout {\n  pay(method, amount) {\n    if (method === \"card\") return card(amount);\n    if (method === \"cash\") return cash(amount);\n  }\n}\n```\n\nЧто демонстрирует этот код?",
     "options": [
       "Facade, скрывающий детали оплаты",
       "Observer методов оплаты",
@@ -5131,7 +5133,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "class Store {\n  constructor() { this.subscribers = []; }\n  on(fn) { this.subscribers.push(fn); }\n  set(v) { this.value = v; this.subscribers.forEach(fn => fn(v)); }\n}\n\nКакова здесь характеристика связанности?",
+    "question": "```\nclass Store {\n  constructor() { this.subscribers = []; }\n  on(fn) { this.subscribers.push(fn); }\n  set(v) { this.value = v; this.subscribers.forEach(fn => fn(v)); }\n}\n```\n\nКакова здесь характеристика связанности?",
     "options": [
       "Store зависит от конкретных классов подписчиков",
       "Store слабо связан с подписчиками через колбэки",
@@ -5149,7 +5151,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "class Logger {\n  write(msg) { console.log(msg); }\n}\nclass TimestampLogger {\n  constructor(inner) { this.inner = inner; }\n  write(msg) { this.inner.write(Date.now() + \" \" + msg); }\n}\n\nКакой рефакторинг улучшит дизайн?",
+    "question": "```\nclass Logger {\n  write(msg) { console.log(msg); }\n}\nclass TimestampLogger {\n  constructor(inner) { this.inner = inner; }\n  write(msg) { this.inner.write(Date.now() + \" \" + msg); }\n}\n```\n\nКакой рефакторинг улучшит дизайн?",
     "options": [
       "Заставить Logger наследоваться от TimestampLogger",
       "Добавить метки времени внутрь Logger и удалить второй класс",
@@ -5167,7 +5169,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "class CheckoutFacade {\n  constructor(cart, payments, shipping, mailer) {}\n  place(order) {\n    this.cart.clear();\n    const id = this.payments.charge(order);\n    this.shipping.schedule(id);\n    this.mailer.confirm(id);\n  }\n}\n\nВ чём главная польза этого класса?",
+    "question": "```\nclass CheckoutFacade {\n  constructor(cart, payments, shipping, mailer) {}\n  place(order) {\n    this.cart.clear();\n    const id = this.payments.charge(order);\n    this.shipping.schedule(id);\n    this.mailer.confirm(id);\n  }\n}\n```\n\nВ чём главная польза этого класса?",
     "options": [
       "Он даёт клиентам одну простую точку входа для многошагового процесса",
       "Он заменяет всех четырёх партнёров одной базой данных",
@@ -5185,7 +5187,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "class EmailNormalizer {\n  normalize(email) {\n    return email.trim().toLowerCase();\n  }\n}\n\nКакой тест лучше всего соответствует модульному тестированию?",
+    "question": "```\nclass EmailNormalizer {\n  normalize(email) {\n    return email.trim().toLowerCase();\n  }\n}\n```\n\nКакой тест лучше всего соответствует модульному тестированию?",
     "options": [
       "Вызвать normalize на живом почтовом сервере",
       "Запустить всё приложение и отправить настоящую форму",
@@ -5203,7 +5205,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "interface Repository {\n  get(id: string): Promise<Entity>;\n}\nclass Service {\n  constructor(private repo: Repository) {}\n  load(id: string) { return this.repo.get(id); }\n}\n\nЧто это демонстрирует?",
+    "question": "```\ninterface Repository {\n  get(id: string): Promise<Entity>;\n}\nclass Service {\n  constructor(private repo: Repository) {}\n  load(id: string) { return this.repo.get(id); }\n}\n```\n\nЧто это демонстрирует?",
     "options": [
       "Конкретное подключение к базе данных, скрытое в Service",
       "Инверсию зависимостей через типизированный интерфейс, внедрённый в конструктор",
@@ -5221,15 +5223,15 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "class UserCard extends React.Component {\n  state = { data: null };\n  componentDidMount() { fetchUser(this.props.id).then(d => this.setState({ data: d })); }\n  render() { return this.props.renderCard(this.state.data); }\n}\n\nКакой рефакторинг вернее всего реализует SRP в этом случае?",
+    "question": "```\nclass OrderReport {\n  calculateTax(order) { /* tax rules */ }\n  saveToDatabase(order) { /* persistence */ }\n  emailReport(order) { /* mailing */ }\n  render(order) { return this.calculateTax(order); }\n}\n```\n\nКакой рефакторинг вернее всего реализует принцип единственной ответственности?",
     "options": [
-      "Перенести получение данных в колбэк renderCard",
-      "Добавить в UserCard ещё поля состояния",
-      "Удалить componentDidMount",
-      "Вынести получение данных в пользовательский хук и оставить за классом только представление"
+      "Добавить в render() ещё вычисления",
+      "Разделить расчёт налогов, сохранение, отправку отчёта и отрисовку по отдельным классам",
+      "Сделать все методы статическими",
+      "Хранить заказ в глобальной переменной"
     ],
-    "correctIndex": 3,
-    "explanation": "Получение данных и представление здесь — разные причины для изменения. Если вынести получение данных, компонент будет отвечать только за отрисовку.",
+    "correctIndex": 1,
+    "explanation": "OrderReport изменяется из-за правил расчёта налогов, способа хранения, отправки отчёта и представления — четыре причины для изменения. Если разделить ответственности по отдельным классам, у каждого класса останется по одной причине для изменения.",
     "docUrl": "https://en.wikipedia.org/wiki/SOLID",
     "topics": [
       "solid-in-react",
@@ -5239,7 +5241,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "class TransferMoney {\n  constructor(db) { this.db = db; }\n  run(cmd) {\n    this.db.query(\"UPDATE accounts SET ...\");\n  }\n}\n\nВ чём главная архитектурная проблема?",
+    "question": "```\nclass TransferMoney {\n  constructor(db) { this.db = db; }\n  run(cmd) {\n    this.db.query(\"UPDATE accounts SET ...\");\n  }\n}\n```\n\nВ чём главная архитектурная проблема?",
     "options": [
       "Сценарий использования зависит напрямую от SQL-инфраструктуры, а не от абстракции",
       "У сущностей слишком мало полей",
@@ -5257,7 +5259,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "class Order {\n  id: string;\n  status = \"new\";\n  ship() { this.status = \"shipped\"; }\n}\n\nКакую концепцию DDD лучше всего представляет Order?",
+    "question": "```\nclass Order {\n  id: string;\n  status = \"new\";\n  ship() { this.status = \"shipped\"; }\n}\n```\n\nКакую концепцию DDD лучше всего представляет Order?",
     "options": [
       "Объект-значение без идентичности",
       "Реализацию репозитория",
@@ -5275,7 +5277,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "class PriceService {\n  total(cart) {\n    const tax = new TaxCalculator().for(cart);\n    const fee = new Gateway().fee();\n    return cart.sum() + tax + fee;\n  }\n}\n\nПочему это трудно изолировать в тестах?",
+    "question": "```\nclass PriceService {\n  total(cart) {\n    const tax = new TaxCalculator().for(cart);\n    const fee = new Gateway().fee();\n    return cart.sum() + tax + fee;\n  }\n}\n```\n\nПочему это трудно изолировать в тестах?",
     "options": [
       "Нет возвращаемого значения",
       "Он создаёт партнёров внутри, поэтому зависимости нельзя заменить",
@@ -5293,7 +5295,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "class Utils {\n  static format() {}\n  static validate() {}\n  static connect() {}\n  static render() {}\n  static send() {}\n}\n\nКакой антипаттерн виден яснее всего?",
+    "question": "```\nclass Utils {\n  static format() {}\n  static validate() {}\n  static connect() {}\n  static render() {}\n  static send() {}\n}\n```\n\nКакой антипаттерн виден яснее всего?",
     "options": [
       "Strategy",
       "Decorator",
@@ -5311,7 +5313,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "class Cart {\n  total(items) {\n    let sum = 0;\n    for (const i of items) {\n      if (i.active) sum += i.price;\n    }\n    return sum;\n  }\n}\n\nКакое изменение будет рефакторингом, сохраняющим поведение?",
+    "question": "```\nclass Cart {\n  total(items) {\n    let sum = 0;\n    for (const i of items) {\n      if (i.active) sum += i.price;\n    }\n    return sum;\n  }\n}\n```\n\nКакое изменение будет рефакторингом, сохраняющим поведение?",
     "options": [
       "Заменить цикл на items.filter(i => i.active).reduce((s, i) => s + i.price, 0)",
       "Включить неактивные элементы в сумму",
@@ -5329,7 +5331,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "class Order {\n  calculateTotal() { /* tax, shipping, and discount logic in one method */ }\n}\n\nКакой запах кода и какой рефакторинг подходят лучше всего?",
+    "question": "```\nclass Order {\n  calculateTotal() { /* tax, shipping, and discount logic in one method */ }\n}\n```\n\nКакой запах кода и какой рефакторинг подходят лучше всего?",
     "options": [
       "Мёртвый код; удалить метод",
       "Зависть к чужим функциям; перенести всю логику в базу данных",
@@ -5347,7 +5349,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "class Notifier {\n  constructor() { this.client = new MailClient(); }\n}\n\nКакое изменение демонстрирует внедрение зависимости?",
+    "question": "```\nclass Notifier {\n  constructor() { this.client = new MailClient(); }\n}\n```\n\nКакое изменение демонстрирует внедрение зависимости?",
     "options": [
       "Добавить новый MailClient внутри send",
       "Принимать параметр MailClient в конструкторе",
@@ -5365,7 +5367,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "class Formatter {\n  constructor(strategy) { this.strategy = strategy; }\n  format(value) { return this.strategy(value); }\n}\nconst csv = new Formatter(v => v.join(\",\"));\n\nЧто это демонстрирует?",
+    "question": "```\nclass Formatter {\n  constructor(strategy) { this.strategy = strategy; }\n  format(value) { return this.strategy(value); }\n}\nconst csv = new Formatter(v => v.join(\",\"));\n```\n\nЧто это демонстрирует?",
     "options": [
       "Наследование Formatter стратегией",
       "Нарушение LSP",
@@ -5378,6 +5380,3580 @@ export const questions = [
     "topics": [
       "composition",
       "strategy"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "В формулировке SRP Роберта Мартина, ориентированной на действующих лиц (actors), что считается «причиной для изменения»?",
+    "options": [
+      "Изменение, запрошенное одним действующим лицом (группой заинтересованных сторон), которое хочет, чтобы модуль вел себя иначе",
+      "Любая одна строка кода, которую нужно отредактировать",
+      "Любое изменение сигнатуры публичного метода",
+      "Каждая отдельная таблица базы данных, к которой обращается модуль"
+    ],
+    "correctIndex": 0,
+    "explanation": "SRP ориентирован на действующих лиц: если две разные группы просят изменения по разным направлениям, эти направления должны находиться в разных модулях. Количество строк или таблиц — лишь прокси-показатели, а не критерий.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Модуль изменяют отдел биллинга, отдел поддержки и отдел соответствия, каждый по своей несвязанной политике. Какая проблема SRP наиболее вероятна?",
+    "options": [
+      "Он слишком короткий, чтобы его поддерживать",
+      "У него несколько действующих лиц, а значит, несколько причин для изменения",
+      "Ему не хватает базового класса",
+      "Он, должно быть, использует слишком много интерфейсов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Разные действующие лица тянут модуль в разные стороны — это симптом нарушения SRP в акторной формулировке. Размер и количество интерфейсов сами по себе не доказывают нарушение SRP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "Какова практическая цена агрессивного следования OCP с абстракциями на каждый мыслимый вариант?",
+    "options": [
+      "Абстракции гарантируют, что программа будет работать быстрее",
+      "Новые варианты никогда нельзя будет добавить позже",
+      "Косвенность и спекулятивное проектирование могут сделать код сложнее для понимания, чем те изменения, которые они должны были поглощать",
+      "Тестирование становится невозможным без наследования"
+    ],
+    "correctIndex": 2,
+    "explanation": "OCP меняет риск модификации на сложность абстракций, поэтому его следует применять там, где изменчивость реальна (например, за швом, покрытым тестами), а не спекулятивно повсюду. Сам по себе он не меняет скорость выполнения и не запрещает будущие изменения.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Какой механизм наиболее напрямую позволяет применять OCP в TypeScript без иерархий классов?",
+    "options": [
+      "Редактировать центральный switch каждый раз при добавлении тега",
+      "Делать каждый обработчик глобальным синглтоном",
+      "Запрещать вызывающим передавать новые варианты",
+      "Дискриминированное объединение плюс реестр обработчиков, ключом которого является тег, расширяемый добавлением записей"
+    ],
+    "correctIndex": 3,
+    "explanation": "Новое поведение добавляется новой записью реестра или объектом-обработчиком, а не правкой стабильного кода диспетчеризации. Центральный switch, который приходится редактировать для каждого тега, — это именно та модификация, которой OCP пытается избежать.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "По правилам проектирования по контракту для LSP что подтип может делать с предусловием метода базового класса?",
+    "options": [
+      "Он не должен его усиливать: он должен принимать как минимум все входные данные, которые принимал базовый класс",
+      "Он может требовать более узкие входные данные, если задокументирует их",
+      "Он должен отклонять входные данные из пакета своего подкласса",
+      "Он может добавить обязательный второй аргумент"
+    ],
+    "correctIndex": 0,
+    "explanation": "Усиление предусловий нарушает подставляемость, поскольку вызывающие, полагающиеся на базовый контракт, могут передать теперь отклоняемые входные данные. Подтипы могут расширять принимаемые входные данные, а не сужать их.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Какой инвариант должен сохранять подтип, чтобы удовлетворять ограничению истории в LSP?",
+    "options": [
+      "Он должен разрешать дополнительную историю, запрещённую базовым классом, способом, заметным для вызывающих",
+      "Последовательности вызовов, легальные для базового класса, должны оставаться легальными и сохранять его инварианты, таким же наблюдаемым образом",
+      "Он должен по-другому переупорядочивать вызовы методов",
+      "Он должен раскрывать новые публичные изменяемые поля"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ограничение истории гласит, что подтип не может делать через последовательности вызовов то, что базовый класс не разрешал бы. Дополнительные возможности допустимы, только если истории, легальные для базового класса, по-прежнему ведут себя как обещано.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Базовый `Storage.save` обещает сохранить любую допустимую запись или выбросить `StorageError`. Подкласс вместо этого выбрасывает `NetworkDown`. Какой контракт LSP нарушен?",
+    "options": [
+      "Он использовал наследование вместо композиции",
+      "Он вернул промис",
+      "Он заменил обещанный тип исключения недокументированным, поэтому вызывающие по базовому контракту не могут его обработать",
+      "Он задокументировал ошибку в комментарии"
+    ],
+    "correctIndex": 2,
+    "explanation": "Вызывающие, написанные по базовому классу, могут предвидеть только задокументированные режимы отказа. Подмена недокументированными исключениями нарушает контракт постусловия/отказа, даже если «счастливый путь» работает.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Почему ISP снова важен во время компиляции, помимо поведения во время выполнения?",
+    "options": [
+      "Интерфейсы замедляют диспетчеризацию методов",
+      "Маленькие интерфейсы нельзя реализовать полиморфно",
+      "TypeScript стирает интерфейсы во время выполнения",
+      "Клиенты должны перекомпилироваться (или заново зависеть), когда меняется «толстый» интерфейс, даже из-за методов, которые они никогда не вызывают"
+    ],
+    "correctIndex": 3,
+    "explanation": "«Толстый» интерфейс создаёт искусственные зависимости на этапе компиляции: любое изменение заставляет каждого реализующего и каждого клиента пересобираться. Интерфейсы по ролям сокращают эту поверхность зависимостей.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "В чём идея «интерфейс на клиентскую роль» (паттерн построителя интерфейсов)?",
+    "options": [
+      "Каждый контекст-потребитель объявляет узкий интерфейс, который ему действительно нужен, а реализующие удовлетворяют нескольким из них",
+      "Один общий интерфейс строится объединением всех потребностей клиентов",
+      "Клиенты строят интерфейсы во время выполнения с помощью рефлексии",
+      "Каждый класс получает ровно один интерфейс на метод"
+    ],
+    "correctIndex": 0,
+    "explanation": "Потребители определяют операции, которые они используют; один реализующий может структурно удовлетворять многим маленьким интерфейсам по ролям. Это ISP, применённый со стороны клиента, что распространено при структурной типизации.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "В терминах DIP что такое «деталь» в противоположность «политике»?",
+    "options": [
+      "Деталь — это приватное поле; политика — это публичный метод",
+      "Политика — это бизнес-правило (что делать); деталь — это заменяемый механизм (база данных, часы, сеть), используемый для его осуществления",
+      "Деталь — это любой устаревший код; политика — это новый код",
+      "Политика — это интерфейс; деталь — это класс"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIP гласит, что модули политики должны зависеть от абстракций нужных им деталей, разворачивая обычную стрелку от политики к конкретному механизму. Сами по себе интерфейсы не решают, какая сторона является политикой.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Почему DIP зависит от соблюдения LSP реализациями его абстракций?",
+    "options": [
+      "Абстракции не могут существовать без наследования",
+      "Все реализации должны разделять один конструктор",
+      "Любая реализация, подключаемая за абстракцией, должна быть безопасно подставляема вместо других",
+      "DIP запрещает подстановку во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Инверсия помогает, только если взаимозаменяемые реализации ведут себя так, как обещает абстракция; реализация, нарушающая LSP, ломает клиентов независимо от того, куда направлена стрелка зависимости.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "lsp"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Какой тип связности занимает самое низкое место, когда элементы связаны лишь тем, что находятся в одной произвольной группе (например, выполнялись на одной неделе)?",
+    "options": [
+      "Функциональная связность",
+      "Коммуникационная связность",
+      "Последовательная связность",
+      "Случайная связность"
+    ],
+    "correctIndex": 3,
+    "explanation": "Случайная связность — самая слабая, поскольку у элементов нет общей цели, потока данных или синхронизации. Функциональная связность, при которой каждый элемент вносит вклад в одну задачу, занимает самое высокое место.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Два метода в модуле разделяют одну структуру данных и обычно вызываются вместе в фиксированном порядке. Что описывает модуль?",
+    "options": [
+      "Как минимум коммуникационную/последовательную связность: разделяемые данные и порядок связывают элементы",
+      "Текстовую связность, основанную на нахождении в одном файле",
+      "Случайную связность без какой-либо связи",
+      "Отрицательную связность, которую нужно удалить"
+    ],
+    "correctIndex": 0,
+    "explanation": "Разделение одних и тех же входных данных (коммуникационная связность) или передача результата на следующий шаг (последовательная) указывают на реальную связность выше случайного уровня. Само по себе совместное расположение в одном файле ничего не доказывает.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion",
+      "coupling"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Что измеряют входящая (afferent) и исходящая (efferent) связанность пакета?",
+    "options": [
+      "Входящая: строки кода; исходящая: количество тестов",
+      "Входящая: сколько внешних пакетов зависит от него; исходящая: от скольких зависит он",
+      "Входящая: глубина наследования; исходящая: связность",
+      "Входящая: задержка во время выполнения; исходящая: время компиляции"
+    ],
+    "correctIndex": 1,
+    "explanation": "Входящая связанность — это входящая зависимость (fan-in), исходящая — исходящая (fan-out). Пакет с высокой входящей связанностью широко используется как зависимость, поэтому его изменение широко распространяется волнами.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Связанность по содержанию считается самой тяжёлой формой. Что происходит при связанности по содержанию?",
+    "options": [
+      "Два модуля разделяют опубликованный интерфейс",
+      "Два модуля обмениваются только неизменяемыми значениями",
+      "Один модуль напрямую модифицирует или залезает во внутренние данные или код другого модуля",
+      "Два модуля связаны только во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Залезание во внутренности другого модуля (его приватное представление) хуже штампованной или связанности по данным, поскольку любое внутреннее изменение ломает вторгающегося. Разделение интерфейса в сравнении выглядит слабой связанностью.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling",
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "В чём проблема «уровня абстракции», когда низкоуровневая деталь протекает в высокоуровневый API?",
+    "options": [
+      "API становится слишком коротким",
+      "Код компилируется слишком быстро",
+      "Вызывающие должны писать больше модульных тестов",
+      "Клиенты вынуждены рассуждать о детали и зависеть от неё, что сводит на нет цель абстракции"
+    ],
+    "correctIndex": 3,
+    "explanation": "Текучая абстракция заставляет клиентов зависеть от механики реализации (строки SQL, форматы передачи), поэтому деталь больше нельзя свободно менять. Исправление — скрыть деталь за возможностью (capability).",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "topics": [
+      "abstraction"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "Скрытие информации по Парнасу, идея, лежащая в основе инкапсуляции, гласит, что каждый модуль должен скрывать какой выбор?",
+    "options": [
+      "Проектное решение, которое, скорее всего, изменится, раскрывая остальным только стабильный интерфейс",
+      "Тело каждого метода, раскрывая вместо этого сырые поля",
+      "Только свои импорты, раскрывая внутренности для тестирования",
+      "Имя своего класса, раскрывая всё остальное"
+    ],
+    "correctIndex": 0,
+    "explanation": "Скрывайте нестабильное решение (представление, алгоритм) за стабильной границей, чтобы оно могло меняться без волн. Скрывать произвольные вещи, раскрывая состояние, сводит цель на нет.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "В чём проблема хрупкого базового класса?",
+    "options": [
+      "Базовые классы всегда медленнее композиции",
+      "Изменение базового класса молча ломает подклассы, которые переопределяли его поведение или неявно от него зависели",
+      "Подклассы не могут иметь собственные конструкторы",
+      "Наследование требует, чтобы все методы были публичными"
+    ],
+    "correctIndex": 1,
+    "explanation": "Подклассы часто зависят от неспецифицированного поведения базового класса (какие методы вызывают какие), поэтому изменения базы ломают их невидимо. Композиция избегает этой связанности по «белому ящику».",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Почему Ellipse как подкласс Circle — классическая ловушка LSP?",
+    "options": [
+      "У окружностей нет формулы площади",
+      "Ellipse нужно собственное свойство color",
+      "Контракт Circle позволяет независимо менять ширину и высоту; Ellipse не может это выполнить, сохраняя один радиус",
+      "Подклассы не могут добавлять методы"
+    ],
+    "correctIndex": 2,
+    "explanation": "Независимые setWidth/setHeight у Circle нельзя выполнить для эллипса с одним радиусом, поэтому подстановка ломает ожидания вызывающих. Геометрическая интуиция «is-a» не совпадает с поведенческим контрактом.",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "lsp"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "Почему наследование называют повторным использованием по «белому ящику», а композицию — по «чёрному ящику»?",
+    "options": [
+      "Наследование компилируется быстрее композиции",
+      "Повторное использование по «чёрному ящику» запрещает интерфейсы",
+      "Повторное использование по «белому ящику» использует только приватные поля",
+      "Наследование требует знания внутренностей базового класса для безопасного переопределения; композиция использует только публичный интерфейс сотрудничающего объекта"
+    ],
+    "correctIndex": 3,
+    "explanation": "Наследование связывает вас с деталями реализации (самовызовы, инварианты), тогда как сотрудничающий объект при композиции используется только через его публичный контракт. Поэтому для повторного использования предпочитают композицию.",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "topics": [
+      "composition",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Чем полиморфизм подтипов отличается от параметрического полиморфизма?",
+    "options": [
+      "Подтипы: объект одного типа используется там, где ожидается другой, и диспетчеризация выбирает его поведение; параметрический: одно обобщённое определение работает для многих типов",
+      "Полиморфизм подтипов использует обобщения; параметрический — наследование",
+      "Это тождественные понятия",
+      "Параметрический полиморфизм требует виртуальных методов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Полиморфизм подтипов (включения) опирается на иерархию типов и динамическую диспетчеризацию; параметрический полиморфизм (обобщения) позволяет одному определению инстанцироваться для многих типов без иерархии.",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Как полиморфизм поддерживает OCP в точке вызова?",
+    "options": [
+      "Полиморфизм автоматически пишет новые подтипы",
+      "Точка вызова зависит от абстракции, поэтому новые подтипы добавляют поведение без модификации точки вызова",
+      "Новые подтипы должны редактировать точку вызова",
+      "Полиморфизм устраняет необходимость в абстракциях"
+    ],
+    "correctIndex": 1,
+    "explanation": "Зависимость от абстракции позволяет новым реализациям вставать за существующим клиентским кодом. Если клиенты ветвятся по конкретным типам, полиморфизм не может дать эту открытость.",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism",
+      "ocp"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Что главным образом даёт «программировать на интерфейс, а не на реализацию»?",
+    "options": [
+      "Каждый метод становится статическим",
+      "Наследование больше нигде не нужно",
+      "Клиенты продолжают работать, когда реализация заменяется другой с тем же контрактом",
+      "Время компиляции всегда улучшается"
+    ],
+    "correctIndex": 2,
+    "explanation": "Зависимость от контракта, а не от конкретного класса, и позволяет подстановку, тестовые двойники и OCP. Сама по себе она не устраняет наследование и не меняет скорость компиляции.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "topics": [
+      "interfaces",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "В чём основной компромисс внедрения через сеттеры по сравнению с внедрением через конструктор?",
+    "options": [
+      "Внедрение через сеттеры всегда быстрее",
+      "Внедрение через конструктор нельзя использовать с интерфейсами",
+      "Внедрение через сеттеры обеспечивает неизменяемость",
+      "Внедрение через сеттеры допускает необязательные/поздние зависимости, но допускает объекты в частично инициализированном состоянии; внедрение через конструктор гарантирует наличие обязательных зависимостей"
+    ],
+    "correctIndex": 3,
+    "explanation": "Внедрение через конструктор делает обязательных сотрудничающих обязательными и явными при создании. Внедрение через сеттеры гибко для необязательных зависимостей, но может оставить объект непригодным, если сеттер забыли вызвать.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection",
+      "dip"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "Чем антипаттерн локатора сервисов отличается от внедрения зависимостей?",
+    "options": [
+      "Компонент сам тянет свои зависимости из глобального реестра, поэтому его реальные требования скрыты до времени выполнения",
+      "Локатор внедряет через конструктор",
+      "Локация сервисов — просто другое название внедрения через конструктор",
+      "Локатор проверяется на этапе компиляции, как DI"
+    ],
+    "correctIndex": 0,
+    "explanation": "С локатором класс не объявляет, что ему нужно; отсутствующие регистрации падают во время выполнения. DI делает зависимости явными в собственной сигнатуре компонента.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection",
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "Чем Factory Method отличается от простой статической фабричной функции, переключающейся по имени типа?",
+    "options": [
+      "Это полностью тождественные паттерны",
+      "Factory Method откладывает выбор конкретного продукта подклассу, переопределяющему метод создания; статическая версия централизует switch в одном месте",
+      "Статическая фабрика всегда использует наследование",
+      "Factory Method запрещает возвращать интерфейсы"
+    ],
+    "correctIndex": 1,
+    "explanation": "В Factory Method создатель делегирует инстанцирование подклассам, поэтому новые продукты появляются как новые подклассы (дружественно к OCP). Центральный switch приходится редактировать для каждого нового типа.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "ocp"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Что добавляет параметризованный вариант Factory Method?",
+    "options": [
+      "Второй базовый класс для каждого продукта",
+      "Глобальные переменные для продуктов",
+      "Метод создания принимает параметр, указывающий, какой вариант продукта построить, а класс-создатель по-прежнему не знает конкретный класс",
+      "Обязательные продукты-синглтоны"
+    ],
+    "correctIndex": 2,
+    "explanation": "Параметризация позволяет одному фабричному методу выбирать среди родственных продуктов (например, по классу или ключу) без того, чтобы вызывающие называли конкретные классы. Это вариация в том, кто/что решает конкретный тип.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Помимо OCP, какую выгоду для тестирования даёт Strategy алгоритмам?",
+    "options": [
+      "Алгоритмы больше нельзя тестировать",
+      "Тесты должны инстанцировать каждую стратегию одновременно",
+      "Strategy заменяет необходимость в утверждениях",
+      "Каждый алгоритм можно модульно тестировать изолированно с простыми входными данными, не конструируя контекст, который его использует"
+    ],
+    "correctIndex": 3,
+    "explanation": "Изоляция изменяющегося алгоритма за интерфейсом делает его независимо тестируемым и заменяемым в тестах контекста. Именно чистый объект Strategy с одним методом часто служит также слотом для тестового двойника.",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "topics": [
+      "strategy",
+      "unit-testing"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Что главным образом отличает Strategy от State, хотя оба делегируют взаимозаменяемым объектам?",
+    "options": [
+      "Strategy обычно подчёркивает выбор алгоритма, который выбирает клиент/контекст; State — поведение, меняющееся с внутренним состоянием объекта",
+      "State никогда не использует интерфейсы",
+      "Strategy всегда использует наследование",
+      "Структурной разницы нет вообще"
+    ],
+    "correctIndex": 0,
+    "explanation": "Структурно они похожи; различается намерение: объекты State обычно знают контекст и переходят сами, стратегии — обычно не имеющие состояния алгоритмы, выбираемые извне.",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "topics": [
+      "strategy",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "В чём различие push и pull в реализациях Observer?",
+    "options": [
+      "Push использует наследование; pull — композицию",
+      "Push: субъект отправляет новые данные вместе с уведомлением; pull: наблюдатели сами запрашивают у субъекта, что изменилось",
+      "Push уведомляет одного наблюдателя; pull — всех",
+      "Pull-опрос выполняется в потоке таймера"
+    ],
+    "correctIndex": 1,
+    "explanation": "Push может тратить трафик на ненужные данные, но наблюдателям не нужна обратная ссылка; pull позволяет наблюдателям выборочно получать данные, но связывает их с API запросов субъекта.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "coupling"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Какой баг жизненного цикла Observer часто вызывает, если забыть отписку?",
+    "options": [
+      "Субъект больше никогда не сможет уведомлять",
+      "Все уведомления становятся синхронными",
+      "Наблюдатели остаются зарегистрированными после завершения (или смерти), утекая память и получая устаревшие уведомления",
+      "Интерфейсы нужно перегенерировать"
+    ],
+    "correctIndex": 2,
+    "explanation": "Сильные ссылки на наблюдателей удерживают их живыми и активными. Явная отписка (или слабые ссылки) — часть корректного использования Observer, а не необязательное дополнение.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "В чём различие между адаптером класса и объектным адаптером?",
+    "options": [
+      "Адаптер класса использует композицию; объектный — наследование",
+      "Объектные адаптеры не могут реализовывать новые интерфейсы",
+      "Адаптеры классов работают только в языках без множественного наследования",
+      "Адаптер класса наследует адаптируемый объект для повторного использования его реализации; объектный адаптер компонует/оборачивает его и делегирует"
+    ],
+    "correctIndex": 3,
+    "explanation": "Объектные (композиционные) адаптеры обычно предпочтительнее, поскольку работают с одним слотом наследования-или-интерфейса и могут адаптировать любую реализацию. Адаптеры классов дополнительно раскрывают подклассам внутренности адаптируемого объекта.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "composition"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Почему возможности Decorator можно комбинировать в произвольном порядке, в отличие от подкласса на каждую возможность?",
+    "options": [
+      "Каждая обёртка реализует тот же интерфейс, поэтому обёртки можно стеком накладывать вокруг базового объекта в любой комбинации",
+      "Декораторы автоматически сливаются в один объединённый подкласс",
+      "Порядок никогда не важен, поэтому любая укладка эквивалентна",
+      "Декораторы копируют исходный код обёрнутого объекта"
+    ],
+    "correctIndex": 0,
+    "explanation": "Композиция обёрток с одним интерфейсом даёт экспоненциальные комбинации из немногих повторно используемых обёрток. Порядок может быть семантически важен (кэш снаружи логирования отличается от логирования снаружи кэша), поэтому укладка — осознанный выбор.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "composition"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Какое намерение отличает Adapter от Decorator, несмотря на то, что оба оборачивают объект?",
+    "options": [
+      "Adapter добавляет поведение; Decorator преобразует интерфейсы",
+      "Adapter преобразует несовместимый интерфейс в ожидаемый; Decorator сохраняет тот же интерфейс и добавляет обязанности",
+      "Decorator требует наследования, Adapter его запрещает",
+      "Разницы в намерении нет"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adapter отвечает на «это не подходит», Decorator — на «этому нужно дополнительное поведение». Оба делегируют, но дискриминатор — совместимость обёрнутого интерфейса.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "decorator"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "В Template Method что такое метод-хук (hook)?",
+    "options": [
+      "Метод, который каждый подкласс должен переопределить",
+      "Публичная точка входа, которую вызывают клиенты",
+      "Необязательный шаг с реализацией по умолчанию (часто пустой), который подклассы могут переопределить для настройки алгоритма",
+      "Статический метод базового класса"
+    ],
+    "correctIndex": 2,
+    "explanation": "Хуки позволяют подклассам варьировать части каркаса, не будучи вынужденными реализовывать каждый шаг, в отличие от примитивных операций, которые абстрактны. Сам шаблонный метод организует их порядок.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Структурно чем Template Method отличается от Strategy?",
+    "options": [
+      "Template Method использует композицию; Strategy — наследование",
+      "Strategy фиксирует порядок алгоритма в базовом классе",
+      "Template Method требует интерфейс на каждый шаг",
+      "Template Method варьирует шаги внутри одного фиксированного алгоритма через хуки наследования; Strategy заменяет целый объект алгоритма во время выполнения через композицию"
+    ],
+    "correctIndex": 3,
+    "explanation": "Template Method — это «белый ящик» и иерархия; Strategy — композиция по «чёрному ящику», где контекст делегирует изменяющийся алгоритм целиком сотрудничающему объекту, выбранному во время выполнения.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "strategy"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Фасад часто принимают за замену подсистемы. Что он на самом деле?",
+    "options": [
+      "Высокоуровневая точка входа перед подсистемой; подсистема остаётся и по-прежнему может использоваться напрямую теми, кому это нужно",
+      "Полная перепись, удаляющая подсистему",
+      "Одно-методный интерфейс, навязанный всем клиентам",
+      "Обёртка наследования вокруг каждого класса подсистемы"
+    ],
+    "correctIndex": 0,
+    "explanation": "Фасад упрощает обычный путь, не запрещая прямое использование подсистемы. Замена подсистемы — это миграция, а не то, что делает паттерн.",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Чем Фасад отличается по намерению от Адаптера?",
+    "options": [
+      "Фасад преобразует интерфейсы; Адаптер скрывает множество классов",
+      "Фасад создаёт новый более простой интерфейс поверх множества сотрудничающих частей; Адаптер преобразует один существующий интерфейс в ожидаемый",
+      "Фасаду нужен базовый класс",
+      "Адаптер всегда упрощает множество подсистем в одну"
+    ],
+    "correctIndex": 1,
+    "explanation": "Фасад — обычно новая абстракция вашей собственной подсистемы (проектирование ради простоты), а адаптер переводит чужой/несовместимый интерфейс (проектирование ради совместимости).",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "adapter"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "Почему «сначала сделай изменение лёгким, затем сделай лёгкое изменение» (Кент Бек) — дисциплина рефакторинга?",
+    "options": [
+      "Рефакторинг должен выполнять отдельная команда",
+      "Возможности следует добавлять до любого рефакторинга",
+      "Сначала рефакторить структурно (без изменения поведения), чтобы функциональное изменение стало маленькой локальной правкой, вместо смешивания обоих",
+      "Изменения поведения — это определение рефакторинга"
+    ],
+    "correctIndex": 2,
+    "explanation": "Разделение структурного и поведенческого изменений сохраняет проверяемость каждого шага тестами. Одновременное выполнение обоих усложняет атрибуцию сбоев.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Что такое рекомендация «правила трёх» в культуре рефакторинга?",
+    "options": [
+      "Рефакторить только классы с тремя методами",
+      "Каждую идею должны проверить три человека",
+      "Функция должна иметь минимум три вызывающих места, прежде чем тестировать",
+      "Дублирование терпится до второго вхождения; на третьем — выделить общую абстракцию"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ожидание третьего похожего вхождения избегает преждевременной абстракции от случайных сходств (проблема неверной абстракции). Это эвристика, а не жёсткое правило.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "Навязчивая примитивизация (primitive obsession) описывает код, злоупотребляющий сырыми примитивами вместо маленьких предметных типов. Какой пример подходит лучше всего?",
+    "options": [
+      "Значение Money передаётся везде отдельными параметрами amount:number и currency:string, которые легко перепутать местами",
+      "Класс со множеством методов",
+      "Длинная цепочка наследования",
+      "Метод без тестов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Использование голых примитивов для понятия теряет инварианты (несоответствие валюты, перепутанный порядок), которые маленький тип Money обеспечивал бы. Запах — об отсутствии предметного моделирования, а не о размере.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Хирургия дробовиком (shotgun surgery) — одно изменение заставляет правки во многих местах — является зеркальным отражением какого запаха?",
+    "options": [
+      "Длинный список параметров",
+      "Дивергентное изменение: один модуль меняется по множеству разных причин",
+      "Мёртвый код",
+      "Ленивый класс"
+    ],
+    "correctIndex": 1,
+    "explanation": "Дивергентное изменение концентрирует множество причин в одном месте; хирургия дробовиком разбрасывает одну причину по множеству мест. Оба прослеживаются к неправильно размещённым обязанностям.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Какой запах — «класс со множеством несвязанных обязанностей, поэтому он меняется по множеству причин» на уровне модуля?",
+    "options": [
+      "Зависть к чужим данным (feature envy)",
+      "Цепочки сообщений",
+      "Дивергентное изменение (низкая связность на уровне класса)",
+      "Спекулятивная универсальность"
+    ],
+    "correctIndex": 2,
+    "explanation": "Класс, тянущийся многими действующими лицами/причинами, — это дивергентное изменение, классовый облик низкой связности/нарушения SRP. Зависть к чужим данным — об использовании чужих данных слишком активно.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Почему длинная цепочка вида a.getB().getC().getD() — запах (цепочки сообщений / авария поезда)?",
+    "options": [
+      "Цепочки всегда медленнее во время выполнения",
+      "Цепочки нарушают инкапсуляцию только конечного объекта",
+      "Цепочки нельзя тестировать",
+      "Вызывающий зависит от внутренней навигации по нескольким объектам, связываясь с их структурой"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждое звено заставляет вызывающего зависеть от внутренностей предыдущего объекта, поэтому перестройка любого перехода ломает клиента. «Tell-don't-ask» или метод на первом объекте убирает цепочку.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Что требования букв FIRST требуют от хорошего набора модульных тестов?",
+    "options": [
+      "Fast (быстрые), Independent (независимые/не зависящие от порядка), Repeatable (повторяемые), Self-validating (самопроверяющиеся), Timely (своевременные, написанные по ходу)",
+      "Formal, Integrated, Regressive, Static, Thorough",
+      "Frequent, Instrumented, Randomized, shared-state, Temporary",
+      "Flat, Immediate, Remote, Slow, Trivial"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIRST описывает практические свойства, сохраняющие полезность модульных тестов: быструю обратную связь, отсутствие связывания между тестами, детерминированные результаты, ясный pass/fail и тесты, написанные вместе с кодом.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Почему тесты, мокающие каждого внутреннего сотрудничающего, часто сами являются запахом?",
+    "options": [
+      "Моки всегда работают медленнее реальных объектов",
+      "Они закрепляют взаимодействия реализации, поэтому безобидный рефакторинг ломает тесты, хотя поведение неизменно",
+      "Моки нельзя использовать с DIP",
+      "Мокирование устраняет необходимость в утверждениях"
+    ],
+    "correctIndex": 1,
+    "explanation": "Чрезмерное мокание тестирует проводку, а не наблюдаемое поведение; оно создаёт хрупкие тесты, сопротивляющиеся рефакторингу. Предпочитайте тестировать поведение на границах и мокать только настоящие внешности.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Какое устройство TypeScript лучше всего выражает «сделай недопустимые состояния непредставимыми» для результата платежа?",
+    "options": [
+      "Два необязательных поля, которые могут быть оба установлены",
+      "Класс с булевым флагом и обоими полями всегда присутствующими",
+      "Дискриминированное объединение, где ветвь успеха несёт квитанцию, а ветвь отказа — ошибку, никогда обе",
+      "Приведение неизвестного ввода через `as any`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Дискриминированные объединения позволяют системе типов исключить невозможные комбинации (квитанция плюс ошибка без отказа). Класс «флаг плюс оба поля» допускает недопустимые состояния, которые компилятор не может отвергнуть.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "В React какое разделение лучше всего применяет SRP к странице, которая загружает пользователя и рендерит профиль?",
+    "options": [
+      "Один компонент, который фетчит, форматирует даты и рендерит всю разметку",
+      "Компонент, который только рендерит, а фетч — в глобальном CSS",
+      "Разделение профиля на десятки файлов по буквам",
+      "Хук/компонент данных, который фетчит пользователя, и презентационный компонент, который только рендерит данного пользователя"
+    ],
+    "correctIndex": 3,
+    "explanation": "Разделение получения данных и рендеринга даёт каждой части одну причину меняться (форма API против разметки). Единый мега-компонент меняется по любой из причин, нарушая SRP.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "srp"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "В Clean Architecture что такое «порт» и «адаптер» на границе?",
+    "options": [
+      "Порт — это интерфейс, определённый внутренним слоем (driven/driving); адаптер реализует его в внешней технологии (база данных, веб, очередь)",
+      "Порт — это TCP-сокет; адаптер — вилка питания",
+      "Порты — только для сетевого кода",
+      "Адаптеры должны наследоваться от сущностей"
+    ],
+    "correctIndex": 0,
+    "explanation": "Порты — интерфейсы границ, принадлежащие внутренней стороне; адаптеры — внешние реализации. Стрелка зависимости направлена внутрь, поскольку внутренний код определяет порты, а внешний их реализует (DIP в масштабе архитектуры).",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "dip"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "В Clean Architecture где находятся правила предметного бизнеса (сущности) относительно сценариев использования приложения?",
+    "options": [
+      "Сценарии использования внутри сущностей в виде методов",
+      "Сущности содержат предметные правила независимо от любого сценария использования; сценарии использования (правила приложения) оркестрируют сущности и зависят внутрь от них",
+      "Сущности зависят от схемы базы данных",
+      "Оба слоя зависят от веб-фреймворка"
+    ],
+    "correctIndex": 1,
+    "explanation": "Сущности — самые внутренние и стабильные правила; сценарии использования зависят от сущностей, но сущности ничего не знают о сценариях использования, персистентности или фреймворках. Эта зависимость только внутрь — ядро архитектуры.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "ddd"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "```\nclass LibraryBook {\n  borrow(member) {}\n  fineFor(daysLate) {}\n  sendOverdueEmail(member) {}\n  printCatalogueCard() {}\n}\n```\n\nКакой рефакторинг SRP/связности подходит лучше всего?",
+    "options": [
+      "Добавить LibraryBookInterface со всеми четырьмя методами",
+      "Сделать LibraryBook наследующимся от Member",
+      "Вынести выдачу, расчёт штрафа, уведомления и печать карточки в отдельные сфокусированные сотрудничающие объекты",
+      "Перенести все четыре метода в статические помощники"
+    ],
+    "correctIndex": 2,
+    "explanation": "Класс меняется по причинам правил выдачи, политики штрафов, сообщений и печати, поэтому разделите его по действующим лицам/направлениям. Интерфейс со всем перечисленным или статические помощники сохраняют те же смешанные обязанности.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "```\nclass TicketPricer {\n  price(kind, base) {\n    if (kind === 'child') return base * 0.5;\n    if (kind === 'senior') return base * 0.7;\n    return base;\n  }\n}\n```\n\nКак добавить тариф 'student', не редактируя TicketPricer?",
+    "options": [
+      "Добавить третью ветку if внутри price",
+      "Наследовать TicketPricer на каждый билет",
+      "Сделать price статическим методом",
+      "Внедрить стратегию ценообразования, выбираемую по kind; добавить реализацию StudentPricing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Редактирование price для каждого тарифа — именно та модификация, от которой предупреждает OCP. Стратегия на каждый вид тарифа (выбираемая реестром) добавляет студенческие тарифы новым кодом. Наследование ценообразователя всё равно заставляет вызывающих менять конструирование.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "strategy"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "```\nclass Account {\n  deposit(amount) { this.balance += amount; }\n}\nclass LockedAccount extends Account {\n  deposit(amount) { throw new Error('deposits disabled'); }\n}\nfunction fund(a: Account) { a.deposit(10); }\n```\n\nЧто ломается?",
+    "options": [
+      "LSP: fund полагается на контракт Account, который LockedAccount отказывается выполнять",
+      "SRP: у Account две обязанности",
+      "ISP: интерфейс Account слишком большой",
+      "DIP: fund зависит от абстракции"
+    ],
+    "correctIndex": 0,
+    "explanation": "fund принимает любой Account и вносит депозит, но LockedAccount выбрасывает исключение на легальный для базы вызов. Это отказ подстановки независимо от размера интерфейса или направления зависимости.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "```\ninterface Vehicle {\n  drive(): void;\n  sail(): void;\n  fly(): void;\n}\nclass Truck implements Vehicle {\n  drive() {}\n  sail() { throw new Error('no'); }\n  fly() { throw new Error('no'); }\n}\n```\n\nКаково исправление по ISP?",
+    "options": [
+      "Сделать Truck абстрактным",
+      "Разделить на интерфейсы ролей Drivable, Sailable и Flyable; Truck реализует только Drivable",
+      "Добавить Truck методы fly и sail",
+      "Переименовать Vehicle в Transport"
+    ],
+    "correctIndex": 1,
+    "explanation": "Truck вынужден заглушать возможности, которых у него нет, — симптом «толстого» интерфейса. Интерфейсы ролей позволяют Truck обещать только вождение. Абстрактность не помогает конкретным клиентам.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "```\nclass ReportMailer {\n  send(text) {\n    const smtp = new SmtpClient('mail.example.com');\n    smtp.post(text);\n  }\n}\n```\n\nКакое изменение применяет DIP?",
+    "options": [
+      "Создавать новый SmtpClient в каждом тесте",
+      "Сделать так, чтобы ReportMailer наследовался от SmtpClient",
+      "Внедрить абстракцию MailTransport; вызывающий предоставляет реализацию SMTP",
+      "Хранить хост только в глобальной конфигурации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Сейчас ReportMailer сам решает о конкретном транспорте, поэтому политика зависит от детали. Внедрение абстракции транспорта инвертирует эту зависимость и позволяет тестам использовать подделку. Наследование клиента связывает политику с деталью ещё теснее.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "```\nclass Kit {\n  resizeImage(img) {}\n  encryptPassword(p) {}\n  pingServer() {}\n  formatPhone(n) {}\n}\n```\n\nКакое понятие здесь самое слабое?",
+    "options": [
+      "Связанность: Kit зависит от слишком многих интерфейсов",
+      "Полиморфизм: методы нельзя переопределить",
+      "Инкапсуляция: поля приватны",
+      "Связность: методы не разделяют ни цели, ни данных, ни темы, поэтому это класс-«grab-bag» (дивергентный/с низкой связностью)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Несвязанные утилиты в одном классе — это случайная связность. Здесь нет интерфейсов или полей, поэтому диагнозы связанности/полиморфизма/инкапсуляции не подходят к отрывку.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "```\nclass CheckoutTotal {\n  total(cart) {\n    return cart.items.reduce((s,i)=>s+i.price,0) * TaxRates.current().vat;\n  }\n}\n```\n\nЧто мешает модульно тестировать это изолированно?",
+    "options": [
+      "Он связан с глобальным синглтоном TaxRates, поэтому ставку нельзя контролировать на каждый тест",
+      "Он использует reduce вместо цикла",
+      "У него вообще нет интерфейса",
+      "Он возвращает число"
+    ],
+    "correctIndex": 0,
+    "explanation": "Глобальный синглтон означает, что каждый тест тайно разделяет тот же источник ставки и не может подставить известную ставку. Внедрение провайдера ставки (DIP) развязывает расчёт для тестирования.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling",
+      "unit-testing"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "```\ninterface Clock {\n  now(): Date;\n}\nclass Stamp {\n  constructor(private clock: Clock) {}\n  stamp() { return this.clock.now().toISOString(); }\n}\n```\n\nЧто зависимость от Clock даёт Stamp?",
+    "options": [
+      "Она гарантирует использование системных часов",
+      "Она зависит от абстракции «текущего времени», поэтому тесты могут предоставить фиксированные часы",
+      "Она устраняет необходимость в объектах Date",
+      "Она делает Stamp синглтоном"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stamp никогда не называет конкретный источник времени, поэтому поведение детерминировано в тестах и изменяемо в проде. Зависимость от абстракции — выгода DIP; синглтонные/глобальные часы её бы уничтожили.",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "topics": [
+      "abstraction",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "```\nclass Thermostat {\n  target = 18;\n  setTarget(t) { if (t < 5 || t > 30) throw new Error('range'); this.target = t; }\n}\nconst th = new Thermostat();\nth.target = 99;\n```\n\nКакая проблема инкапсуляции появляется и что её исправляет?",
+    "options": [
+      "setTarget слишком короткий",
+      "Thermostat нужен подкласс",
+      "Публичный target обходит проверку диапазона; сделайте его приватным и раскрывайте только setTarget (плюс геттер, если нужно)",
+      "Сообщение об ошибке должно быть длиннее"
+    ],
+    "correctIndex": 2,
+    "explanation": "Прямой доступ к полю побеждает инвариант, обеспечивал сеттером setTarget. Приватизация поля и сохранение контролируемых доступа восстанавливает инкапсуляцию; остальные варианты оставляют обход открытым.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "```\nclass Instrument {\n  play() { return '...'; }\n}\nclass Drum extends Instrument {\n  play() { return 'bang'; }\n}\nfunction concert(i: Instrument) { return i.play(); }\nconcert(new Drum());\n```\n\nЧто вернёт concert(new Drum()) и что это за понятие?",
+    "options": [
+      "'...' — статический тип всегда побеждает",
+      "Ошибка: Drum не является Instrument",
+      "Ничего: play приватный",
+      "'bang' — динамическая диспетчеризация выбирает Drum.play через ссылку Instrument (полиморфизм)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Класс объекта во время выполнения решает, какое переопределение выполнится, — это полиморфизм подтипов через динамическую диспетчеризацию. Статический тип управляет тем, что можно вызвать, а не тем, какая реализация выполнится.",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "```\nclass Brake {\n  stop() { return 'stopped'; }\n}\nclass Bike {\n  constructor(brake) { this.brake = brake; }\n  stop() { return this.brake.stop(); }\n}\nconst bike = new Bike(new Brake());\n```\n\nКакое отношение у Bike к Brake?",
+    "options": [
+      "Композиция (has-a): Bike делегирует предоставленному сотрудничающему Brake",
+      "Наследование (is-a): Bike является Brake",
+      "Агрегация несвязанных синглтонов",
+      "Продукт Factory Method"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bike не наследуется от Brake; он удерживает его и делегирует. Такая сборка has-a при конструировании — композиция, и тормоз можно заменить другой реализацией.",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "topics": [
+      "composition",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "```\ninterface Greeter { greet(name: string): string; }\nclass FormalGreeter implements Greeter { greet(n) { return `Good day, ${n}`; } }\nclass CasualGreeter implements Greeter { greet(n) { return `Hey ${n}`; } }\nfunction hello(g: Greeter, n: string) { return g.greet(n); }\nhello(new CasualGreeter(), 'Ada');\n```\n\nЧто вернётся?",
+    "options": [
+      "'Good day, Ada' — побеждает первая реализация",
+      "'Hey Ada' — абстракция Greeter диспетчеризует на реализацию CasualGreeter",
+      "Ошибка компиляции: существуют две реализации",
+      "undefined: greet не вызывается"
+    ],
+    "correctIndex": 1,
+    "explanation": "hello зависит только от Greeter, поэтому используется поведение предоставленного CasualGreeter полиморфно. Для других исходов понадобилось бы ветвление по конкретному типу, а его здесь нет.",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "```\ninterface Hasher {\n  hash(input: string): string;\n}\nclass SessionService {\n  constructor(private hasher: Hasher) {}\n  token(raw: string) { return this.hasher.hash(raw); }\n}\n```\n\nЧто интерфейс Hasher главным образом даёт SessionService?",
+    "options": [
+      "Конкретный алгоритм хеширования",
+      "Гарантию криптографической стойкости хеша",
+      "Контракт хеширования, который может удовлетворить любая соответствующая реализация, без знания SessionService алгоритма",
+      "Наследование от базового класса"
+    ],
+    "correctIndex": 2,
+    "explanation": "Интерфейс фиксирует форму «строка на входе, строка на выходе» и скрывает алгоритм, позволяя тестовые двойники и замену. Сила и наследование самим интерфейсом не обещаются.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "topics": [
+      "interfaces",
+      "solid-in-typescript"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "```\nclass Scheduler {\n  constructor(jobStore, notifier) {\n    this.store = jobStore;\n    this.notifier = notifier;\n  }\n}\nconst s = new Scheduler(new MemoryStore(), new ConsoleNotifier());\n```\n\nКакая техника показана?",
+    "options": [
+      "Локация сервисов из глобального реестра",
+      "Создание Scheduler через Factory Method",
+      "Наследование Scheduler от его сотрудничающих",
+      "Внедрение через конструктор двух сотрудничающих"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сотрудничающие предоставляет вызывающий при конструировании — учебная форма внедрения через конструктор/DIP. Нет ни поиска в реестре, ни фабричного переопределения, ни базового класса.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection",
+      "dip"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "```\nabstract class DocumentFactory {\n  abstract createDocument(): Document;\n  open() { const d = this.createDocument(); return d.render(); }\n}\nclass PdfFactory extends DocumentFactory {\n  createDocument() { return new PdfDocument(); }\n}\n```\n\nКакой это паттерн?",
+    "options": [
+      "Factory Method: open() определён через абстрактный шаг создания, который решает PdfFactory",
+      "Strategy: алгоритм заменяется во время выполнения",
+      "Adapter: интерфейс PdfDocument преобразуется",
+      "Facade: Document скрывается"
+    ],
+    "correctIndex": 0,
+    "explanation": "Шаблон создателя (open) делегирует выбор конкретного продукта переопределению createDocument подкласса — Factory Method. Нет ни замены алгоритма во время выполнения, ни преобразования интерфейсов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "```\ninterface RouteCost { minutes(from: string, to: string): number; }\nclass BusRoute implements RouteCost { minutes() { return 40; } }\nclass MetroRoute implements RouteCost { minutes() { return 12; } }\nclass TripPlanner {\n  constructor(private route: RouteCost) {}\n  eta(a: string, b: string) { return this.route.minutes(a,b); }\n}\n```\n\nКакой паттерн и какая выгода?",
+    "options": [
+      "Template Method с хуками",
+      "Strategy: TripPlanner делегирует заменяемому RouteCost, поэтому реализация трамвая может быть добавлена без его правки",
+      "Уведомление Observer",
+      "God-объект"
+    ],
+    "correctIndex": 1,
+    "explanation": "Изменяющееся вычисление находится за RouteCost и внедряется, поэтому новые режимы — новые классы (OCP). Это не наследование (нет хуков/каркаса), и никого не уведомляют и не раздувают.",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "topics": [
+      "strategy",
+      "ocp"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "```\nclass ScoreBoard {\n  private fans: Array<(s:number)=>void> = [];\n  subscribe(fn) { this.fans.push(fn); }\n  goal() { this.fans.forEach(fn => fn(1)); }\n}\n```\n\nКакой паттерн развязывает ScoreBoard от его болельщиков?",
+    "options": [
+      "Наследование: ScoreBoard наследуется на каждого болельщика",
+      "Factory Method для каждого болельщика",
+      "Observer: болельщики регистрируют колбэки и уведомляются без знания ScoreBoard их конкретных типов",
+      "Статический глобальный список болельщиков"
+    ],
+    "correctIndex": 2,
+    "explanation": "ScoreBoard лишь удерживает колбэки и уведомляет их; он не импортирует классы болельщиков и не нуждается в подклассах на каждого. Эта развязка публикация/подписка — Observer.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "coupling"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "```\ninterface WeatherView { celsius(): number; }\nclass OldSensor { readFahrenheit() { return 77; } }\nclass SensorAdapter implements WeatherView {\n  constructor(private s: OldSensor) {}\n  celsius() { return (this.s.readFahrenheit() - 32) * 5 / 9; }\n}\n```\n\nЧто делает SensorAdapter?",
+    "options": [
+      "Декорирует OldSensor дополнительными возможностями в фаренгейтах",
+      "Заменяет OldSensor навсегда",
+      "Создаёт экземпляры OldSensor через фабрику",
+      "Адаптирует несовместимый фаренгейтный API OldSensor к контракту WeatherView в цельсиях"
+    ],
+    "correctIndex": 3,
+    "explanation": "Адаптер переводит единицы и имена методов, чтобы клиент видел celsius(), а OldSensor сохранял старый API. Он не добавляет новых погодных возможностей (не Decorator) и ничего не конструирует (не Factory).",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "```\nclass Text { render() { return 'base'; } }\nclass ShoutDecorator {\n  constructor(private inner: Text) {}\n  render() { return this.inner.render().toUpperCase(); }\n}\nnew ShoutDecorator(new Text()).render();\n```\n\nЧто вернётся и какой паттерн добавляет поведение?",
+    "options": [
+      "'BASE' — Decorator: обёртка с тем же интерфейсом вокруг Text приводит делегированный результат к верхнему регистру",
+      "'base' — наследование от Text",
+      "Ошибка: Text не обёрнут",
+      "'BASEBASE' — обёртка вызывает render дважды"
+    ],
+    "correctIndex": 0,
+    "explanation": "ShoutDecorator удерживает Text, форвардит render() и дополняет результат — композиционная форма Decorator. Он не наследуется от Text, поэтому объяснения наследованием не подходят.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "composition"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "```\nabstract class Soup {\n  cook() { this.boil(); this.season(); return this.serve(); }\n  boil() {}\n  abstract season(): void;\n  serve() { return 'served'; }\n}\nclass MisoSoup extends Soup { season() {} }\n```\n\nКакой паттерн фиксирует порядок cook() boil-season-serve, позволяя MisoSoup предоставить season()?",
+    "options": [
+      "Strategy: cook заменяется во время выполнения",
+      "Template Method: база определяет каркас (cook), а подклассы заполняют примитивные шаги",
+      "Factory Method: Soup создаёт MisoSoup",
+      "Observer для шагов"
+    ],
+    "correctIndex": 1,
+    "explanation": "cook() — инвариантный каркас; boil/season/serve — шаги, причём season абстрактен. Этот движимый наследованием каркас — Template Method, а не заменяемая во время выполнения стратегия.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "```\nclass OrderFacade {\n  constructor(private stock, private payments, private courier) {}\n  buy(item) {\n    const ok = this.stock.reserve(item);\n    if (!ok) return 'sold out';\n    const id = this.payments.charge(item.price);\n    this.courier.dispatch(id);\n    return id;\n  }\n}\n```\n\nЧто OrderFacade даёт клиентам?",
+    "options": [
+      "Прямой доступ к каждому классу подсистемы",
+      "Подкласс Stock",
+      "Одну простую точку входа buy(), скрывающую координацию stock/payment/courier",
+      "Преобразование интерфейса Stock в Payments'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Клиенты вызывают buy() вместо самостоятельной оркестрации трёх подсистем. Эта единая, более простая поверхность поверх сложного сотрудничества — Фасад, а не преобразование интерфейсов или наследование.",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "```\nconst printers = {\n  laser: () => 'laser',\n  inkjet: () => 'inkjet'\n};\nfunction print(kind: string) { return printers[kind](); }\n```\n\nДобавляется тип принтера бейджей. Какое изменение дружественно к OCP?",
+    "options": [
+      "Добавить третью ветку, выбирающую printers[kind]",
+      "Сделать print подклассом",
+      "Захардкодить badge внутри print",
+      "Добавить запись badge в реестр printers; print остаётся неизменным"
+    ],
+    "correctIndex": 3,
+    "explanation": "Реестр уже отделяет выбор от диспетчеризации; добавление записи расширяет поведение без модификации print. Добавление веток внутри print возвращает ту модификацию, которой избегает OCP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "ocp"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "```\nclass ReportTools {\n  totalSales(rows) {}\n  drawPie(data) {}\n  mailBoss(text) {}\n  backupDb() {}\n}\n```\n\nКакой запах связывает эти методы?",
+    "options": [
+      "Низкая связность / дивергентное изменение: несвязанные задачи продаж, диаграмм, почты и бэкапа разделяют один класс",
+      "Зависть к чужим данным базы данных",
+      "Мёртвый код",
+      "Длинный список параметров"
+    ],
+    "correctIndex": 0,
+    "explanation": "Четыре несвязанные задачи в одном классе — запах «grab-bag»/дивергентного изменения. Ни один чужой объект не вызывает зависти и нет параметров, поэтому другие запахи не подходят.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "```\nclass Greeter {\n  constructor(private clock: { now(): number }) {}\n  greeting() { return this.clock.now() < 12 ? 'morning' : 'afternoon'; }\n}\nconst g = new Greeter({ now: () => 9 });\ng.greeting();\n```\n\nЧто показывает эта установка и что возвращается?",
+    "options": [
+      "'afternoon' — всегда используются настоящие часы",
+      "'morning' — внедрённые фиксированные часы делают зависящую от времени ветку детерминированно тестируемой",
+      "Ошибка: Greeter нужен настоящий класс Clock",
+      "greeting зависит от системного часового пояса"
+    ],
+    "correctIndex": 1,
+    "explanation": "Поддельные часы (now() => 9) внедрены, поэтому утренняя ветка выполняется без ожидания или мокания внутренностей. Эта детерминированная подстановка — то, что даёт DI модульным тестам.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "```\ninterface DiscountPolicy { rate(): number; }\nclass Checkout {\n  constructor(private policy: DiscountPolicy) {}\n  total(n: number) { return n * (1 - this.policy.rate()); }\n}\n```\n\nКакая практика SOLID-в-TypeScript продемонстрирована?",
+    "options": [
+      "Использование `any` для обхода типов",
+      "Наследование Checkout от DiscountPolicy",
+      "Зависимость от структурного интерфейса (DiscountPolicy), а не от конкретного класса скидки — DIP на уровне типов",
+      "Сделать rate() приватным"
+    ],
+    "correctIndex": 2,
+    "explanation": "Checkout называет только форму DiscountPolicy; любой объект с rate() подходит (структурная типизация), поэтому реализации можно заменять или подделывать. Наследование или `any` не выразили бы эту границу.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "dip"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "```\nfunction Avatar({ src }) { return <img src={src} alt=\"\" />; }\nfunction ProfileCard(props) { return <section><Avatar src={props.avatar} />{props.children}</section>; }\n```\n\nКакую практику React показывает ProfileCard?",
+    "options": [
+      "Наследование класса от Avatar",
+      "Фетч данных внутри Avatar",
+      "Спагетти-условный рендеринг",
+      "Композицию: ProfileCard компонует Avatar и предоставленных вызывающим children вместо наследования базового компонента"
+    ],
+    "correctIndex": 3,
+    "explanation": "ProfileCard собирает меньшую презентационную часть и произвольные children — идиома композиции в React. Не используются ни жизненный цикл/фетч, ни наследование компонентов.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "composition"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "```\ninterface UserStore { save(u): void; }\nclass RegisterUser {\n  constructor(private store: UserStore) {}\n  execute(u) { this.store.save(u); }\n}\nclass PgUserStore implements UserStore { save(u) {} }\n```\n\nКакое направление зависимости Clean Architecture показано?",
+    "options": [
+      "Сценарий использования зависит от определённого им порта UserStore; PgUserStore (внешний адаптер) реализует его — стрелки направлены внутрь",
+      "Сценарий использования зависит напрямую от PostgreSQL",
+      "Сущность реализует PgUserStore",
+      "RegisterUser наследуется от UserStore"
+    ],
+    "correctIndex": 0,
+    "explanation": "RegisterUser знает только порт; конкретное хранилище — внешний адаптер, реализующий его. Это DIP/Clean Architecture, направляющие зависимости к внутреннему сценарию использования.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "dip"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "```\nclass Money {\n  constructor(private cents: number, private currency: string) {}\n  add(other: Money) {\n    if (other.currency !== this.currency) throw new Error('currency');\n    return new Money(this.cents + other.cents, this.currency);\n  }\n}\n```\n\nКакие идеи DDD/SOLID здесь появляются?",
+    "options": [
+      "Money — сущность с изменяемой идентичностью",
+      "Money — объект-значение: неизменяемый, равенство по значению, и сам обеспечивал свой инвариант (сложение в одной валюте)",
+      "Money нарушает инкапсуляцию неизменяемостью",
+      "Money нужен репозиторий из базы данных, чтобы складывать"
+    ],
+    "correctIndex": 1,
+    "explanation": "Объекты-значения определяются атрибутами, неизменяемы и здесь самозащищающийся через проверку валюты. В отрывке нет ни идентичности, ни мутации, ни персистентности.",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "topics": [
+      "ddd",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "```\nclass FakeMailer { sent = []; send(m) { this.sent.push(m); } }\nclass Welcome {\n  constructor(private mailer: { send(m): void }) {}\n  run(email) { this.mailer.send(email); }\n}\nconst fake = new FakeMailer();\nnew Welcome(fake).run('a@b.c');\nfake.sent.length;\n```\n\nЧто такое fake.sent.length и почему это работает?",
+    "options": [
+      "0 — подделки нельзя внедрять",
+      "Ошибка: FakeMailer не является подклассом",
+      "1 — Welcome зависит от абстракции send(), поэтому подделка может заменить настоящий почтальон в тестах",
+      "Зависит от настоящего SMTP-сервера"
+    ],
+    "correctIndex": 2,
+    "explanation": "Конструктор Welcome просит только объект формы send(), поэтому FakeMailer удовлетворяет ему структурно и записывает вызов. В структурной системе TypeScript наследование не нужно.",
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development",
+    "topics": [
+      "tests-and-solid",
+      "dip"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "```\nclass MegaApp {\n  router() {}\n  orm() {}\n  renderer() {}\n  scheduler() {}\n  mailer() {}\n  auth() {}\n  run() { /* calls everything */ }\n}\n```\n\nКакой антипаттерн ближе всего?",
+    "options": [
+      "Фасад: простая точка входа поверх подсистемы",
+      "Strategy: взаимозаменяемые алгоритмы",
+      "Каркас Template Method",
+      "God-объект: один раздутый класс знает и делает почти всё, сопротивляясь изменениям и тестированию"
+    ],
+    "correctIndex": 3,
+    "explanation": "MegaApp централизует несвязанные подсистемы в одном классе — God-объект. Фасад намеренно тонкий, стратегии взаимозаменяемы, а фиксированного каркаса шагов здесь нет.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns",
+      "srp"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "```\nclass InvoiceFinalizer {\n  constructor() { this.db = new InvoiceDb(); this.pdf = new PdfWriter(); }\n  finish(inv) { this.db.save(inv); this.pdf.write(inv); }\n}\n```\n\nКакие два улучшения применяются?",
+    "options": [
+      "Разделить персистентность и рендеринг PDF (SRP) и внедрить обоих сотрудничающих (DIP)",
+      "Добавить switch по типу счёта",
+      "Сделать finish() статическим",
+      "Слить db и pdf в один класс"
+    ],
+    "correctIndex": 0,
+    "explanation": "Finalizer и сохраняет, и рендерит (две причины меняться), и сам конструирует обе детали. Выделение сотрудничающих и их внедрение решает SRP и DIP вместе.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "```\nclass Fare {\n  fare(zone) {\n    if (zone === 1) return 2;\n    if (zone === 2) return 3;\n    return 5;\n  }\n}\n```\n\nНужно добавить тариф зоны 3. Какой рефакторинг по OCP избегает правки Fare в следующий раз?",
+    "options": [
+      "Добавить else-if для зоны 3",
+      "Заменить ветки внедрёнными стратегиями ценообразования по зонам, ключом которых является зона",
+      "Наследовать Fare на каждую поездку",
+      "Заставить fare() читать глобальную таблицу"
+    ],
+    "correctIndex": 1,
+    "explanation": "Новая зона сегодня означает правку fare(); стратегии/записи реестра добавляют зоны новым кодом. Глобальная таблица всё равно правит владельца Fare, а наследование переносит правки в места конструирования.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "strategy"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "```\nclass Stack {\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n}\nclass CappedStack extends Stack {\n  push(x) { if (this.items.length >= 3) throw new Error('full'); super.push(x); }\n}\n```\n\nКлиент кладёт четыре элемента через ссылку Stack. Каков вердикт LSP?",
+    "options": [
+      "Нет проблемы: подклассы всегда могут добавлять ограничения",
+      "Только проблема SRP",
+      "Риск нарушения: CappedStack усиливает предусловие push (теперь он может отклонять), ломая контракт Stack",
+      "Только если переопределён pop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Базовый Stack.push обещает принимать; CappedStack может выбросить исключение на ранее легальный вызов, поэтому клиенты, подставляющие его, падают. Усиление предусловия — классическое нарушение LSP; композиция избежала бы притворства, что это Stack.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "composition"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "```\ninterface Editor {\n  open(): void;\n  rename(): void;\n  publish(): void;\n}\nclass DraftViewer implements Editor {\n  open() {}\n  rename() { throw new Error('read only'); }\n  publish() { throw new Error('pending'); }\n}\n```\n\nКакой рефакторинг по ISP подходит DraftViewer?",
+    "options": [
+      "Сделать Editor абстрактным",
+      "Добавить DraftViewer заглушки rename/publish",
+      "Слить Editor в один класс",
+      "Дать наблюдателям узкий интерфейс Viewer только с open(); редакторам — свой"
+    ],
+    "correctIndex": 3,
+    "explanation": "DraftViewer вынужден подделывать rename/publish — свидетельство «толстого» интерфейса. Интерфейс роли наблюдателя только с open() убирает вынужденные заглушки.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "```\ninterface Page { render(): string; }\nclass TextPage implements Page { render() { return 'text'; } }\nfunction makePage(kind: string): Page {\n  if (kind === 'text') return new TextPage();\n  throw new Error('unknown');\n}\n```\n\nЧем makePage отличается от показанных ранее карточек Factory Method?",
+    "options": [
+      "Это простая фабричная функция, централизующая выбор в одном switch; клиенты по-прежнему не называют TextPage, но добавление видов правит makePage",
+      "Это GoF Factory Method с созданием в подклассе",
+      "Это Strategy, поскольку Page — интерфейс",
+      "Это Adapter"
+    ],
+    "correctIndex": 0,
+    "explanation": "makePage скрывает конкретный класс от вызывающих, но switch — единственное место, которое должно меняться на каждый вид. GoF Factory Method откладывает этот выбор подклассам; стратегия — о заменяемых алгоритмах во время выполнения.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "strategy"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "```\nclass Thermostat {\n  private listeners: Array<(t:number)=>void> = [];\n  onChange(fn) { this.listeners.push(fn); }\n  setTemp(t: number) { this.listeners.forEach(fn => fn(t)); }\n}\n```\n\nЧто развязывает Thermostat от его дисплеев?",
+    "options": [
+      "Наследование на каждый тип дисплея",
+      "Колбэки в стиле Observer: дисплеи регистрируют функции; Thermostat знает только форму колбэка",
+      "Глобальный реестр дисплеев",
+      "Прямые импорты классов дисплеев"
+    ],
+    "correctIndex": 1,
+    "explanation": "Thermostat зависит только от типа функции, а не от какого-либо класса дисплея, поэтому новые дисплеи подписываются без его правки. Эта развязка уведомлений один-ко-многим — Observer.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "```\ninterface Speaker { speak(): string; }\nclass LegacyBox { utter() { return 'beep'; } }\nclass BoxSpeaker implements Speaker {\n  constructor(private box: LegacyBox) {}\n  speak() { return this.box.utter(); }\n}\nfunction announce(s: Speaker) { return s.speak(); }\nannounce(new BoxSpeaker(new LegacyBox()));\n```\n\nЧто вернётся?",
+    "options": [
+      "Ошибка: LegacyBox не реализует Speaker",
+      "'speak' — возвращается имя метода",
+      "'beep' — адаптер переводит utter() в speak(), чтобы клиент Speaker работал полиморфно",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "BoxSpeaker адаптирует LegacyBox к Speaker; announce видит только Speaker. Без адаптера клиент не мог бы обращаться с LegacyBox полиморфно, что и является работой паттерна.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "```\ninterface Sink { write(text: string): void; }\nclass LogSink implements Sink { write(t) {} }\nclass PrefixSink implements Sink {\n  constructor(private inner: Sink, private prefix: string) {}\n  write(t) { this.inner.write(this.prefix + t); }\n}\n```\n\nПочему PrefixSink — Decorator, а не Adapter?",
+    "options": [
+      "Он преобразует Sink в новый интерфейс",
+      "Он наследуется от LogSink",
+      "Он создаёт экземпляры Sink",
+      "Он реализует тот же интерфейс Sink, который оборачивает, и добавляет префиксное поведение; несовместимый интерфейс не преобразуется"
+    ],
+    "correctIndex": 3,
+    "explanation": "PrefixSink прозрачен для клиентов Sink, дополняя сообщение, — намерение Decorator. Адаптер вместо этого переводил бы другой, несовместимый API в Sink.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "```\nabstract class DataSync {\n  sync() { const rows = this.fetch(); this.store(rows); }\n  abstract fetch(): string[];\n  store(rows: string[]) {}\n}\nclass ApiSync extends DataSync { fetch() { return ['x']; } }\nnew ApiSync().sync();\n```\n\nКакой паттерн гарантирует, что fetch() выполнится до store() в каждом подклассе?",
+    "options": [
+      "Template Method: sync() — фиксированный каркас, вызывающий предоставленный подклассом шаг fetch",
+      "Factory Method: sync создаёт ApiSync",
+      "Strategy: fetch внедряется",
+      "Facade: DataSync скрывает ApiSync"
+    ],
+    "correctIndex": 0,
+    "explanation": "sync() фиксирует последовательность и делегирует изменяющийся шаг переопределению подкласса — Template Method. Нет ни внедрённого объекта алгоритма, ни метода создания, решающего продукт.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "```\nclass Shop {\n  constructor(private cart, private payments, private mailer) {}\n  checkout() {\n    const total = this.cart.total();\n    const id = this.payments.charge(total);\n    this.mailer.sendReceipt(id);\n    return id;\n  }\n}\n```\n\nЧто Shop предоставляет в терминах рефакторинга?",
+    "options": [
+      "God-объект, который должен поглотить подсистемы",
+      "Фасад/точку входа, раскрывающую намерение, чтобы вызывающим не нужно было самим оркестрировать cart, payments и mailer",
+      "Адаптер, преобразующий cart в payments",
+      "Статическую утилиту"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shop — тонкий координирующий фасад: он скрывает сотрудничество из трёх шагов за checkout(). Он не поглощает подсистемы (god-объект) и не переводит интерфейсы (адаптер).",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "```\nfunction totalWithTax(items, taxRate) {\n  let s = 0;\n  for (const i of items) s += i.price;\n  return s * (1 + taxRate);\n}\n```\n\nВыделение суммирования в sumPrices(items) — рефакторинг. Почему это безопасно?",
+    "options": [
+      "Оно добавляет новую налоговую возможность",
+      "Оно меняет тип возврата",
+      "Внешнее поведение остаётся тождественным (те же входы, те же выходы), а структура улучшается — тесты могут подтвердить, что поведение не изменилось",
+      "Оно устраняет необходимость в тестах"
+    ],
+    "correctIndex": 2,
+    "explanation": "Рефакторинг по определению сохраняет наблюдаемое поведение; выделение помощника с тождественной семантикой безопасно именно потому, что результаты не меняются, что и проверяют существующие тесты.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "```\nclass OrderProcessor {\n  run(o) {\n    validate(o);\n    discountFor(o);\n    save(o);\n    email(o);\n    audit(o);\n  }\n}\n```\n\nКакой запах наиболее вероятен, если run() продолжит обрастать шагами на каждое новое требование?",
+    "options": [
+      "Мёртвый код",
+      "Навязчивая примитивизация",
+      "Ленивый класс",
+      "Длинный метод / дивергентное изменение: один метод накапливает несвязанные шаги и причины меняться"
+    ],
+    "correctIndex": 3,
+    "explanation": "run(), обрастающий шагами валидации, скидки, персистентности, почты и аудита, — запах растущего метода/дивергентного изменения. Обычный рефакторинг — выделение именованных шагов/политик.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "```\nclass Slugger {\n  slug(text: string) { return text.trim().toLowerCase().replace(/\\s+/g, '-'); }\n}\n```\n\nКакой модульный тест лучше всего подходит?",
+    "options": [
+      "Утверждение slugger.slug('  Hello World ') === 'hello-world' — чистая функция, проверенная изолированно с известными входом/выходом",
+      "Запустить веб-сервер и запросить /slug",
+      "Замокать каждого сотрудничающего Slugger",
+      "Измерять только покрытие"
+    ],
+    "correctIndex": 0,
+    "explanation": "Slugger чист и не имеет зависимостей, поэтому прямое утверждение вход/выход — идеальный быстрый изолированный модульный тест. Серверные тесты — интеграционные, а мокать здесь некого.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "```\ntype Handler = { kind: 'email'; to: string } | { kind: 'sms'; to: string };\nfunction send(h: Handler) {\n  if (h.kind === 'email') return h.to;\n  return h.to;\n}\n```\n\nЧто дискриминированное объединение даёт send()?",
+    "options": [
+      "Полиморфизм на наследовании",
+      "Исчерпывающую, типобезопасную обработку по каждому виду (дружественную к OCP диспетчеризацию) без приведений или флагов, могущих расходиться",
+      "Принудительное соблюдение интерфейса во время выполнения",
+      "Автоматическую валидацию `to`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тег kind сужает h в каждой ветке, поэтому добавление вида всплывает как проблема исчерпываемости на этапе компиляции, а не как молчаливое проваливание во время выполнения. Иерархия классов не нужна.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "```\nclass ProductTile extends React.Component {\n  componentDidMount() { fetch('/price').then(r => r.json()).then(p => this.setState({p})); }\n  render() { return <div>{this.state.p}</div>; }\n}\n```\n\nКакое разделение по SRP улучшит ProductTile?",
+    "options": [
+      "Добавить ProductTile ещё полей состояния",
+      "Сделать так, чтобы ProductTile наследовался от компонента BaseTile",
+      "Перенести фетч в хук данных/контейнер и оставить ProductTile рендерить проп price",
+      "Вставить фетч в render()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Фетч (причины формы API) и рендеринг (причины разметки) — две обязанности в одном компоненте. Выделение фетча в хук/контейнер позволяет тайлу быть чистым презентационным компонентом.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "srp"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "```\nclass Order {\n  private lines: Line[] = [];\n  addLine(line: Line) { this.lines.push(line); }\n  total() { return this.lines.reduce((s,l)=>s+l.amount,0); }\n}\n```\n\nКакое понятие DDD лучше всего представляет Order с приватными lines?",
+    "options": [
+      "Репозиторий, загружающий заказы",
+      "DTO с публичными изменяемыми полями",
+      "Фасад над базой данных",
+      "Агрегат/сущность, защищающую свои инварианты: lines меняются только через addLine, а total выводится из инкапсулированного состояния"
+    ],
+    "correctIndex": 3,
+    "explanation": "Order охраняет свою внутреннюю коллекцию поведенческими методами — паттерн корня агрегата. Он ничего не персистит и не раскрывает сырых полей, в отличие от репозитория или DTO.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "ddd"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "```\nclass Service {\n  run() { return new MySqlRepo().all(); }\n}\n```\n\nКакая комбинация инвертирует конкретную зависимость, сохраняя создание вне Service?",
+    "options": [
+      "Зависеть от абстракции Repo, внедрённой в Service; пусть фабрика/корень композиции вне Service конструирует MySqlRepo",
+      "Service наследуется от MySqlRepo",
+      "Service вызывает статический MySqlRepo.create()",
+      "Добавить глобальную переменную репозитория"
+    ],
+    "correctIndex": 0,
+    "explanation": "Внедрение абстракции удовлетворяет DIP; корень композиции/фабрика вне Service выбирает конкретный репозиторий. Наследование или статическое создание конкретного класса сохраняют связь политики с деталью.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "factory-method"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "```\nclass Cache {\n  #map = new Map();\n  get(k: string) { return this.#map.get(k); }\n  set(k: string, v: string) { this.#map.set(k, v); }\n}\n```\n\nПочему #map предпочтительнее публичного поля map?",
+    "options": [
+      "Приватные поля быстрее",
+      "Приватное состояние заставляет доступ через get/set, поэтому представление может меняться, не ломая клиентов (инкапсуляция)",
+      "Публичные поля не могут хранить строки",
+      "# поля делают Cache декоратором"
+    ],
+    "correctIndex": 1,
+    "explanation": "#приватное поле скрывает представление; клиенты зависят от поведения, а не от внутренностей Map. Это инкапсуляция, не связанная с декорированием или типами полей.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation",
+      "decorator"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "```\nclass AccountTools {\n  openAccount() {}\n  closeAccount() {}\n  freezeAccount() {}\n}\n```\n\nПо сравнению с классом Utils-«grab-bag» что здесь улучшилось?",
+    "options": [
+      "Связанность с базой данных возросла",
+      "Полиморфизм был удалён",
+      "Фокус связности/SRP: каждый метод служит единственной цели жизненного цикла счёта, давая одну причину меняться",
+      "Инкапсуляция была нарушена"
+    ],
+    "correctIndex": 2,
+    "explanation": "Все три метода принадлежат управлению жизненным циклом счёта, поэтому у класса одно связное действующее лицо и одна причина меняться. К этому и стремится связность по SRP, хотя класс мал.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion",
+      "srp"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "```\nclass TextFormatter {\n  constructor(private style: (s: string) => string) {}\n  format(s: string) { return this.style(s); }\n}\nconst upper = new TextFormatter(s => s.toUpperCase());\nupper.format('abc');\n```\n\nЧто вернётся и что это демонстрирует?",
+    "options": [
+      "'abc' — внедрённый стиль игнорируется",
+      "Ошибка: функции не могут быть сотрудничающими",
+      "'ABCABC' — стиль выполняется дважды",
+      "'ABC' — поведение компонуется из внедрённой функции (композиция в стиле стратегии), а не наследуется"
+    ],
+    "correctIndex": 3,
+    "explanation": "format делегирует предоставленной функции стиля, поэтому композиция (и внедрённая стратегия) решает выход. Ни наследования, ни двойного применения здесь нет.",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "topics": [
+      "composition",
+      "strategy"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "SRP можно применять в масштабе пакета/модуля так же, как в масштабе класса. Каков модульный симптом его нарушения?",
+    "options": [
+      "Модуль меняется по причинам несвязанных действующих лиц, поэтому релизы и повторное использование связывают несвязанных потребителей вместе",
+      "У модуля больше десяти файлов",
+      "Модуль использует интерфейс",
+      "Модуль написан на TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "В модульном масштабе нарушение SRP означает, что несвязанные потребители вынуждены выпускаться и пересобираться вместе при изменении политики любого действующего лица, даже если каждый класс выглядит сфокусированным.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Оценка закрытости модуля по OCP означает спросить что, в терминах Бертрана Мейера?",
+    "options": [
+      "Есть ли у модуля вообще никаких условных операторов",
+      "Проходят ли существующие клиенты и тесты неизменными, когда за абстракцию добавляется новый вариант",
+      "Виртуален ли каждый метод",
+      "Запрещает ли модуль все правки навсегда"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тест Мейера операционален: добавьте вариант за абстракцией и проверьте, что существующие клиенты/тесты проходят без изменений. Закрытость — о воздействии изменений, а не о нуле условных операторов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Поведенческое подтипирование (проектирование по контракту Мейера) делает LSP точным, ограничивая, какие части контракта подтип может менять. Какой набор верен?",
+    "options": [
+      "Он может усиливать предусловия и ослаблять постусловия",
+      "Он может свободно менять оба, если задокументирует",
+      "Он может ослаблять предусловия и усиливать постусловия, никогда наоборот",
+      "Он должен сохранять ровно тот же код"
+    ],
+    "correctIndex": 2,
+    "explanation": "Проектирование по контракту: подтипы могут принимать больше (ослабить предусловия) и обещать как минимум столько же (усилить постусловия). Обратное ломает вызывающих, полагавшихся на базовый контракт.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Реализующие, которые должны писать пустые заглушки или выбрасывать «not implemented» для частей интерфейса, сигнализируют о чём?",
+    "options": [
+      "Здоровый интерфейс полностью реализован",
+      "Интерфейсы следует удалить",
+      "Классу нужен подкласс",
+      "«Толстый» интерфейс: ISP нарушен, поскольку некоторые реализующие вынуждены обещать операции, которые не могут выполнить"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пустые/выбрасывающие заглушки — видимый симптом того, что интерфейс обещает больше, чем некоторые реализующие могут дать, что и есть проблема «толстого» интерфейса по ISP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Чем DIP и внедрение зависимостей различаются по охвату?",
+    "options": [
+      "DIP — принцип (зависи от абстракций, инвертируй к политике); DI — одна техника поставки этих абстракций во время выполнения",
+      "Это точные синонимы без разницы",
+      "DI — принцип; DIP — продукт-контейнер",
+      "DIP касается только конструкторов"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIP — руководящий принцип (политика зависит от абстракций); DI — механизм передачи реализаций компоненту, чтобы этот принцип выполнялся во время выполнения.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Упорядочивая типы связности от самой сильной к самой слабой, какая упорядоченность стандартна (Yourdon/Constantine)?",
+    "options": [
+      "Случайная > логическая > временная > функциональная",
+      "Функциональная > последовательная > коммуникационная > процедурная > временная > логическая > случайная",
+      "Все типы равны",
+      "Временная > функциональная > случайная"
+    ],
+    "correctIndex": 1,
+    "explanation": "Рейтинг Yourdon/Constantine идёт от функциональной (все элементы служат одной задаче) до случайной (нет связи). Временная/логическая группировки находятся в средне-низком диапазоне.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Пакет с высокой исходящей и низкой входящей связанностью описывается как нестабильный. Почему это полезная информация?",
+    "options": [
+      "Он всегда будет компилироваться быстрее",
+      "Его нужно удалить",
+      "Он зависит от многих, а от него зависят немногие, поэтому может меняться относительно свободно; обратный (стабильный) должен меняться редко",
+      "У него слишком много тестов"
+    ],
+    "correctIndex": 2,
+    "explanation": "Высокая исходящая/низкая входящая означает нестабильность: ожидается частая смена и безопасно менять, поскольку от него зависят немногие. Стабильные пакеты (высокая входящая) следует менять неохотно.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling",
+      "clean-architecture"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "Что такое «текучая абстракция» на практике, помимо API, раскрывающего строку SQL?",
+    "options": [
+      "Абстракция с маленьким интерфейсом",
+      "Абстракция, реализованная подклассом",
+      "Абстракция, задокументированная",
+      "Абстракция, чья скрытая деталь по-прежнему навязывается пользователям (например, сюрпризы ленивой загрузки ORM, ломающие вне сессии)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Текучая абстракция раскрывает пользователям свой скрытый механизм (сессии ORM, диалект SQL), поэтому клиенты зависят от детали и её становится трудно менять.",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "topics": [
+      "abstraction"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Возврат прямой ссылки на внутреннюю изменяемую коллекцию из геттера как подрывает инкапсуляцию?",
+    "options": [
+      "Вызывающие могут мутировать состояние объекта в обход его инвариантов, поэтому объект больше не контролирует собственную согласованность",
+      "Геттеры — всегда запах",
+      "Коллекции всегда должны быть публичными",
+      "Это ломает полиморфизм"
+    ],
+    "correctIndex": 0,
+    "explanation": "Выдача внутренней коллекции позволяет вызывающим мутировать состояние мимо методов объекта, ломая инварианты, которые класс существует защищать.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "TypeScript использует структурную типизацию, а не номинальные иерархии классов. Что это означает для портированных из Java дизайнов на наследовании?",
+    "options": [
+      "Каждый класс должен иметь базовый класс",
+      "Несвязанные типы с одинаковой формой уже совместимы, поэтому поведение/контракт (LSP) нужно проектировать, а не предполагать из общего предка",
+      "Структурная типизация делает интерфейсы ненужными",
+      "Наследование обеспечивал во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "При структурной типизации нет номинального предка, гарантирующего поведение; два типа с совпадающей формой совместимы, поэтому дисциплину контракта в стиле LSP нужно проектировать явно.",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "solid-in-typescript"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "«Чёрный ящик» через композицию имеет конкретное преимущество перед повторным использованием по «белому ящику» через наследование. Какое?",
+    "options": [
+      "Повторно используемый код работает быстрее",
+      "Повторно использующий должен знать приватные поля",
+      "Внутренности повторно используемого компонента могут меняться, не ломая повторно использующего, зависящего только от его публичного интерфейса",
+      "Интерфейсы не нужны"
+    ],
+    "correctIndex": 2,
+    "explanation": "Повторное использование по «чёрному ящику» (композиция) зависит только от публичного интерфейса, поэтому внутренние изменения сотрудничающего не ломают повторно использующего — в отличие от наследования по «белому ящику», раскрывающего внутренности базы.",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "topics": [
+      "composition"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Чем статический (на этапе компиляции) полиморфизм отличается от динамического?",
+    "options": [
+      "Статический полиморфизм использует наследование; динамический — обобщения",
+      "Это один и тот же механизм",
+      "Статический полиморфизм — только для примитивов",
+      "Статический: обобщения/перегрузка разрешают реализацию на этапе компиляции; динамический: тип приёмника во время выполнения выбирает переопределение"
+    ],
+    "correctIndex": 3,
+    "explanation": "Обобщения/перегрузка разрешаются компилятором (статически), а виртуальная диспетчеризация выбирает переопределение по типу приёмника во время выполнения (динамически).",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "«Программировать на интерфейс» иногда неверно читают как «создать интерфейс для каждого класса». Каково верное чтение?",
+    "options": [
+      "Зависеть от нужного вам контракта (часто определённого потребителем), а не от конкретного класса реализации",
+      "Каждый класс должен сразу объявить интерфейс",
+      "Интерфейсы должны зеркалить каждый класс один-к-одному",
+      "Конкретные классы следует скрывать от тестов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Совет GoF означает зависеть от нужных возможностей/контрактов, в идеале определённых потребителем, а не то, что каждому классу нужен зеркальный интерфейс.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "topics": [
+      "interfaces",
+      "dip"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Инверсия управления шире внедрения зависимостей. Что ещё охватывает IoC?",
+    "options": [
+      "Только параметры конструктора",
+      "Кто решает поток выполнения (фреймворк вызывает ваш код, колбэки, шаблоны), а не только кто конструирует зависимости",
+      "Только внедрение через сеттеры",
+      "Только области синглтонов"
+    ],
+    "correctIndex": 1,
+    "explanation": "IoC охватывает инверсию управления потоком в целом (фреймворки вызывают ваши хуки, колбэки ведут выполнение); DI — конкретная практика поставки сконструированных зависимостей.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "Factory Method и Template Method часто сотрудничают в одном дизайне. Как?",
+    "options": [
+      "Это взаимозаменяемые названия",
+      "Factory Method заменяет каркас шаблона",
+      "Шаблонный метод в создателе определяет каркас алгоритма, вызывающий фабричный метод, чьё переопределение подклассом решает продукт",
+      "Template Method создаёт продукты"
+    ],
+    "correctIndex": 2,
+    "explanation": "Шаблонный метод создателя фиксирует каркас алгоритма и вызывает фабричный метод; переопределение этого метода подклассом выбирает конкретный продукт.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "template-method"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Стратегию ценообразования, зависящую от сегодняшней даты, трудно детерминированно тестировать. Какое средство по SOLID подходит?",
+    "options": [
+      "Тестировать только в правильную дату",
+      "Сделать стратегию синглтоном",
+      "Читать дату из глобального",
+      "Внедрить абстракцию часов в стратегию (DIP), чтобы тесты поставляли фиксированную дату"
+    ],
+    "correctIndex": 3,
+    "explanation": "Внедрение часов убирает скрытую зависимость от окружения — применение DIP/DI внутри стратегии, — поэтому зависящая от даты ветка становится детерминированной в тестах.",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "topics": [
+      "strategy",
+      "unit-testing"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Чем агрегатор событий отличается от простого списка субъект-наблюдатель главным образом?",
+    "options": [
+      "Центральный посредник развязывает издателей от подписчиков, которые не знают ни друг друга, ни конкретного субъекта",
+      "Это то же, что наследование",
+      "Издатели вызывают подписчиков напрямую",
+      "Подписчики опрашивают по таймеру"
+    ],
+    "correctIndex": 0,
+    "explanation": "Посредник (агрегатор событий) означает, что издателям/подписчикам не нужно знать друг друга или конкретный субъект, ослабляя связанность сильнее простого списка субъектов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Адаптация вендорского SDK — учебный случай Adapter. Почему не просто переписать вызовы SDK по всему коду?",
+    "options": [
+      "Адаптеры делают вендорские вызовы быстрее",
+      "Антикоррупционный адаптер изолирует вендорские причуды (единицы, ошибки, именование) на одной границе, защищая от них предметный код",
+      "Переписывание запрещено системой типов",
+      "Адаптеры устраняют необходимость в интерфейсах"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обёртка вендорского SDK за одним адаптером держит его единицы, формы ошибок и именование вне предметного кода, поэтому вендорские изменения остаются локальными на границе.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Какие сквозные заботы естественно ложатся на Decorator по причинам SRP?",
+    "options": [
+      "Хранение основного алгоритма",
+      "Выбор конкретного класса",
+      "Логирование, кэширование, повторы и метрики, каждая как собственная обёртка вокруг основного сервиса",
+      "Определение интерфейса сервиса"
+    ],
+    "correctIndex": 2,
+    "explanation": "Логирование/кэширование/повторы/метрики — независимые сквозные поведения; каждая обёртка добавляет одно, удовлетворяя SRP и свободно компонуюясь через Decorator.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "srp"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "«Голливудский принцип» («не звоните нам, мы сами позвоним») описывает поток управления какого паттерна?",
+    "options": [
+      "Уведомление Observer",
+      "Создание Factory Method",
+      "Выбор Strategy",
+      "Template Method: базовый шаблон вызывает шаги подкласса, инвертируя, кто инициирует шаги"
+    ],
+    "correctIndex": 3,
+    "explanation": "Template Method инвертирует управление: базовый каркас вызывает шаги подкласса («не звоните нам, мы сами позвоним»), а не подклассы ведут последовательность.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Помещение фасада на границу подсистемы как помогает связанности?",
+    "options": [
+      "Внешний код зависит от маленького интерфейса фасада, поэтому внутренняя перестройка подсистемы не распространяется на клиентов",
+      "Он сливает все классы подсистемы в один",
+      "Он устраняет внутреннюю связанность",
+      "Он заставляет клиентов использовать внутренности"
+    ],
+    "correctIndex": 0,
+    "explanation": "Клиенты зависят от стабильного маленького интерфейса фасада, поэтому внутренности подсистемы можно перестраивать без перекомпиляции/переписывания каждого клиента.",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "«Ветвление по абстракции» — техника рефакторинга для какой ситуации?",
+    "options": [
+      "Добавления новой ветки в switch",
+      "Постепенной замены широко используемого компонента: ввести абстракцию, мигрировать вызывающих шагами, затем заменить реализацию",
+      "Ветвления репозитория",
+      "Абстрагирования одного метода"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ветвление по абстракции сначала вводит шов, инкрементально мигрирует вызывающих за него, затем заменяет реализацию — избегая замены «большого взрыва».",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Спекулятивная универсальность описывает код, который...",
+    "options": [
+      "Слишком специфичен для одного случая",
+      "Не имеет тестов",
+      "Строит хуки, параметры и абстракции для воображаемых будущих нужд, которые никогда не наступят, усложняя нынешний дизайн",
+      "Дублирует код"
+    ],
+    "correctIndex": 2,
+    "explanation": "Спекулятивная универсальность строит расширяющую машинерию для гипотетических будущих, добавляя косвенность и издержки без нынешней причины меняться.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Очень длинный список параметров (шесть связанных значений, передаваемых везде) чаще всего сигнализирует о каком рефакторинге?",
+    "options": [
+      "Добавить ещё параметров",
+      "Сделать параметры глобальными",
+      "Разделить метод на шесть методов",
+      "Выделить объект параметров / ввести предметный тип, объединяющий связанные значения (лекарство от навязчивой примитивизации)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Множество параметров, путешествующих вместе, взывают к объекту параметров/предметному типу, называющему понятие и предотвращающему баги перепутанных аргументов.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Arrange-Act-Assert структурирует тест на какие фазы?",
+    "options": [
+      "Arrange входов/установки, Act на тестируемый юнит, Assert наблюдаемого результата",
+      "Import, Compile, Run, Deploy",
+      "Mock, Mock, Assert, Teardown",
+      "Read, Write, Execute, Refactor"
+    ],
+    "correctIndex": 0,
+    "explanation": "AAA разделяет given/when/then, поэтому намерение ясно, а сбои локализуются в установке, действии или ожидании.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Характеризующие (golden-master) тесты используются главным образом при рефакторинге устаревшего кода, поскольку...",
+    "options": [
+      "Они быстрее модульных тестов",
+      "Поведение ещё не специфицировано, поэтому тесты сначала закрепляют нынешнее наблюдаемое поведение как страховочную сеть перед перестройкой",
+      "Они навсегда заменяют необходимость понимать код",
+      "Они тестируют только пользовательский интерфейс"
+    ],
+    "correctIndex": 1,
+    "explanation": "Без спецификации golden-master тесты записывают, что устаревший код фактически делает сегодня, давая регрессионную сеть, делающую последующий рефакторинг безопасным.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "Брендированный (номинальный) тип в TypeScript, например `type UserId = string & { readonly __brand: 'UserId' }`, главным образом даёт...",
+    "options": [
+      "Валидацию строк во время выполнения",
+      "Более быстрые строковые операции",
+      "Различие на этапе компиляции между двумя строкоподобными понятиями, предотвращающее передачу OrderId туда, где ожидается UserId",
+      "Автоматические id в базе данных"
+    ],
+    "correctIndex": 2,
+    "explanation": "Брендинг добавляет фантомный дискриминант, который компилятор проверяет структурно, сокращая перестановки при навязчивой примитивизации между похожими id.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "Рекомендация React «state colocation» поддерживает SRP/SOLID тем, что...",
+    "options": [
+      "Поднимает всё состояние в корневой компонент",
+      "Хранит состояние в глобальных",
+      "Дублирует состояние в каждом компоненте",
+      "Держит состояние в компоненте (или хуке), которому оно действительно нужно, поэтому несвязанные компоненты не меняются/не перерендериваются из-за чужих забот о состоянии"
+    ],
+    "correctIndex": 3,
+    "explanation": "Размещение состояния у единственного потребителя даёт этому состоянию одного владельца и одну причину меняться, избегая god-компонента в корне.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "srp"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Четыре кольца Clean Architecture, от центра наружу, — это...",
+    "options": [
+      "Сущности, сценарии использования, интерфейсные адаптеры, фреймворки и драйверы — зависимости только внутрь",
+      "Драйверы, сущности, сценарии использования, адаптеры",
+      "Адаптеры, сущности, драйверы, сценарии использования",
+      "Все кольца могут зависеть от всех остальных"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сущности (предметные правила) в центре, затем сценарии использования, затем интерфейсные адаптеры (презентеры/репозитории), затем фреймворки/драйверы снаружи; каждая стрелка направлена внутрь, поэтому внутренние кольца никогда не называют внешние технологии.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "dip"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Единый язык в DDD требует, чтобы...",
+    "options": [
+      "Каждый класс использовал латинские имена",
+      "Разработчики и предметные эксперты использовали одни термины с одними значениями в разговоре, коде и моделях",
+      "Только документация использовала предметные термины",
+      "Язык UI игнорировался"
+    ],
+    "correctIndex": 1,
+    "explanation": "Единый язык означает общий словарь: слова, которые используют эксперты, — это слова в именах классов/методов и разговорах, устраняя дрейф перевода между бизнесом и кодом.",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "topics": [
+      "ddd",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Предметное событие в DDD — это...",
+    "options": [
+      "Любой обработчик клика UI",
+      "Только триггер базы данных",
+      "Запись о значимом произошедшем в предмете, названная в прошедшем времени (OrderPlaced), используемая для интеграции контекстов/реакции",
+      "Метод, напрямую мутирующий агрегат"
+    ],
+    "correctIndex": 2,
+    "explanation": "Предметное событие фиксирует значимый для предмета факт в прошедшем времени (OrderPlaced, PaymentCaptured); другие агрегаты/контексты реагируют на него, а не мутируются напрямую.",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "topics": [
+      "ddd",
+      "observer"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Как контрактные тесты проверяют SOLID/LSP?",
+    "options": [
+      "Они тестируют только одну любимую реализацию",
+      "Они заменяют модульные тесты нагрузочными",
+      "Они проверяют форматирование файла интерфейса",
+      "Они запускают одни и те же тесты против каждой реализации интерфейса, доказывая, что каждая соблюдает общий контракт подставляемо"
+    ],
+    "correctIndex": 3,
+    "explanation": "Контрактные тесты запускают один общий набор против каждой реализации; прохождение для всех доказывает подставляемость (LSP) на практике, сверх обещаний типов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development",
+    "topics": [
+      "tests-and-solid",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Антипаттерн «золотой молоток» — это...",
+    "options": [
+      "Применение одного знакомого решения (одного фреймворка, одного паттерна) к каждой проблеме независимо от пригодности",
+      "Использование молотка в дизайне UI",
+      "Тестирование одним golden-файлом",
+      "Рефакторинг одним инструментом"
+    ],
+    "correctIndex": 0,
+    "explanation": "Золотой молоток: тянуться к одному знакомому инструменту при каждой проблеме, даже когда лучше подходит более простое или иное решение.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Синдром «не изобретено здесь» (NIH) вредит дизайну тем, что...",
+    "options": [
+      "Предпочитает стандартные библиотеки",
+      "Отказывается от проверенных библиотек/компонентов и перестраивает их, добавляя задержки и дефекты без предметной выгоды",
+      "Пишет повторно используемые утилиты",
+      "Использует вендорские SDK за адаптерами"
+    ],
+    "correctIndex": 1,
+    "explanation": "NIH тратит усилия на перестройку товарных возможностей, импортирует их дефекты и задерживает поставку; принятие проверенных компонентов за адаптером обычно мудрее.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "«Один уровень абстракции на функцию» (рекомендация чистого кода, связанная с SRP) означает...",
+    "options": [
+      "Функции должны быть длиной в одну строку",
+      "Каждой функции нужен собственный класс",
+      "Функция должна работать на одном концептуальном уровне — не смешивать бизнес-политику, SQL и форматирование строк в одном теле",
+      "Уровни абстракции — понятие типизации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Смешение политики, персистентности и форматирования в одной функции даёт ей несколько причин меняться; удержание одного уровня на функцию делает каждый юнит связным и рефакторимым.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Плагинная архитектура поддерживает OCP главным образом тем, что...",
+    "options": [
+      "Запрещает плагины",
+      "Требует, чтобы плагины правили ядро",
+      "Делает ядро синглтоном",
+      "Обнаруживает новые реализации через фабрику/реестр, поэтому ядро загружает варианты без правки кода диспетчеризации"
+    ],
+    "correctIndex": 3,
+    "explanation": "Плагины обнаруживаются/конструируются вне ядра через шов реестра или фабрики, поэтому новые варианты загружаются без правки диспетчеризации ядра (OCP).",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "factory-method"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "Параметры методов в TypeScript бивариантны для объявлений в стиле методов (некорректно). Почему это важно для LSP?",
+    "options": [
+      "Подтип может принимать более узкий тип параметра без ошибки компиляции, поэтому подставляемость нужно охранять тестами/контрактами, а не только компилятором",
+      "TypeScript обеспечивал LSP автоматически",
+      "Бивариантность устраняет необходимость в интерфейсах",
+      "Методы и свойства ведут себя тождественно"
+    ],
+    "correctIndex": 0,
+    "explanation": "Бивариантные параметры методов позволяют некорректным более узким сигнатурам компилироваться; поэтому подставляемость по LSP в TS нуждается в контрактных тестах и дисциплине, а не только в доверии компилятору.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "solid-in-typescript"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "В контрактах микросервисов ISP предлагает, чтобы каждый сервис раскрывал...",
+    "options": [
+      "Один контракт, содержащий каждую операцию",
+      "Только операции, которые его потребителям действительно нужны, в маленьких ролевых контрактах, а не в одной общей мега-схеме",
+      "Вообще никаких контрактов",
+      "Контракты, сгенерированные из внутренних таблиц"
+    ],
+    "correctIndex": 1,
+    "explanation": "Маленькие потребительско-ориентированные контракты ограничивают связанность на этапе компиляции/выполнения: потребитель зависит только от вызываемых операций, а провайдеры могут свободно развивать другие операции.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Кто должен владеть интерфейсом репозитория в дизайне DIP/Clean?",
+    "options": [
+      "Драйвер базы данных, всегда",
+      "HTTP-слой",
+      "Внутренняя/предметная сторона, нуждающаяся в персистентности; внешняя инфраструктура реализует его (зависимость направлена внутрь)",
+      "Никто: репозиториям интерфейс не нужен"
+    ],
+    "correctIndex": 2,
+    "explanation": "Предметная/сторонняя сторона сценариев использования определяет нужный ей порт репозитория; инфраструктура реализует его внутрь — интерфейс принадлежит зависящему, по DIP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "clean-architecture"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Соображения связности пакетов (release-reuse, common-closure) дополняют SRP классов тем, что...",
+    "options": [
+      "Запрещают повторное использование пакетов",
+      "Измеряют строки на пакет",
+      "Полностью заменяют связность классов",
+      "Группируют классы, которые меняются/выпускаются вместе, чтобы потребители не были вынуждены брать несвязанные модули"
+    ],
+    "correctIndex": 3,
+    "explanation": "Принципы пакетов common-closure/release-reuse группируют классы, меняющиеся и выпускающиеся вместе, распространяя SRP/связность с классов на модули.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion",
+      "srp"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Упорядочивая тяжесть связанности от худшей к мягчайшей, какой порядок стандартен?",
+    "options": [
+      "По содержанию > общая > внешняя > управляющая > штампованная > по данным",
+      "По данным > штампованная > управляющая > по содержанию",
+      "Вся связанность равна",
+      "Внешняя > по содержанию > по данным"
+    ],
+    "correctIndex": 0,
+    "explanation": "Связанность по содержанию (залезание во внутренности) — худшая, затем общая (общие глобальные), внешняя, управляющая (флаги), штампованная (целые структуры) и наконец по данным (простые значения) — мягчайшая.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "«Зависеть от абстракций, не зависеть от конкреций» цитируется из какой смежной с SOLID исходной идеи?",
+    "options": [
+      "Определение действующего лица в SRP",
+      "Принцип инверсии зависимостей: высокоуровневая политика должна называть возможности (абстракции), оставляя конкреции подключаемыми",
+      "Паттерн Observer",
+      "Сохранение поведения при рефакторинге"
+    ],
+    "correctIndex": 1,
+    "explanation": "Это собственный слоган DIP (принцип абстракции в терминах GoF): политика зависит от абстракций/возможностей, конкреции подключаются за ними.",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "topics": [
+      "abstraction",
+      "dip"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Tell-don't-ask выражает инкапсуляцию тем, что...",
+    "options": [
+      "Никогда не спрашивает объекты о данных",
+      "Полностью запрещает геттеры",
+      "Просит объект выполнить действие, используя его собственные данные (order.total()), вместо извлечения его полей и решения снаружи",
+      "Раскрывает поля ради скорости"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tell-don't-ask держит решения у владельца данных: вызывайте order.total(), а не вытягивайте lines и вычисляйте снаружи, сохраняя инкапсуляцию.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Наследование интерфейсов и наследование реализаций различаются тем, что...",
+    "options": [
+      "Они тождественны",
+      "Наследование реализаций допускает несколько баз в Java",
+      "Наследование интерфейсов повторно использует тела методов",
+      "Наследование интерфейсов гарантирует только контракт (допустимо несколько); наследование реализаций также повторно использует код/состояние одной базы"
+    ],
+    "correctIndex": 3,
+    "explanation": "Наследование интерфейсов передаёт только типовой контракт и может умножаться; наследование реализаций дополнительно повторно использует код одной базы и поэтому единственно и по «белому ящику».",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Связывание во время выполнения — фирменная выгода композиции:...",
+    "options": [
+      "Сотрудничающих можно заменять/внедрять во время выполнения (другая стратегия, движок или уведомляльщик) без изменения типа компонующего класса",
+      "Подклассы создаются во время выполнения",
+      "Классы сливаются во время выполнения",
+      "Интерфейсы генерируются во время выполнения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Поскольку сотрудничающие — объекты, удерживаемые во время выполнения, другой движок/стратегию/уведомляльщик можно внедрить без изменения иерархии классов — это и даёт связывание во время выполнения при композиции.",
+    "docUrl": "https://en.wikipedia.org/wiki/Object_composition",
+    "topics": [
+      "composition",
+      "strategy"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Полиморфизм ad-hoc отличается от полиморфизма подтипов и параметрического тем, что...",
+    "options": [
+      "Он требует обобщений",
+      "Одно и то же имя операции имеет несвязанные реализации на тип, разрешаемые типами аргументов (например, перегрузка), без требуемой общей абстракции",
+      "Он требует базового класса",
+      "Он разрешается только во время выполнения приёмником"
+    ],
+    "correctIndex": 1,
+    "explanation": "Перегрузка/ad-hoc полиморфизм выбирает несвязанные реализации по типам аргументов на этапе компиляции; за ними нет ни общего подтипа, ни обобщённого определения.",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "В TypeScript определение потребительского интерфейса для параметра-колбэка даёт...",
+    "options": [
+      "Принуждение во время выполнения",
+      "Автоматическое мокание",
+      "Структурную проверку, что предоставленный объект даёт нужные операции, без импорта конкретного класса производителя",
+      "Наследование"
+    ],
+    "correctIndex": 2,
+    "explanation": "Определённый потребителем интерфейс структурно проверяет, что колбэк предлагает нужные операции, развязывая потребителя от конкретного класса производителя (типизация в духе DIP).",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "topics": [
+      "interfaces",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Корень композиции централизует DI тем, что...",
+    "options": [
+      "Делает каждый класс синглтоном",
+      "Скрывает зависимости в глобальных",
+      "Удаляет конструкторы",
+      "Концентрирует конструирование графа объектов в одном месте (main/bootstrap), оставляя компоненты неосведомлёнными о конкретной проводке"
+    ],
+    "correctIndex": 3,
+    "explanation": "Корень композиции — единственное место, знающее конкретную проводку; компоненты просто получают сотрудничающих, сохраняя граф явным и изменяемым в одном месте.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "«Заменить условное на полиморфизм» — классический рефакторинг, когда...",
+    "options": [
+      "Повторяющиеся switch по коду типа на одно понятие разбрасывают изменение по множеству мест (хирургия дробовиком)",
+      "Метод слишком короткий",
+      "Отсутствуют тесты",
+      "У класса один метод"
+    ],
+    "correctIndex": 0,
+    "explanation": "Когда одно и то же условное по коду типа повторяется везде, где меняется понятие, полиморфизм в классы/стратегии на тип заканчивает хирургию дробовиком (OCP).",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "ocp"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Спагетти-код как антипаттерн характеризуется...",
+    "options": [
+      "Хорошо структурированным слоистым кодом",
+      "Тангенциальным потоком управления (прыжками в стиле goto, запутанностями на флагах) без ясной структуры, затрудняющим трассировку или изменение поведения",
+      "Слишком многими интерфейсами",
+      "Чрезмерным тестированием"
+    ],
+    "correctIndex": 1,
+    "explanation": "Спагетти запутывает поток управления прыжками на флагах без различимой структуры, поэтому трассировка и безопасное изменение поведения становятся непропорционально трудными.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "```\nclass Shipment {\n  assignCourier(s) {}\n  printLabel(s) {}\n  emailTracking(s) {}\n  chargeCard(s) {}\n}\n```\n\nКакой рефакторинг лучше всего применяет SRP?",
+    "options": [
+      "Добавить все четыре операции в ShipmentInterface",
+      "Сделать так, чтобы Shipment наследовался от Courier",
+      "Разделить назначение курьера, печать этикетки, уведомления и списание с карты на отдельных сотрудничающих; Shipment сохраняет данные/поведение отправления",
+      "Сделать все четыре метода статическими"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shipment меняется по причинам назначения курьера, печати, сообщений и платежа. Отдельные сотрудничающие получают по одному действующему лицу/причине — это исправление SRP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "```\nclass TaxEngine {\n  tax(country, amount) {\n    if (country === 'FR') return amount * 0.2;\n    if (country === 'DE') return amount * 0.19;\n    return amount * 0.1;\n  }\n}\n```\n\nКаждые месяц приходит новое страновое правило. Что ломается и какой рефакторинг по OCP помогает?",
+    "options": [
+      "TaxEngine нужен подкласс на вызов",
+      "Операторы if слишком короткие",
+      "amount должен быть глобальным",
+      "Ежемесячная правка tax() ломает закрытость; внедрить пострановые налоговые стратегии с ключом country"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждая новая страна заставляет редактировать стабильный код — запах switch. Объекты-стратегии на страну (выбираемые реестром) добавляют правила новым кодом.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "```\nclass IntList {\n  addAll(items) { for (const i of items) this.items.push(i); }\n}\nclass UniqueIntList extends IntList {\n  addAll(items) { throw new Error('bulk unsupported'); }\n}\n```\n\nВ чём проблема LSP?",
+    "options": [
+      "UniqueIntList отказывается от легального для базы вызова (addAll), поэтому код с типом IntList ломается при подстановке",
+      "У IntList слишком много обязанностей",
+      "addAll должен быть приватным",
+      "UniqueIntList нужен интерфейс"
+    ],
+    "correctIndex": 0,
+    "explanation": "UniqueIntList выбрасывает исключение на addAll — вызов, легальный для IntList, — поэтому клиент с типом IntList ломается при подстановке: нарушение предусловия/постусловия LSP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "```\ninterface Appliance {\n  wash(): void;\n  dry(): void;\n  fold(): void;\n}\nclass WasherOnly implements Appliance {\n  wash() {}\n  dry() { throw new Error('no dryer'); }\n  fold() { throw new Error('no'); }\n}\n```\n\nКаковы диагноз по ISP и исправление?",
+    "options": [
+      "Сделать Appliance абстрактным",
+      "«Толстый» интерфейс: разделить на интерфейсы ролей Washable/Dryable/Foldable; WasherOnly реализует только Washable",
+      "Добавить настоящую сушилку",
+      "Переименовать Appliance в Machine"
+    ],
+    "correctIndex": 1,
+    "explanation": "WasherOnly вынужден подделывать dry()/fold(), поскольку Appliance заставляет возможности, которых у него нет. Интерфейсы ролей (только Washable) убирают вынужденные обещания.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "```\nclass PasswordReset {\n  request(email) {\n    const mail = new SendGridMailer();\n    mail.send(email);\n  }\n}\n```\n\nКакой рефакторинг применяет DIP?",
+    "options": [
+      "Инстанцировать SendGridMailer только в тестах",
+      "Сделать так, чтобы PasswordReset наследовался от SendGridMailer",
+      "Внедрить абстракцию Mailer в PasswordReset; оставить SendGridMailer внешней реализацией",
+      "Читать API-ключ из глобального"
+    ],
+    "correctIndex": 2,
+    "explanation": "Прямое создание SendGridMailer в PasswordReset связывает политику с деталью и мешает подстановке в тестах. Внедрение абстракции Mailer инвертирует зависимость (DIP).",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+    "topics": [
+      "dip",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "```\nclass Pricing {\n  standardDiscount(qty) { return qty > 10 ? 0.1 : 0; }\n  seasonalMultiplier(month) { return month === 12 ? 1.2 : 1; }\n  finalPrice(qty, month, base) { return base * (1 - this.standardDiscount(qty)) * this.seasonalMultiplier(month); }\n}\n```\n\nПочему это связно?",
+    "options": [
+      "У него вообще нет методов",
+      "Оно зависит от базы данных",
+      "Его поля публичны",
+      "Все методы служат одной цели — вычислению цены из общих понятий ценообразования"
+    ],
+    "correctIndex": 3,
+    "explanation": "standardDiscount, seasonalMultiplier и finalPrice все вносят вклад в единственную задачу ценообразования, разделяя понятия ценообразования, — функциональная связность.",
+    "docUrl": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+    "topics": [
+      "cohesion",
+      "coupling"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "```\nclass ReportRunner {\n  run() { return DbConnection.single.query('SELECT ...'); }\n}\n```\n\nКакое изменение сильнее всего снижает связанность?",
+    "options": [
+      "Внедрить абстракцию ReportRepository/источника данных, чтобы ReportRunner зависел от контракта доступа к данным, а не от глобального дескриптора БД",
+      "Сделать query() статическим",
+      "Добавить ещё строк SQL",
+      "Перенести run() в базовый класс"
+    ],
+    "correctIndex": 0,
+    "explanation": "Зависимость от глобального DbConnection.single связывает ReportRunner с конкретным синглтоном. Внедрение абстракции репозитория заменяет это контрактом доступа к данным.",
+    "docUrl": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+    "topics": [
+      "coupling",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "```\ninterface Notifier {\n  notify(message: string): void;\n}\nclass SmsNotifier implements Notifier { notify(m) {} }\nclass Dispatcher {\n  constructor(private notifier: Notifier) {}\n  dispatch(m: string) { this.notifier.notify(m); }\n}\n```\n\nЧто интерфейс Notifier скрывает от Dispatcher?",
+    "options": [
+      "Текст сообщения",
+      "Механизм канала (SMS, email, push) — Dispatcher зависит только от поведения notify",
+      "Необходимость в тестах",
+      "Конструктор SmsNotifier"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dispatcher зависит только от notify(message); конкретный канал (SMS/email/push) скрыт за Notifier, поэтому каналы можно заменять или подделывать.",
+    "docUrl": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+    "topics": [
+      "abstraction",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "```\nclass Cart {\n  items = [];\n  total() { return this.items.reduce((s,i)=>s+i.price,0); }\n}\nconst c = new Cart();\nc.items.push({price: -50});\nc.total();\n```\n\nКакая проблема и какой рефакторинг инкапсуляции?",
+    "options": [
+      "total() слишком хитрый",
+      "Cart нужен подкласс",
+      "Публичные items позволяют вызывающим вставлять недопустимые строки; раскрывайте addItem(), валидирующий цену, и держите items приватными",
+      "items должен быть глобальным"
+    ],
+    "correctIndex": 2,
+    "explanation": "Прямой push в публичные items вставляет отрицательную цену, которую total() счастливо суммирует. Приватизация items и валидация в addItem() восстанавливает инвариант.",
+    "docUrl": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+    "topics": [
+      "encapsulation",
+      "anti-patterns"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "```\nclass Renderer {\n  draw() { return 'draw'; }\n}\nclass CanvasRenderer extends Renderer {}\nclass Widget {\n  constructor(renderer) { this.renderer = renderer; }\n  paint() { return this.renderer.draw(); }\n}\n```\n\nWidget «has-a» Renderer, а не «is-a». Какое отношение используется?",
+    "options": [
+      "Наследование: Widget наследуется от Renderer",
+      "Создание Factory Method",
+      "Подписка Observer",
+      "Композиция: Widget удерживает и делегирует предоставленному сотрудничающему Renderer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Widget удерживает Renderer и делегирует ему paint(): has-a композиция, собранная внедрением, а не is-a наследование (Widget не наследуется от Renderer).",
+    "docUrl": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)",
+    "topics": [
+      "inheritance",
+      "composition"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "```\ninterface Compressor { zip(data: string): string; }\nclass GzipCompressor implements Compressor { zip(d) { return 'gz:' + d; } }\nclass SnappyCompressor implements Compressor { zip(d) { return 'sn:' + d; } }\nfunction pack(c: Compressor, d: string) { return c.zip(d); }\npack(new SnappyCompressor(), 'hi');\n```\n\nЧто вернётся?",
+    "options": [
+      "'sn:hi' — pack полиморфно диспетчеризует на SnappyCompressor",
+      "'gz:hi' — побеждает первая реализация",
+      "Ошибка: существуют два компрессора",
+      "'hi' — zip игнорируется"
+    ],
+    "correctIndex": 0,
+    "explanation": "pack вызывает c.zip; с аргументом SnappyCompressor динамическая диспетчеризация возвращает 'sn:hi'. Статический тип Compressor лишь ограничивает, какие методы можно вызвать.",
+    "docUrl": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)",
+    "topics": [
+      "polymorphism",
+      "strategy"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "```\ninterface Repository<T> {\n  find(id: number): T | null;\n  save(item: T): void;\n}\nclass UserService {\n  constructor(private repo: Repository<User>) {}\n}\n```\n\nЧто выражает Repository<T>?",
+    "options": [
+      "Конкретную таблицу пользователей",
+      "Обобщённый контракт: find по числовому id возвращает T или null, save принимает T — удовлетворяется любым соответствующим объектом",
+      "Наследование от User",
+      "Проверку null во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repository<T> — обобщённый структурный контракт (find/save по T), от которого зависит UserService; удовлетворяет любая соответствующая реализация, а не конкретная таблица.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_(computing)",
+    "topics": [
+      "interfaces",
+      "solid-in-typescript"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "```\nclass Expiry {\n  constructor(private clock: { today(): string }) {}\n  isPast(date: string) { return date < this.clock.today(); }\n}\nconst e = new Expiry({ today: () => '2026-01-15' });\ne.isPast('2026-01-01');\n```\n\nЧто возвращается и почему подделка полезна?",
+    "options": [
+      "false — всегда используется настоящее сегодня",
+      "Ошибка: clock должен быть классом",
+      "true — внедрённое фиксированное сегодня делает сравнение детерминированным в тестах",
+      "Зависит только от часового пояса"
+    ],
+    "correctIndex": 2,
+    "explanation": "isPast сравнивает с внедрённым фиксированным '2026-01-15', поэтому '2026-01-01' в прошлом (true) детерминированно в тестах.",
+    "docUrl": "https://en.wikipedia.org/wiki/Dependency_injection",
+    "topics": [
+      "dependency-injection",
+      "unit-testing"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "```\nabstract class Transport {\n  abstract deliver(): string;\n}\nclass Truck extends Transport { deliver() { return 'road'; } }\nclass Ship extends Transport { deliver() { return 'sea'; } }\nabstract class Logistics {\n  abstract createTransport(): Transport;\n  plan() { return this.createTransport().deliver(); }\n}\nclass RoadLogistics extends Logistics { createTransport() { return new Truck(); } }\nnew RoadLogistics().plan();\n```\n\nЧто вернётся?",
+    "options": [
+      "'sea' — Ship создаётся по умолчанию",
+      "Ошибка: createTransport абстрактен",
+      "undefined",
+      "'road' — plan() использует созданный подклассом Truck"
+    ],
+    "correctIndex": 3,
+    "explanation": "RoadLogistics.createTransport() предоставляет Truck, а plan() доставляет через него, возвращая 'road', — Factory Method, откладывающий выбор продукта подклассу.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "```\nclass Sorter {\n  constructor(private sorter: { run(a: number[]): number[] }) {}\n  sort(a: number[]) { return this.sorter.run(a); }\n}\nconst s = new Sorter({ run: a => [...a].sort((x,y)=>x-y) });\ns.sort([3,1,2]).join(',');\n```\n\nЧто вернётся?",
+    "options": [
+      "'1,2,3' — делегируется внедрённой стратегии сортировки",
+      "'3,1,2' — стратегии игнорируются",
+      "Ошибка: литералы объектов не могут быть стратегиями",
+      "'321'"
+    ],
+    "correctIndex": 0,
+    "explanation": "sort делегирует внедрённой функции run, сортирующей по возрастанию, поэтому join(',') даёт '1,2,3' — композиция стратегии-значения функции.",
+    "docUrl": "https://en.wikipedia.org/wiki/Strategy_pattern",
+    "topics": [
+      "strategy",
+      "ocp"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "```\nclass NewsRoom {\n  private subs: Array<(h: string)=>void> = [];\n  subscribe(fn) { this.subs.push(fn); }\n  publish(h: string) { this.subs.forEach(fn => fn(h)); }\n}\n```\n\nКак подписчики развязаны от NewsRoom?",
+    "options": [
+      "NewsRoom импортирует каждый класс подписчика",
+      "Они регистрируют колбэки; NewsRoom знает только форму колбэка, а не типы подписчиков",
+      "Каждый подписчик наследуется от NewsRoom",
+      "Подписчики опрашивают глобальное"
+    ],
+    "correctIndex": 1,
+    "explanation": "Подписчики регистрируют обычные колбэки; NewsRoom зависит только от (h:string)=>void, никогда от конкретных классов подписчиков (развязка Observer).",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "coupling"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "```\ninterface Payment {\n  charge(cents: number): boolean;\n}\nclass StripeLike {\n  pay(amountDollars: number) { return amountDollars > 0; }\n}\nclass PaymentAdapter implements Payment {\n  constructor(private s: StripeLike) {}\n  charge(cents: number) { return this.s.pay(cents / 100); }\n}\n```\n\nЧто PaymentAdapter соединяет?",
+    "options": [
+      "Ничего: интерфейсы тождественны",
+      "Новый платёжный алгоритм",
+      "Единицы и именование: cents/charge() ожидаемые Payment против долларов/pay() предлагаемых StripeLike",
+      "Персистентность в базе данных"
+    ],
+    "correctIndex": 2,
+    "explanation": "PaymentAdapter переводит cents->dollars и charge()->pay(), соединяя ожидаемый интерфейс Payment с несовместимым интерфейсом StripeLike.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "```\ninterface Writer { write(s: string): string; }\nclass PlainWriter implements Writer { write(s) { return s; } }\nclass UpperWriter implements Writer {\n  constructor(private inner: Writer) {}\n  write(s: string) { return this.inner.write(s).toUpperCase(); }\n}\nnew UpperWriter(new PlainWriter()).write('ok');\n```\n\nЧто вернётся?",
+    "options": [
+      "'ok' — декорирование игнорируется",
+      "Ошибка: UpperWriter должен наследоваться от PlainWriter",
+      "'OKOK'",
+      "'OK' — декоратор форвардит PlainWriter, затем приводит результат к верхнему регистру"
+    ],
+    "correctIndex": 3,
+    "explanation": "UpperWriter форвардит write('ok') в PlainWriter ('ok') и приводит делегированный результат к верхнему регистру 'OK' — поведение Decorator, добавленное обёрткой.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "composition"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "```\nabstract class Exporter {\n  export() { const rows = this.load(); return this.render(rows); }\n  load(): string[] { return []; }\n  abstract render(rows: string[]): string;\n}\nclass CsvExporter extends Exporter { render(rows) { return rows.join(','); } }\n```\n\nКакой паттерн фиксирует порядок export() load-then-render?",
+    "options": [
+      "Template Method: export() — каркас; CsvExporter предоставляет render()",
+      "Strategy: render внедряется",
+      "Factory Method: CsvExporter создаёт Exporter",
+      "Facade"
+    ],
+    "correctIndex": 0,
+    "explanation": "export() фиксирует load-then-render; CsvExporter переопределяет примитивный шаг render. Этот инвариантный каркас с шагами подклассов — Template Method.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "```\nclass BookingFacade {\n  constructor(private flights, private hotels, private payments) {}\n  bookTrip(req) {\n    const f = this.flights.reserve(req);\n    const id = this.payments.charge(req.budget);\n    this.hotels.hold(f, id);\n    return id;\n  }\n}\n```\n\nОт чего BookingFacade избавляет клиентов?",
+    "options": [
+      "Изучения интерфейса фасада",
+      "Самостоятельной координации полётов, платежей и отелей в правильном порядке",
+      "Тестирования подсистем",
+      "Любого использования подсистем когда-либо"
+    ],
+    "correctIndex": 1,
+    "explanation": "Клиенты вызывают bookTrip() вместо самостоятельной последовательности бронирования полёта, платежа и удержания отеля — фасад скрывает эту координацию.",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "abstraction"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "```\nfunction discountFor(user) {\n  if (user.tier === 'gold') return 0.2;\n  if (user.tier === 'silver') return 0.1;\n  return 0;\n}\nfunction shippingFor(user) {\n  if (user.tier === 'gold') return 0;\n  if (user.tier === 'silver') return 5;\n  return 9;\n}\n```\n\nКакой запах/рефакторинг подходит для добавления тарифа 'platinum'?",
+    "options": [
+      "Длинный метод: укоротить обе функции",
+      "Мёртвый код: удалить одну функцию",
+      "Повторяющиеся switch по тарифу = риск хирургии дробовиком; заменить условные объекты политик на тариф",
+      "Зависть к чужим данным: перенести tier в discountFor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Логика тарифов продублирована в двух switch, поэтому тариф platinum означает охоту за обоими (хирургия дробовиком). Объекты политик на тариф локализуют правила каждого тарифа.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "```\nclass StringTools {\n  reverse(s) {}\n  countWords(s) {}\n  isPalindrome(s) {}\n  toTitleCase(s) {}\n}\n```\n\nПо сравнению со смешанным классом Utils StringTools лучше, потому что...",
+    "options": [
+      "У него больше методов",
+      "Он использует наследование",
+      "У него нет инкапсуляции",
+      "Он связен: каждый метод работает со строками ради одной ясной цели"
+    ],
+    "correctIndex": 3,
+    "explanation": "Все четыре метода — строковые операции, служащие одной теме, в отличие от «grab-bag» Utils; эта общая цель и есть связность.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "cohesion"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "```\nclass FakeClock { now() { return 1000; } }\nclass Session {\n  constructor(private clock: { now(): number }) {}\n  expired(now: number) { return now - this.clock.now() > 600; }\n}\nnew Session(new FakeClock()).expired(2000);\n```\n\nЧто вернётся?",
+    "options": [
+      "true — 2000-1000 превышает 600 детерминированно благодаря поддельным часам",
+      "false — используется настоящее время",
+      "Ошибка: FakeClock не является подклассом",
+      "Зависит от системной нагрузки"
+    ],
+    "correctIndex": 0,
+    "explanation": "expired вычисляет 2000 - 1000 = 1000 > 600, используя фиксированное now поддельных часов, возвращая true без касания настоящего времени.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "```\ntype Result<T> = { ok: true; value: T } | { ok: false; error: string };\nfunction unwrap(r: Result<number>) {\n  if (r.ok) return r.value;\n  throw new Error(r.error);\n}\nunwrap({ ok: true, value: 7 });\n```\n\nЧто вернётся и что гарантирует объединение?",
+    "options": [
+      "Исключение нельзя выбросить",
+      "7 — ветвь ok сужается до варианта с value; error/value не могут присутствовать оба",
+      "true",
+      "undefined, поскольку Result стёрнут без эффекта"
+    ],
+    "correctIndex": 1,
+    "explanation": "unwrap сужается по r.ok и возвращает value 7; дискриминированное объединение гарантирует, что у ветви ok есть value, а у ветви отказа — error, никогда смесь.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "```\nfunction Layout({ header, children }) {\n  return <div><header>{header}</header><main>{children}</main></div>;\n}\n```\n\nКакую практику React/SOLID показывает Layout?",
+    "options": [
+      "Наследование от класса BaseLayout",
+      "Фетч данных в Layout",
+      "Композицию через пропсы/слоты: вызывающие предоставляют header и тело вместо наследования Layout вариантов",
+      "Глобальное состояние"
+    ],
+    "correctIndex": 2,
+    "explanation": "Header и children предоставляются вызывающими как пропсы, компоную Layout из частей, а не наследуя варианты разметки.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "composition"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "```\ninterface OrderRepo { find(id: string): Promise<Order>; }\nclass PlaceOrder {\n  constructor(private repo: OrderRepo) {}\n  run(id: string) { return this.repo.find(id); }\n}\nclass SqlOrderRepo implements OrderRepo { async find(id: string) { return null; } }\n```\n\nКакое направление зависимости показано?",
+    "options": [
+      "PlaceOrder зависит напрямую от SQL",
+      "SqlOrderRepo зависит от PlaceOrder",
+      "OrderRepo наследуется от PlaceOrder",
+      "PlaceOrder зависит от порта OrderRepo; SqlOrderRepo — внешний адаптер, реализующий его — зависимости направлены внутрь"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сценарий использования называет только порт, а SQL-класс реализует его во внешнем кольце; стрелки направлены к внутреннему сценарию использования — правило Clean Architecture/DIP.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "dip"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "```\nclass BankAccount {\n  private cents = 0;\n  deposit(c: number) { if (c <= 0) throw new Error('amount'); this.cents += c; }\n  balance() { return this.cents; }\n}\n```\n\nКакая практика DDD показана?",
+    "options": [
+      "Корень агрегата, защищающий свой инвариант: депозиты валидируются перед мутацией приватного состояния",
+      "Репозиторий, загружающий счета",
+      "Публичный DTO с изменяемыми полями",
+      "Фасад над реестром"
+    ],
+    "correctIndex": 0,
+    "explanation": "BankAccount меняет состояние только через deposit(), который обеспечивал amount > 0, сохраняя приватное состояние согласованным, — инкапсуляция агрегата.",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "topics": [
+      "ddd",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "```\nclass FakeRepo { data = new Map(); async find(id) { return this.data.get(id) ?? null; } }\nclass GetUser {\n  constructor(private repo: { find(id): Promise<any> }) {}\n  async run(id: number) { return this.repo.find(id); }\n}\n```\n\nПочему FakeRepo работает в тесте GetUser без наследования?",
+    "options": [
+      "FakeRepo наследуется от настоящего репозитория",
+      "GetUser зависит от абстракции формы find (структурная типизация), поэтому подделка удовлетворяет ей напрямую",
+      "GetUser использует глобальный реестр",
+      "TypeScript проверяет instanceof во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тип конструктора просит только find(id); FakeRepo предоставляет его, поэтому для подстановки двойника наследование не нужно.",
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development",
+    "topics": [
+      "tests-and-solid",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "```\nclass KitchenSink {\n  parse() {}\n  render() {}\n  queryDb() {}\n  sendEmail() {}\n  compress() {}\n  auth() {}\n  run() { /* everything */ }\n}\n```\n\nКакой антипаттерн лучше всего подходит KitchenSink?",
+    "options": [
+      "Фасад над подсистемой",
+      "Выбор Strategy",
+      "God-объект: один класс централизует несвязанные подсистемы",
+      "Каркас Template Method"
+    ],
+    "correctIndex": 2,
+    "explanation": "KitchenSink знает и делает парсинг, рендеринг, БД, почту, сжатие и авторизацию — раздутый God-объект, в отличие от тонкого фасада.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns",
+      "srp"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "```\nclass CheckoutService {\n  constructor() { this.inventory = new Inventory(); this.mailer = new Mailer(); }\n  buy(cart) { this.inventory.reserve(cart); this.mailer.send('bought'); }\n}\n```\n\nКакие два улучшения применяются?",
+    "options": [
+      "Добавить switch по методу платежа",
+      "Сделать buy() статическим",
+      "Слить Inventory в Mailer",
+      "Разделить резервирование и уведомление (SRP) и внедрить обоих сотрудничающих (DIP)"
+    ],
+    "correctIndex": 3,
+    "explanation": "CheckoutService и резервирует склад, и отправляет почту (SRP), и сам конструирует обе детали (DIP); выделение и внедрение сотрудничающих исправляет оба.",
+    "docUrl": "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+    "topics": [
+      "srp",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "```\nclass Notifier {\n  send(user, channel) {\n    if (channel === 'push') return this.push(user);\n    return this.email(user);\n  }\n}\n```\n\nДобавление канала 'webhook' правкой send() нарушает какой принцип и каково исправление по OCP?",
+    "options": [
+      "OCP; внедрить стратегию уведомлений на канал, выбираемую вызывающим",
+      "SRP; разделить модель пользователя",
+      "LSP; сделать Notifier абстрактным",
+      "ISP; разделить интерфейс"
+    ],
+    "correctIndex": 0,
+    "explanation": "Каждый канал правит send(), поэтому он открыт для модификации. Стратегии на канал за общим интерфейсом добавляют webhook новым кодом.",
+    "docUrl": "https://en.wikipedia.org/wiki/Open–closed_principle",
+    "topics": [
+      "ocp",
+      "strategy"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "```\nclass Greeter {\n  greet() { return 'hello'; }\n}\nclass MuteGreeter extends Greeter {\n  greet() { throw new Error('...'); }\n}\nfunction welcome(g: Greeter) { return g.greet(); }\n```\n\nЧто делает welcome(new MuteGreeter()) и какой принцип нарушен?",
+    "options": [
+      "Возвращает 'hello' — база всегда побеждает",
+      "Выбрасывает исключение — MuteGreeter отказывается от базового контракта greet(), ломая подставляемость LSP",
+      "Молча возвращает undefined",
+      "Нарушен только ISP"
+    ],
+    "correctIndex": 1,
+    "explanation": "welcome полагается на то, что Greeter.greet() всегда даёт приветствие; MuteGreeter выбрасывает исключение на этот легальный для базы вызов — учебное нарушение LSP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+    "topics": [
+      "lsp",
+      "composition"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "```\ninterface SmartDevice {\n  toggle(): void;\n  dim(): void;\n  playAudio(): void;\n}\nclass Plug implements SmartDevice {\n  toggle() {}\n  dim() { throw new Error('no dimmer'); }\n  playAudio() { throw new Error('no speaker'); }\n}\n```\n\nКаково исправление по ISP для Plug?",
+    "options": [
+      "Сделать SmartDevice абстрактным",
+      "Дать Plug заглушку диммера",
+      "Узкие интерфейсы ролей (Switchable для toggle); Plug реализует только Switchable",
+      "Переименовать SmartDevice в Device"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plug вынужден подделывать dim/playAudio. Интерфейс роли Switchable только с toggle() соответствует тому, что розетка фактически предлагает.",
+    "docUrl": "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+    "topics": [
+      "isp",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "```\nfunction makeFormatter(kind: string) {\n  if (kind === 'csv') return (v: string[]) => v.join(',');\n  if (kind === 'tsv') return (v: string[]) => v.join('\\t');\n  throw new Error('kind');\n}\n```\n\nДобавление вида 'pipe' требует правки makeFormatter. Какое уточнение в духе SOLID помогает?",
+    "options": [
+      "Добавить третью ветку if навсегда",
+      "Сделать makeFormatter корнем иерархии классов",
+      "Возвращать глобальный форматтер",
+      "Перенести создание за фабричные объекты/реестр на вид, чтобы новые виды регистрировались без правки селектора"
+    ],
+    "correctIndex": 3,
+    "explanation": "Централизация switch по-прежнему правит селектор на каждый вид. Реестр фабричных записей (или подклассы Factory Method) расширяется добавлением, восстанавливая OCP.",
+    "docUrl": "https://en.wikipedia.org/wiki/Factory_method_pattern",
+    "topics": [
+      "factory-method",
+      "strategy"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "```\ninterface Listener { onEvent(text: string): void; }\nclass Broadcaster {\n  private ls: Listener[] = [];\n  add(l: Listener) { this.ls.push(l); }\n  emit(t: string) { this.ls.forEach(l => l.onEvent(t)); }\n}\n```\n\nКакой паттерн развязывает Broadcaster от типов слушателей?",
+    "options": [
+      "Observer через интерфейс Listener: Broadcaster знает только onEvent",
+      "Наследование на слушателя",
+      "Глобальный список слушателей",
+      "Прямые импорты классов слушателей"
+    ],
+    "correctIndex": 0,
+    "explanation": "Broadcaster зависит исключительно от контракта Listener и уведомляет зарегистрированных полиморфно — развязка Observer без конкретных импортов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Observer_pattern",
+    "topics": [
+      "observer",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "```\ninterface Reader { read(): string; }\nclass XmlApi { fetchXml() { return '<x/>'; } }\nclass XmlReaderAdapter implements Reader {\n  constructor(private api: XmlApi) {}\n  read() { return this.api.fetchXml(); }\n}\nnew XmlReaderAdapter(new XmlApi()).read();\n```\n\nЧто вернётся?",
+    "options": [
+      "Ошибка: XmlApi не реализует Reader",
+      "'<x/>' — объектный адаптер делегирует fetchXml() через read()",
+      "'read'",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Адаптер компонует/оборачивает XmlApi и раскрывает read(), как требует Reader, преобразуя несовместимый интерфейс для клиентов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Adapter_pattern",
+    "topics": [
+      "adapter",
+      "composition"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "```\ninterface Logger { log(msg: string): void; }\nclass ConsoleLogger implements Logger { log(m) {} }\nclass StampLogger implements Logger {\n  constructor(private inner: Logger) {}\n  log(m: string) { this.inner.log('[stamp] ' + m); }\n}\nnew StampLogger(new ConsoleLogger()).log('hi');\n```\n\nПочему StampLogger — Decorator?",
+    "options": [
+      "Он преобразует Logger в новый интерфейс",
+      "Он наследуется от методов ConsoleLogger",
+      "Он оборачивает другой Logger (тот же интерфейс) и дополняет сообщение перед делегированием",
+      "Он создаёт экземпляры Logger"
+    ],
+    "correctIndex": 2,
+    "explanation": "StampLogger прозрачен для клиентов Logger, добавляя поведение штампа делегированием, — намерение Decorator, а не преобразование интерфейсов.",
+    "docUrl": "https://en.wikipedia.org/wiki/Decorator_pattern",
+    "topics": [
+      "decorator",
+      "interfaces"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "```\nabstract class Builder {\n  build() { this.partA(); this.partB(); }\n  partA() {}\n  abstract partB(): void;\n}\nclass HouseBuilder extends Builder { partB() {} }\n```\n\nКакой паттерн гарантирует, что partA() всегда выполнится до partB()?",
+    "options": [
+      "Factory Method: Builder создаёт HouseBuilder",
+      "Strategy: partB внедряется",
+      "Observer: partA уведомляет partB",
+      "Template Method: build() — фиксированный каркас, вызывающий предоставленный подклассом partB"
+    ],
+    "correctIndex": 3,
+    "explanation": "build() хардкодит последовательность и делегирует изменяющийся шаг переопределению подкласса — инвариантный каркас Template Method.",
+    "docUrl": "https://en.wikipedia.org/wiki/Template_method_pattern",
+    "topics": [
+      "template-method",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "```\nclass Checkout {\n  constructor(private cart, private payments, private shipping) {}\n  place() {\n    const total = this.cart.total();\n    const id = this.payments.charge(total);\n    this.shipping.schedule(id);\n    return id;\n  }\n}\n```\n\nКакую роль рефакторинга Checkout играет для вызывающих?",
+    "options": [
+      "Фасад: одна точка входа place() скрывает оркестрацию cart/payment/shipping",
+      "God-объект, поглощающий все три",
+      "Адаптер, преобразующий cart в payments",
+      "Статичная утилита"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checkout тонко координирует трёх сотрудничающих за одной операцией; вызывающим не нужно их секвенировать, что есть Фасад, а не поглощение или преобразование.",
+    "docUrl": "https://en.wikipedia.org/wiki/Facade_pattern",
+    "topics": [
+      "facade",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "```\nclass Pricer {\n  total(items: {price:number}[]) {\n    let t = 0;\n    for (const i of items) t += i.price;\n    return t;\n  }\n}\n```\n\nВыделение цикла в sumPrices(items) и вызов его из total() — безопасный рефакторинг, поскольку...",
+    "options": [
+      "Добавляется новая возможность скидки",
+      "Наблюдаемое поведение (те же входы -> та же сумма) неизменно; существующие тесты на total() по-прежнему проходят",
+      "Сигнатура total() меняется",
+      "Тесты становятся ненужными"
+    ],
+    "correctIndex": 1,
+    "explanation": "Выделение точно сохраняет поведение — определяющее свойство безопасности рефакторинга, — поэтому предсуществующие тесты арбитражут корректность.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "tests-and-solid"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "```\nclass Processor {\n  run(o) {\n    a.update(o.x);\n    b.update(o.y);\n    c.update(o.z);\n    d.update(o.w);\n  }\n}\n```\n\nКакой запах скорее всего сигнализирует залезание через o и четырёх сотрудничающих?",
+    "options": [
+      "Мёртвый код",
+      "Навязчивая примитивизация",
+      "Тенденция длинного метода/зависти к чужим данным: Processor оркестрирует внутренности других вместо делегирования связного поведения",
+      "Только большой класс"
+    ],
+    "correctIndex": 2,
+    "explanation": "Processor залезает через o в методы update четырёх сотрудничающих, оркестрируя их внутренности, — территория зависти к чужим данным/длинного метода; лекарство — делегировать связное поведение каждому сотрудничающему.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "```\nclass EmailNormalizer {\n  normalize(email: string) { return email.trim().toLowerCase(); }\n}\n```\n\nКакой тест лучше всего подходит для модульного теста normalize?",
+    "options": [
+      "Запустить почтовый сервер и отправить почту",
+      "Замокать trim() и toLowerCase()",
+      "Проверить, что файл класса существует",
+      "expect(new EmailNormalizer().normalize('  A@B.C ')).toBe('a@b.c') — изолированное утверждение вход/выход"
+    ],
+    "correctIndex": 3,
+    "explanation": "normalize чист и не имеет зависимостей, поэтому прямое утверждение на '  A@B.C ', обрезаемое/приводимое к 'a@b.c', — идеальный быстрый изолированный модульный тест.",
+    "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+    "topics": [
+      "unit-testing",
+      "refactoring"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "```\ninterface Clock { now(): number; }\nclass TokenService {\n  constructor(private clock: Clock) {}\n  issue() { return this.clock.now(); }\n}\n```\n\nКакая практика DIP-в-TypeScript показана?",
+    "options": [
+      "TokenService зависит от абстракции Clock; любой объект формы now() (настоящий или поддельный) может быть предоставлен",
+      "TokenService наследуется от Clock",
+      "issue() напрямую читает Date.now()",
+      "Clock — синглтон"
+    ],
+    "correctIndex": 0,
+    "explanation": "TokenService называет только нужную ему форму Clock и получает её через конструктор — DIP, выраженный структурной типизацией, поэтому подделки могут заменить настоящее время.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-typescript",
+      "dip"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "```\nfunction UserBadge({ user }) {\n  const label = fetchLabel(user.id);\n  return <span>{label}</span>;\n}\n```\n\nКакое разделение по SRP подходит UserBadge?",
+    "options": [
+      "Добавить в UserBadge ветки фетча",
+      "Вынести фетч в хук/контейнер; UserBadge рендерит предоставленную метку",
+      "Сделать так, чтобы UserBadge наследовался от базового компонента",
+      "Вставить фетч в JSX"
+    ],
+    "correctIndex": 1,
+    "explanation": "Фетч (причины данных) и рендеринг метки (причины презентации) — отдельные обязанности; выделение фетча позволяет UserBadge быть чисто презентационным.",
+    "docUrl": "https://en.wikipedia.org/wiki/SOLID",
+    "topics": [
+      "solid-in-react",
+      "srp"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "```\nclass TransferMoney {\n  constructor(private accounts: AccountPort) {}\n  run(cmd) { return this.accounts.move(cmd.from, cmd.to, cmd.amount); }\n}\ninterface AccountPort { move(from: string, to: string, amount: number): void; }\n```\n\nВ чём главный архитектурный момент?",
+    "options": [
+      "TransferMoney зависит от SQL",
+      "AccountPort наследуется от TransferMoney",
+      "Сценарий использования зависит от внутреннего порта (AccountPort); адаптер базы данных реализует его снаружи",
+      "Сущность реализует порт"
+    ],
+    "correctIndex": 2,
+    "explanation": "TransferMoney зависит от внутренней абстракции AccountPort; хранилище счетов — внешний адаптер, реализующий её, сохраняя стрелки направленными внутрь.",
+    "docUrl": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "topics": [
+      "clean-architecture",
+      "dip"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "```\nclass Order {\n  private status: string = 'new';\n  pay() { if (this.status !== 'new') throw new Error('state'); this.status = 'paid'; }\n  isPaid() { return this.status === 'paid'; }\n}\n```\n\nКакую идею DDD/SOLID показывает Order?",
+    "options": [
+      "DTO, раскрывающий status для прямых записей",
+      "Репозиторий",
+      "Фабрика",
+      "Поведение агрегата/сущности, охраняющее инвариант состояния (pay только из 'new') за приватным состоянием"
+    ],
+    "correctIndex": 3,
+    "explanation": "pay() охраняет переход new->paid, а status остаётся приватным, поэтому Order как корень агрегата защищает свой инвариант жизненного цикла от внешних записей.",
+    "docUrl": "https://en.wikipedia.org/wiki/Domain-driven_design",
+    "topics": [
+      "ddd",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "```\nclass PriceService {\n  total(cart) {\n    const tax = new TaxCalculator().for(cart);\n    const fee = new Gateway().fee();\n    return cart.sum() + tax + fee;\n  }\n}\n```\n\nПочему PriceService трудно модульно тестировать как написан?",
+    "options": [
+      "Он конструирует TaxCalculator и Gateway конкретно внутри total(), поэтому тесты не могут подставить контролируемые значения",
+      "У него слишком много параметров",
+      "Он возвращает число",
+      "Ему не хватает базового класса"
+    ],
+    "correctIndex": 0,
+    "explanation": "Конструирование TaxCalculator и Gateway внутри total() жёстко связывает конкретных сотрудничающих, мешая тестам поставлять известные значения налога/комиссии.",
+    "docUrl": "https://en.wikipedia.org/wiki/Test-driven_development",
+    "topics": [
+      "tests-and-solid",
+      "dependency-injection"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "```\nclass Utils {\n  static formatDate() {}\n  static validate() {}\n  static connectDb() {}\n  static renderMenu() {}\n  static sendMail() {}\n}\n```\n\nКакой антипаттерн/запах ближе всего?",
+    "options": [
+      "Фасад",
+      "Класс-утилита «grab-bag» (низкая связность / дробовик): несвязанные статики без темы",
+      "Коллекция Strategy",
+      "Хуки Template"
+    ],
+    "correctIndex": 1,
+    "explanation": "Несвязанные статические помощники (даты, валидация, БД, меню, почта) в одном классе — запах «grab-bag»/низкой связности; разделяйте по темам.",
+    "docUrl": "https://en.wikipedia.org/wiki/Anti-pattern",
+    "topics": [
+      "anti-patterns",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "```\nclass Cart {\n  total(items) {\n    let sum = 0;\n    for (const i of items) { if (i.active) sum += i.price; }\n    return sum;\n  }\n}\n```\n\nВыделение sumActive(items) для цикла — пример...",
+    "options": [
+      "Добавления возможности",
+      "Изменения поведения с исключением неактивных элементов как нового правила",
+      "Рефакторинга Extract Method: поведение сохранено, намерение названо",
+      "Совершенствующего сопровождения, меняющего суммы"
+    ],
+    "correctIndex": 2,
+    "explanation": "Выделение суммирования активных элементов в именованный помощник сохраняет поведение total(), улучшая читаемость, — учебный рефакторинг Extract Method.",
+    "docUrl": "https://en.wikipedia.org/wiki/Code_refactoring",
+    "topics": [
+      "refactoring",
+      "code-smells"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "```\nclass Order {\n  calculateTotal() { /* tax, shipping and discount logic in one long method */ }\n}\n```\n\nКакой запах и рефакторинг подходят лучше всего?",
+    "options": [
+      "Мёртвый код; удалить calculateTotal",
+      "Зависть к чужим данным; перенести логику в базу данных",
+      "Нарушение LSP; наследовать Order",
+      "Длинный метод; выделить налог, доставку и скидку в именованные методы/объекты"
+    ],
+    "correctIndex": 3,
+    "explanation": "Один метод, смешивающий налог, доставку и скидку, — длинный метод; выделение каждого именованного вычисления сохраняет поведение тождественным, делая его читаемым и тестируемым.",
+    "docUrl": "https://martinfowler.com/bliki/CodeSmell.html",
+    "topics": [
+      "code-smells",
+      "refactoring"
     ]
   }
 ];
